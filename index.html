@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Reforma Tributária — O que muda, o que foi validado e o que ficou de fora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f3; --surface:#ffffff; --surface2:#e9efe9; --ink:#13211a; --muted:#54665b; --line:#d9e0d9;
+  --green:#0b4a2b; --green2:#14703f; --green-soft:#e6f2e9; --gold:#92400e; --gold-bg:#fef3c7; --red:#991b1b; --red-bg:#fee2e2;
+  --amber:#92400e; --amber-bg:#fef3c7; --ok:#14532d; --ok-bg:#dcfce7; --accent:#f59e0b;
+  --radius:18px; --radius-sm:12px; --shadow:0 8px 30px rgba(11,74,43,.08); --bottom-padding:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1410; --surface:#17211a; --surface2:#1f2d23; --ink:#eaf0eb; --muted:#a7b8ac; --line:#2b3a2f; --green:#7ee2a8; --green2:#a7f3c7; --green-soft:#1a2f21; --gold-bg:#3a2a0a; --red-bg:#3a1515; --amber-bg:#3a2a0a; --ok-bg:#14301e; --shadow:0 8px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16.5px;-webkit-font-smoothing:antialiased}
+a{color:var(--green)} :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}.skip:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;background:var(--ink);color:#fff;padding:10px 14px;z-index:100;border-radius:8px}
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 94%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--ink);font-size:1rem;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:32px;height:32px;border-radius:9px;background:var(--green);color:#fff;display:grid;place-items:center;font-style:normal;font-size:1rem;flex:none}
+@media(prefers-color-scheme:dark){.brand i{background:#1f4d33;color:#a7f3c7}}
+.nav-desktop{display:flex;gap:4px;margin-left:auto;flex-wrap:nowrap;overflow:hidden}
+.nav-desktop a{text-decoration:none;color:var(--muted);font-size:.9rem;font-weight:600;padding:9px 11px;border-radius:999px;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+.nav-desktop a:hover{background:var(--surface);color:var(--ink)}
+.nav-desktop a.active{background:var(--green);color:#fff}
+@media(prefers-color-scheme:dark){.nav-desktop a.active{background:#1f4d33;color:#fff}}
+.menu-btn{display:none;margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;font-family:inherit;cursor:pointer;min-height:44px;align-items:center;gap:8px}
+.nav-mobile{display:none;border-top:1px solid var(--line);padding:10px 16px 14px;background:var(--bg)}
+.nav-mobile.open{display:block}
+.nav-mobile a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:var(--ink);font-weight:600;padding:13px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px;min-height:48px}
+@media(max-width:860px){.nav-desktop{display:none}.menu-btn{display:inline-flex}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 80px}
+.read{max-width:820px}
+/* Hero */
+.hero{padding:30px 0 6px}
+.date-badge{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:.83rem;font-weight:600;color:var(--muted)}
+.date-badge strong{color:var(--ink)}
+h1{font-family:"Fraunces",serif;font-weight:900;font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:.98;letter-spacing:-.02em;margin:16px 0 12px;max-width:900px}
+h1 em{font-style:normal;color:var(--green)}
+.lead{font-size:1.18rem;line-height:1.55;color:var(--muted);max-width:760px;margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.98rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--green);color:#fff;border-color:var(--green)}
+@media(prefers-color-scheme:dark){.btn-primary{background:#e6f2e9;color:#0b2e1b;border-color:#e6f2e9}}
+.btn-accent{background:var(--accent);color:#111;border-color:var(--accent)}
+/* Summary cards */
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 8px}
+.sum-card{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);color:var(--ink)}
+.sum-card:hover{border-color:var(--green)}
+.sum-card .k{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.sum-card b{font-family:"Fraunces",serif;font-size:1.85rem;line-height:1;display:block;margin:8px 0 6px}
+.sum-card span{font-size:.92rem;color:var(--muted);line-height:1.45;display:block}
+.sum-card .go{margin-top:12px;font-weight:700;font-size:.88rem;color:var(--green)}
+/* Search */
+.searchbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:18px 0 6px;box-shadow:var(--shadow)}
+.searchbox label{font-weight:800;font-size:1rem;display:block;margin-bottom:4px}
+.searchbox p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.search-row{display:flex;gap:8px}
+.search-row input{flex:1;min-width:0;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);font-size:1rem;font-family:inherit;background:var(--bg);color:var(--ink)}
+.search-row button{flex:none;padding:12px 16px;border-radius:12px;border:0;background:var(--green);color:#fff;font-weight:700;cursor:pointer;font-family:inherit;min-height:50px}
+@media(prefers-color-scheme:dark){.search-row button{background:#e6f2e9;color:#0b2e1b}}
+.search-meta{font-size:.88rem;color:var(--muted);margin-top:10px;min-height:1.2em}
+mark{background:#fde68a;color:#111;padding:0 2px;border-radius:3px}
+@media(prefers-color-scheme:dark){mark{background:#92400e;color:#fff}}
+/* Profiles */
+.profiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.profile{display:block;text-decoration:none;background:var(--green-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px;color:var(--ink)}
+.profile strong{display:block;font-size:1.02rem;line-height:1.3}
+.profile span{font-size:.9rem;color:var(--muted);display:block;margin-top:6px;line-height:1.45}
+.profile .go{color:var(--green);font-weight:700;font-size:.88rem;margin-top:10px;display:block}
+/* Sections */
+section{scroll-margin-top:84px}
+h2{font-family:"Fraunces",serif;font-weight:900;font-size:clamp(1.65rem,3.4vw,2.15rem);line-height:1.05;letter-spacing:-.02em;margin:46px 0 8px}
+h2 .num{font-family:"IBM Plex Mono",monospace;font-size:.85rem;letter-spacing:.08em;color:var(--green);display:block;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+h3{font-size:1.06rem;line-height:1.35;margin:0 0 6px}
+.sub{color:var(--muted);max-width:760px;margin:0 0 16px;font-size:1.02rem}
+.resumo{background:var(--green-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 18px;max-width:860px}
+.resumo strong{color:var(--green)}
+.resumo p{margin:4px 0 0;color:var(--ink);font-size:.99rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card p{margin:6px 0;color:var(--muted);font-size:.96rem;line-height:1.6}
+.card p strong{color:var(--ink)}
+.notice{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;max-width:860px}
+.notice p{margin:6px 0;color:var(--muted)} .notice p strong{color:var(--ink)}
+/* Timeline */
+.timeline{position:relative;margin:8px 0 0 8px;padding-left:28px;border-left:3px solid var(--line);display:grid;gap:12px}
+.tl{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.tl::before{content:"";position:absolute;left:-39px;top:22px;width:16px;height:16px;border-radius:50%;background:var(--green);border:3px solid var(--bg)}
+.tl .when{font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;color:var(--green);letter-spacing:.03em}
+.tl strong.title{display:block;font-size:1.05rem;margin:4px 0 4px}
+.tl p{margin:4px 0;color:var(--muted);font-size:.96rem} .tl p strong{color:var(--ink)}
+.tl details{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.tl summary{cursor:pointer;font-weight:700;font-size:.92rem;color:var(--green);min-height:44px;display:flex;align-items:center}
+/* Filters + validation */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;position:sticky;top:68px;z-index:10;background:var(--bg);padding:8px 0}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:11px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;min-height:46px;font-size:.94rem}
+.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}
+@media(prefers-color-scheme:dark){.filters button.active{background:#e6f2e9;color:#0b2e1b;border-color:#e6f2e9}}
+.badge{display:inline-flex;align-items:center;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border-radius:999px;white-space:normal;max-width:100%;line-height:1.3;text-align:center}
+.b-ok{background:var(--ok-bg);color:var(--ok)} .b-part{background:var(--amber-bg);color:var(--amber)} .b-bad{background:var(--red-bg);color:var(--red)}
+@media(prefers-color-scheme:dark){.b-ok{color:#86efac}.b-part{color:#fcd34d}.b-bad{color:#fca5a5}}
+.valid{display:grid;gap:12px}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0;max-width:100%}
+.vcard header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;min-width:0}
+.vcard header h3{flex:1 1 200px;min-width:0;overflow-wrap:break-word}
+.vcard .badge{flex:none}
+@media(max-width:560px){.vcard header{flex-direction:column}.vcard header h3{flex:none;width:100%}}
+.vcard p{color:var(--muted);margin:8px 0;font-size:.97rem} .vcard p strong{color:var(--ink)}
+.src{font-size:.84rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px;overflow-wrap:anywhere} .src a{overflow-wrap:anywhere;word-break:break-word;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.card,.tl,.sum-card,.profile{min-width:0} p,li,h3{overflow-wrap:break-word}
+details.acc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 18px}
+details.acc+details.acc{margin-top:10px}
+details.acc summary{cursor:pointer;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;min-height:52px;font-size:1rem;line-height:1.35}
+details.acc p{color:var(--muted);font-size:.97rem} details.acc p strong,details.acc li strong{color:var(--ink)}
+/* Calculator */
+.calc{background:var(--green);color:#fff;border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+@media(prefers-color-scheme:dark){.calc{background:#123524}}
+.calc h3{color:#fff;font-size:1.25rem}
+.calc p{color:#d6eadc;font-size:.96rem}
+.calc label{font-weight:700;font-size:.92rem;display:block}
+.calc input{width:100%;padding:15px;border-radius:12px;border:0;font-size:1.15rem;margin:8px 0 12px;font-family:inherit;background:#fff;color:#111}
+.calc button{width:100%;padding:15px;border:0;border-radius:12px;background:var(--accent);color:#111;font-weight:800;font-size:1rem;cursor:pointer;min-height:52px;font-family:inherit}
+.calc-result{margin-top:14px;background:rgba(255,255,255,.14);padding:16px;border-radius:12px;display:none;line-height:1.6;font-size:.97rem}
+.calc .fine{font-size:.84rem;color:#cfe6d6}
+/* Tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);max-width:100%}
+.table-wrap table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:560px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);position:sticky;top:0;font-size:.88rem}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.table-hint{font-size:.84rem;color:var(--muted);margin:8px 2px 0}
+.sources{font-size:.92rem} .sources li{margin-bottom:10px;line-height:1.55} .sources a{word-break:break-word}
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;line-height:1.6;max-width:860px}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:none}}
+#toTop{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding)));z-index:50;background:var(--green);color:#fff;border:0;border-radius:999px;padding:13px 18px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:var(--shadow);display:none;min-height:48px}
+@media(prefers-color-scheme:dark){#toTop{background:#e6f2e9;color:#0b2e1b}}
+.hidden-by-search{display:none !important}
+@media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}.profiles{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){ .grid2,.grid3{grid-template-columns:1fr} .filters{top:60px} .search-row{flex-direction:column}.search-row button{width:100%} }
+@media(max-width:520px){.summary-grid,.profiles{grid-template-columns:1fr} h1{font-size:2.15rem} .wrap{padding:0 14px 80px} }
+@media(max-width:640px){
+  .table-wrap{overflow-x:visible}
+  .table-wrap table{min-width:0;font-size:.93rem}
+  .table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .table-wrap tr{display:block;padding:8px 0;border-bottom:2px solid var(--line)}
+  .table-wrap td{display:block;border-bottom:0;padding:5px 14px}
+  .table-wrap td:first-child{font-weight:700}
+  .table-wrap td.num{text-align:left;white-space:normal}
+  .table-wrap td:empty{display:none}
+  .table-wrap td::before{display:block;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .tbl-a td:nth-child(1)::before{content:"Item"}
+  .tbl-a td:nth-child(2)::before{content:"Alíquota em 2027"}
+  .tbl-a td:nth-child(3)::before{content:"Observação"}
+  .tbl-b td:nth-child(1)::before{content:"Indicador"}
+  .tbl-b td:nth-child(2)::before{content:"Valor"}
+  .tbl-b td:nth-child(3)::before{content:"Observação"}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto} .flash{animation:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#topo"><i aria-hidden="true">§</i> Reforma Tributária</a>
+    <nav class="nav-desktop" aria-label="Navegação principal" id="navDesktop">
+      <a href="#conteudo">Conteúdo</a><a href="#resumo">Resumo</a><a href="#cronograma">Cronograma</a><a href="#para-voce">Para você</a><a href="#seletivo">Seletivo</a><a href="#validacao">Checagem</a><a href="#empresas">Empresas</a><a href="#fontes">Fontes</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navMobile">Menu ☰</button>
+  </div>
+  <nav class="nav-mobile" id="navMobile" aria-label="Menu">
+    <a href="#conteudo">Ir direto ao conteúdo <span>›</span></a>
+    <a href="#resumo">Resumo — o que muda <span>›</span></a>
+    <a href="#cronograma">Cronograma 2026–2033 <span>›</span></a>
+    <a href="#para-voce">Para você — MEI, autônomo e freelancer <span>›</span></a>
+    <a href="#seletivo">Imposto Seletivo 2027 <span>›</span></a>
+    <a href="#validacao">Checagem — 15 afirmações <span>›</span></a>
+    <a href="#empresas">Empresas — split, crédito e Simples <span>›</span></a>
+    <a href="#ajuste">Ajuste fiscal e dividendos <span>›</span></a>
+    <a href="#omitidas">O que ficou de fora — 12 mudanças <span>›</span></a>
+    <a href="#fontes">Fontes <span>›</span></a>
+  </nav>
+</header>
+
+<div class="wrap" id="topo">
+<main id="conteudo">
+<!-- HERO -->
+<div class="hero">
+  <span class="date-badge">📅 Referência: <strong>9 de dezembro de 2026</strong> &nbsp;•&nbsp; EC 132/2023 • LC 214/2025 • LC 227/2026 • LC 238/2026 • LC 239/2026</span>
+  <h1>Reforma Tributária: <em>o que muda</em>, sem rodeio.</h1>
+  <p class="lead">A CBS substitui PIS e Cofins em 2027, o IBS substitui ICMS e ISS até 2033 — e quem vende ou presta serviço com habitualidade precisa entender as novas regras agora.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#cronograma">Ver o que muda em 2027 →</a>
+    <a class="btn btn-accent" href="#calculadora">Testar se preciso de CNPJ</a>
+    <a class="btn" href="#validacao">Ir direto à checagem</a>
+  </div>
+  <p style="color:var(--muted);font-size:.95rem;max-width:760px;margin-top:14px">A CBS substitui PIS e Cofins em 1º de janeiro de 2027. O IBS substitui ICMS e ISS entre 2029 e 2033. Pessoa física que vende ou presta serviço com habitualidade vira contribuinte, o crédito passa a depender do pagamento e o imposto passa a ser cobrado no destino. Esta página valida, com fontes oficiais, as afirmações mais comentadas sobre a reforma — e traz as mudanças importantes que costumam ficar de fora da conversa.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+    <span class="badge b-ok" style="font-size:.8rem;padding:8px 12px">✓ Núcleo da reforma confirmado</span>
+    <span class="badge b-part" style="font-size:.8rem;padding:8px 12px">10 de 15 afirmações corrigidas ou ressalvadas</span>
+    <span class="badge b-ok" style="font-size:.8rem;padding:8px 12px">12 mudanças omitidas detalhadas</span>
+  </div>
+</div>
+
+<!-- SUMMARY CARDS -->
+<div class="summary-grid" aria-label="Números que mais importam">
+  <a class="sum-card" href="#cronograma"><span class="k">CBS • Federal</span><b>01/01/2027</b><span>CBS plena no lugar de PIS e Cofins. Referência do TCU: 11,3% — efetiva de 11,2% em 2027/2028.</span><span class="go">Ver cronograma →</span></a>
+  <a class="sum-card" href="#cronograma"><span class="k">IBS • Estados e municípios</span><b>2029–2033</b><span>Transição do IBS. ICMS e ISS são extintos em 2033.</span><span class="go">Ver transição →</span></a>
+  <a class="sum-card" href="#para-voce"><span class="k">Nanoempreendedor</span><b>R$ 40,5 mil</b><span>Limite de 2026. Em 2027, R$ 55 mil se confirmado o teto do MEI de R$ 110 mil. Dispensa de CNPJ até 31/12/2028.</span><span class="go">Testar meu caso →</span></a>
+  <a class="sum-card" href="#seletivo"><span class="k">Imposto Seletivo</span><b>02/02/2027</b><span>Começa em fevereiro, não em janeiro. Veja a tabela completa de alíquotas de 2027.</span><span class="go">Ver tabela →</span></a>
+</div>
+<div class="card" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+  <div><strong style="font-size:1.05rem">R$ 636,8 bilhões</strong> <span style="color:var(--muted)">— previsão de CBS no PLOA 2027 (PLN 24/2026). Não são R$ 750 bi: os R$ 750,4 bi são todos os tributos sobre o consumo.</span></div>
+  <a class="btn" href="#validacao" style="min-height:44px;padding:9px 14px">Por que esse número importa →</a>
+</div>
+
+<!-- SEARCH -->
+<div class="searchbox" role="search">
+  <label for="q">🔎 Procurando algo específico?</label>
+  <p>Busque por um tema — por exemplo: <em>PIX, MEI, split, cashback, cesta básica, dividendos</em>. A página destaca onde o termo aparece.</p>
+  <div class="search-row">
+    <input id="q" type="search" placeholder="Digite aqui: MEI, PIX, split payment, cashback…" autocomplete="off" aria-label="Buscar no conteúdo da página">
+    <button type="button" id="clearSearch">Limpar</button>
+  </div>
+  <div class="search-meta" id="searchMeta" aria-live="polite">Dica: use os atalhos abaixo se preferir ir direto ao seu caso.</div>
+  <div class="profiles">
+    <a class="profile" href="#para-voce" data-goto="para-voce"><strong>Sou MEI / autônomo</strong><span>Teto, perdão de dívidas e quando preciso de CNPJ.</span><span class="go">Ver minha parte →</span></a>
+    <a class="profile" href="#empresas" data-goto="empresas"><strong>Tenho empresa</strong><span>Split, crédito, RAD, Simples híbrido e fluxo de caixa.</span><span class="go">Ver empresas →</span></a>
+    <a class="profile" href="#para-voce" data-goto="calculadora"><strong>Recebo PIX / sou freelancer</strong><span>Habitualidade, nanoempreendedor e o teste rápido de limite.</span><span class="go">Fazer o teste →</span></a>
+    <a class="profile" href="#cronograma" data-goto="cronograma"><strong>Quero saber o que muda em 2027</strong><span>CBS, Seletivo, split opcional e CNPJ de pessoa física.</span><span class="go">Ver 2027 →</span></a>
+  </div>
+</div>
+
+<div class="notice" style="margin-top:18px"><strong>Como ler esta página:</strong><p>Cada afirmação recebe um selo — <span class="badge b-ok">Confirmada</span> <span class="badge b-part">Parcialmente correta</span> <span class="badge b-bad">Incorreta</span> — com o que a fonte oficial realmente diz. Onde o número é estimativa, projeção ou depende de lei orçamentária, isso está escrito. Isto é informação sobre a lei, não orientação fiscal para um caso concreto. Cada seção começa com um <strong>“Em resumo”</strong> de 2–3 linhas: leia só ele para entender o essencial, e abra os detalhes quando precisar.</p></div>
+<!-- RESUMO -->
+<section id="resumo">
+<h2><span class="num">01 • O essencial</span>O novo desenho em 6 pontos</h2>
+<div class="resumo"><strong>Em resumo:</strong><p>Dois impostos novos — CBS (federal) e IBS (estados e municípios) — com a mesma lógica: base ampla, crédito amplo, cobrança por fora do preço e no local de consumo. Crédito só com imposto pago, e pessoa física habitual entra no sistema.</p></div>
+<div class="grid3">
+<div class="card"><h3>IVA dual</h3><p><strong>CBS</strong> é federal e substitui PIS/Cofins. <strong>IBS</strong> é de estados e municípios e substitui ICMS/ISS. Os dois têm a mesma lógica: base ampla, crédito amplo e cobrança “por fora” do preço.</p></div>
+<div class="card"><h3>“Operação onerosa”</h3><p>Acaba a divisão rígida mercadoria × serviço. Praticamente tudo que é vendido ou prestado mediante pagamento entra na base — inclusive atividades que hoje estão fora, como locação em certas condições.</p></div>
+<div class="card"><h3>No destino</h3><p>O imposto pertence ao local onde mora o consumidor (LC 214/2025, art. 11), não onde está a empresa. É o fim do desenho que alimentava a guerra fiscal — mas a repartição migra de forma gradual, de 2029 a 2078.</p></div>
+<div class="card"><h3>Crédito só com pagamento</h3><p>Não basta ter a nota. O crédito do regime regular só nasce quando o débito da operação é extinto — por pagamento, compensação, split payment ou RAD.</p></div>
+<div class="card"><h3>Split payment</h3><p>Na liquidação, a parcela do imposto é separada e vai direto ao Fisco. O sistema foi dimensionado para cerca de 70 bilhões de documentos por ano — volume de dados de 150 a 170 vezes o do Pix, segundo Receita e Serpro.</p></div>
+<div class="card"><h3>Quem não tinha CNPJ passa a ter</h3><p>Pessoa física com atividade habitual e receita acima do limite do nanoempreendedor precisa do CNPJ de pessoa física com atividade econômica para emitir documento fiscal. Não vira empresa nem MEI, e não muda o IRPF por si só.</p></div>
+</div>
+</section>
+
+<!-- CRONOGRAMA -->
+<section id="cronograma">
+<h2><span class="num">02 • Datas</span>Cronograma que vale</h2>
+<div class="resumo"><strong>Em resumo:</strong><p>2026 é ano de teste. Em 01/01/2027 entra a CBS plena e o CNPJ de pessoa física; em 02/02/2027, o Imposto Seletivo. O IBS sobe de 2029 a 2032 e, em 2033, ICMS e ISS acabam. Confundir as datas é a origem da maioria dos erros.</p></div>
+<div class="timeline">
+<div class="tl"><span class="when">2026</span><strong class="title">Ano de teste</strong><p>CBS de 0,9% e IBS de 0,1% destacados na nota, compensáveis com PIS/Cofins, com dispensa de recolhimento para quem cumpre as obrigações acessórias (LC 214/2025, arts. 343–348).</p></div>
+<div class="tl"><span class="when">01/01/2027</span><strong class="title">CBS plena no lugar de PIS e Cofins</strong><p>IPI vai a zero, exceto produtos com industrialização incentivada na Zona Franca de Manaus. Começa a obrigatoriedade do CNPJ de pessoa física (PFAE 413-8) para quem atua com habitualidade acima do limite do nanoempreendedor.</p><details><summary>O que fazer até lá?</summary><p>Some sua receita bruta anual, compare com os limites do nanoempreendedor e, se estiver acima, faça o cadastro gratuito da PFAE — ou avalie o MEI com um contador. Detalhes na seção <a href="#para-voce">Para você</a>.</p></details></div>
+<div class="tl"><span class="when">02/02/2027</span><strong class="title">Imposto Seletivo</strong><p>A MP 1.399/2026, de 04/11/2026, fixou os efeitos a partir de 02/02/2027, por causa da anterioridade de 90 dias. Não começa em janeiro.</p><details><summary>Ver alíquotas de 2027</summary><p>Cigarros 66,7% + R$ 3,50 por maço, bebidas açucaradas 2,6%, bets 0,5% e mais — tabela completa na seção <a href="#seletivo">Imposto Seletivo</a>.</p></details></div>
+<div class="tl"><span class="when">2027</span><strong class="title">Split payment apenas opcional e gradual, só entre empresas (B2B)</strong><p>Não há obrigatoriedade em 01/01/2027. A data de 2028 é expectativa da Receita, sem data fixada em norma até 04/12/2026.</p></div>
+<div class="tl"><span class="when">31/12/2028</span><strong class="title">Fim da dispensa do nanoempreendedor</strong><p>Fim da dispensa de CNPJ e de documento fiscal (Ato Conjunto RFB/CGIBS nº 6/2026) e da dispensa de CNPJ para produtor rural e transportador autônomo de carga (Ato Conjunto nº 8/2026).</p></div>
+<div class="tl"><span class="when">2029–2032</span><strong class="title">IBS sobe e ICMS/ISS caem</strong><p>IBS a 10%, 20%, 30% e 40% da alíquota cheia; ICMS/ISS a 90%, 80%, 70% e 60%.</p></div>
+<div class="tl"><span class="when">2033</span><strong class="title">Regime pleno</strong><p>ICMS e ISS extintos. IBS e CBS passam a ser os únicos impostos sobre o consumo, ao lado do Imposto Seletivo.</p></div>
+</div>
+</section>
+
+<!-- PARA VOCE -->
+<section id="para-voce">
+<h2><span class="num">03 • Para você</span>Pessoa física: quem precisa agir antes de 01/01/2027</h2>
+<div class="resumo"><strong>Em resumo:</strong><p>Se você vende ou presta serviço com habitualidade e passa do limite do nanoempreendedor (R$ 40,5 mil em 2026; R$ 55 mil projetados para 2027), precisará do CNPJ de pessoa física. Abaixo do limite, salário ou rateio informal, por enquanto nada muda. Faça o teste rápido abaixo.</p></div>
+<div class="grid2">
+<div>
+<div class="card"><h3>✅ Precisa do CNPJ de pessoa física (PFAE 413-8) se:</h3><p>• vende bens ou presta serviços de forma <strong>habitual ou profissional</strong>;<br>• a receita bruta anual passa do limite do nanoempreendedor;<br>• não tem MEI ou empresa naquela mesma atividade.<br><br>A inscrição é gratuita, pelo portal da Receita, com conta gov.br prata ou ouro. Não cria empresa, não obriga a virar MEI e não altera, por si só, o Imposto de Renda.</p></div>
+<div class="card" style="margin-top:12px"><h3>Não precisa, por enquanto, se:</h3><p>• é <strong>nanoempreendedor</strong> — dispensado de CNPJ e de nota até 31/12/2028;<br>• recebe <strong>salário</strong> — fora do IBS/CBS;<br>• é <strong>produtor rural ou transportador autônomo de carga</strong> não contribuinte — dispensado do CNPJ em 2027–2028 (Ato Conjunto 8/2026), mas não de documento fiscal;<br>• é <strong>motorista ou entregador de aplicativo</strong> — no teste do limite, conta só 25% do bruto;<br>• faz apenas <strong>rateio informal</strong> (ex.: dividir um churrasco) — não há relação de consumo nem atividade econômica. Guardar as notas da compra é a forma prática de provar o rateio.</p></div>
+</div>
+<div class="calc" id="calculadora">
+<h3 style="margin-top:0">🧮 Teste rápido: nanoempreendedor?</h3>
+<p><strong>Como usar:</strong> informe quanto você fatura por ano com vendas ou serviços como pessoa física (não é o PIX do mês). Toque em verificar — o resultado aparece na hora, com a explicação.</p>
+<label for="receita">Sua receita bruta anual (R$)</label>
+<input id="receita" type="number" min="0" step="100" placeholder="Ex.: 48000" inputmode="decimal">
+<button id="calcBtn" type="button">Verificar pelos limites de 2026 e 2027</button>
+<div class="calc-result" id="calcResult" aria-live="polite"></div>
+<p class="fine">Limites usados: R$ 40.500/ano (2026) e R$ 55.000/ano (2027, se confirmado o teto do MEI de R$ 110 mil na LOA 2027). Habitualidade, profissão regulamentada e já ter MEI também mudam o resultado — confirme o caso concreto com um contador. O teste legal é anual — não é o total que cai no Pix em um mês.</p>
+</div>
+</div>
+</section>
+
+<!-- SELETIVO -->
+<section id="seletivo">
+<h2><span class="num">04 • Imposto Seletivo</span>Imposto Seletivo em 2027: as alíquotas concretas</h2>
+<div class="resumo"><strong>Em resumo:</strong><p>O Seletivo taxa bens e serviços prejudiciais à saúde e ao meio ambiente a partir de 02/02/2027, com lista fechada em lei. Cigarros pagam 66,7% + R$ 3,50 por maço; bebidas açucaradas, 2,6%; bets, 0,5%; bens minerais, 0% em 2027.</p></div>
+<p class="sub">O Seletivo incide sobre produção, extração, comercialização ou importação de bens e serviços prejudiciais à saúde e ao meio ambiente, com efeitos a partir de <strong>02/02/2027</strong> (MP 1.399/2026). A tabela de 2027 é esta:</p>
+<div class="table-wrap"><table class="tbl-a">
+<thead><tr><th>Item</th><th>Alíquota em 2027</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Cigarros</td><td><strong>66,7% + R$ 3,50 por maço</strong></td><td>Percentual sobre a base definida na MP, mais parcela fixa por maço</td></tr>
+<tr><td>Bebidas alcoólicas destiladas</td><td><strong>Até 24%</strong></td><td>Conforme o produto e o teor</td></tr>
+<tr><td>Cerveja de malte</td><td><strong>4,2%</strong></td><td></td></tr>
+<tr><td>Bebidas açucaradas</td><td><strong>2,6%</strong></td><td>NCM 2202.10.00</td></tr>
+<tr><td>Carros de passeio</td><td><strong>Base de 6,3%</strong></td><td>Ajustada por potência, combustível, eficiência e outros critérios legais</td></tr>
+<tr><td>Picapes</td><td><strong>Até 11,4%</strong></td><td>Conforme potência e demais critérios</td></tr>
+<tr><td>Embarcações de recreio a motor</td><td><strong>7,8% a 12%</strong></td><td></td></tr>
+<tr><td>Aeronaves</td><td><strong>6,8%</strong></td><td></td></tr>
+<tr><td>Loterias, apostas e fantasy sport</td><td><strong>0,5%</strong></td><td>Bets estão na lista, nesta alíquota em 2027</td></tr>
+<tr><td>Bens minerais</td><td><strong>0% em 2027</strong></td><td>Constam da lista, sem cobrança no primeiro ano</td></tr>
+</tbody></table></div>
+<p class="table-hint">No celular, cada linha vira um bloco com os rótulos das colunas — nada fica escondido.</p>
+<div class="grid3" style="margin-top:14px">
+<div class="card"><h3>Lista fechada</h3><p>Os itens tributados estão no <strong>art. 409 e no Anexo XVII da LC 214/2025</strong>. Incluir um novo item — carne, ultraprocessados ou qualquer outro — exige <strong>alteração legal</strong>. Não é uma inclusão administrativa livre do governo.</p></div>
+<div class="card"><h3>Carro elétrico entra, mas paga menos</h3><p>Veículos elétricos estão na lista de veículos, com alíquota <strong>variável por eficiência, potência e emissões</strong> — em geral menor que a do veículo a combustão equivalente, com hipóteses de alíquota zero nas condições legais (como taxistas e pessoas com deficiência).</p></div>
+<div class="card"><h3>Açúcar zero × bebida açucarada 2,6%</h3><p>O <strong>açúcar</strong> dos NCMs do Anexo I da LC 214/2025 tem <strong>alíquota zero de IBS/CBS</strong>, por integrar a cesta básica. Já a <strong>bebida açucarada</strong> (NCM 2202.10.00) paga <strong>Imposto Seletivo de 2,6%</strong> em 2027. A classificação é pelo NCM, não pelo nome do produto.</p></div>
+</div>
+</section>
+
+<!-- POR DENTRO X POR FORA -->
+<section id="por-dentro">
+<h2><span class="num">05 • Entenda o percentual</span>Imposto “por dentro” × “por fora”</h2>
+<div class="resumo"><strong>Em resumo:</strong><p>Hoje o ICMS está embutido no preço (“por dentro”), então 17% nominais pesam 20,48% sobre o preço limpo. IBS e CBS serão destacados “por fora”. Por isso, comparar os percentuais diretamente engana.</p></div>
+<p class="sub">Parte da confusão com os percentuais da reforma vem da forma de cálculo, não só do tamanho da alíquota.</p>
+<div class="grid2">
+<div class="card"><h3>ICMS: por dentro</h3><p>O ICMS <strong>integra a própria base de cálculo</strong>. Uma alíquota nominal de <strong>17% por dentro</strong> equivale a cerca de <strong>20,48% sobre o preço sem o imposto</strong> — o percentual efetivo sobre o valor “limpo” é maior que o número que aparece na lei.</p></div>
+<div class="card"><h3>IBS e CBS: por fora</h3><p>IBS e CBS são calculados <strong>por fora</strong>, destacados sobre o valor da operação, sem entrarem na própria base. Por isso, uma alíquota combinada em torno de 30% <strong>não significa automaticamente que tudo ficará 30% mais caro</strong>: a comparação correta é entre o imposto efetivamente embutido hoje e o destacado no novo sistema.</p></div>
+</div>
+</section>
+<!-- VALIDACAO -->
+<section id="validacao">
+<h2><span class="num">06 • Checagem</span>Validação das afirmações mais comentadas</h2>
+<div class="resumo"><strong>Em resumo:</strong><p>15 afirmações checadas contra Planalto, Receita Federal, Senado, TCU, CGIBS e Ministério da Fazenda. Use os filtros para ver só confirmadas, parciais ou incorretas — e a busca no topo para achar um tema dentro da checagem.</p></div>
+<p class="sub">Toque em um filtro para encurtar a lista. Os selos coloridos mostram o veredito de cada item.</p>
+<div class="filters" role="group" aria-label="Filtrar validação">
+<button class="active" data-filter="all">Todas (15)</button>
+<button data-filter="ok">✓ Confirmadas</button>
+<button data-filter="part">Parcialmente corretas</button>
+<button data-filter="bad">✕ Incorretas</button>
+</div>
+
+<div class="valid" id="validList">
+<article class="vcard" data-status="part"><header><h3>1. CBS em 01/01/2027, alíquota do TCU de 11,34% e possível alta para ~12%</h3><span class="badge b-part">Parcialmente correta</span></header><p><strong>O que está certo:</strong> a CBS começa em 01/01/2027 substituindo PIS e Cofins, e o TCU calculou <strong>11,3468%</strong>, arredondado para 11,3% (Acórdão de 28/10/2026, TC 006.529/2026-7). O Senado fixa a alíquota por resolução até 15/12/2026.</p><p><strong>A correção:</strong> “~12%” não é projeção oficial vigente. Os 12,5% que circularam são o <em>hiato de conformidade</em> sugerido pelo relator — parâmetro que, se adotado, <em>baixaria</em> a CBS para algo entre 8% e 9,3%. Além disso, a alíquota efetiva em 2027/2028 é a de referência menos 0,1 ponto percentual (art. 347): <strong>11,2%</strong>, se mantidos os 11,3%.</p><p class="src">Fonte: <a href="https://portal.tcu.gov.br/imprensa/noticias/tcu-calcula-aliquota-de-referencia-de-113-para-novo-tributo-sobre-consumo" target="_blank" rel="noopener">TCU — alíquota de referência de 11,3%</a> • <a href="https://sites.tcu.gov.br/reforma-tributaria/visao-cbs-2027.html" target="_blank" rel="noopener">Painel TCU CBS 2027</a></p></article>
+
+<article class="vcard" data-status="ok"><header><h3>2. IBS em transição de 2029 a 2033, substituindo ICMS e ISS</h3><span class="badge b-ok">Confirmada</span></header><p>ADCT, arts. 128–129: ICMS e ISS caem para 90%, 80%, 70% e 60% em 2029, 2030, 2031 e 2032, e são <strong>extintos em 2033</strong>. O IBS fica em 0,1% em 2027–2028 (0,05% estadual + 0,05% municipal).</p></article>
+
+<article class="vcard" data-status="part"><header><h3>3. Imposto Seletivo em fevereiro de 2027 e IPI mantido por PEC</h3><span class="badge b-part">Parcialmente correta</span></header><p><strong>Seletivo:</strong> correto — MP 1.399/2026 fixou efeitos a partir de <strong>02/02/2027</strong>. <strong>IPI:</strong> vai a zero em 01/01/2027, exceto Zona Franca. A <strong>PEC 22/2026</strong>, protocolada em 05/11/2026, apenas <em>propõe</em> manter o IPI até o Seletivo produzir efeitos. Até 04/12/2026, aguardava despacho, <strong>sem aprovação</strong>. Não é fato consumado.</p><p class="src">Fonte: <a href="https://www.contabeis.com.br/noticias/80725/pec-22-2026-propoe-manter-ipi-ate-inicio-do-imposto-seletivo/" target="_blank" rel="noopener">PEC 22/2026 — manutenção do IPI proposta</a></p></article>
+
+<article class="vcard" data-status="ok"><header><h3>4. Pessoa física habitual vira contribuinte e precisa de CNPJ de pessoa física</h3><span class="badge b-ok">Confirmada — com nuances</span></header><p>LC 214/2025, art. 21: quem vende bens ou presta serviços de forma habitual ou profissional é contribuinte de IBS/CBS, ainda que em profissão não regulamentada. A inscrição é a <strong>PFAE, Natureza Jurídica 413-8</strong> (ADE Cocad 96, DOU 30/11/2026), aberta em 30/11/2026, obrigatória em 01/01/2027.</p><p><strong>Nanoempreendedor</strong> (art. 26, IV): receita abaixo de 50% do teto do MEI e sem adesão ao MEI — <strong>R$ 40,5 mil/ano em 2026</strong>. Com a LC 238/2026, o MEI vai a R$ 110 mil em 2027 e R$ 140 mil em 2028, logo o nano iria a <strong>R$ 55 mil e R$ 70 mil</strong> — mas o art. 3º condiciona a ampliação à previsão da renúncia nas leis orçamentárias de 2027 a 2029. O nano está <strong>dispensado de CNPJ e de documento fiscal até 31/12/2028</strong> (Ato Conjunto 6/2026). A exclusão de profissões regulamentadas vem da remissão aos §§ 4º e 4º-B do art. 18-A da LC 123/2006.</p><p><strong>Incerteza que permanece:</strong> as fontes divergem sobre qual ano de receita e qual teto valem no teste de 2027. Não há um número mensal definitivo — o critério é a receita bruta anual.</p><p class="src">Fonte: <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/rfb-disponibiliza-funcionalidades-para-pessoas-fisicas-com-atividade-economica-pfae-e-expansao-do-atendimento-ao-produtor-rural-prpf" target="_blank" rel="noopener">Receita Federal — PFAE / CNPJ 413-8 (01/12/2026)</a></p></article>
+
+<article class="vcard" data-status="part"><header><h3>5. Split payment atrasado, com API em março e obrigatoriedade em 01/01/2028</h3><span class="badge b-part">Parcialmente correta</span></header><p>Correto que <strong>não há split obrigatório em 01/01/2027</strong>: 2027 é opcional e gradual, só B2B. Mas o cronograma de março a outubro de 2027 é <strong>planejamento apresentado pela federação do setor financeiro (Fin) em 10/11/2026</strong>, não ato oficial da Receita ou do CGIBS. E a obrigatoriedade “em 2028” é <strong>expectativa da Receita, sem data fixada em norma</strong> — não há fonte oficial para 01/01/2028. Confirmado, sim, o tamanho: cerca de 70 bilhões de documentos/ano, 150 a 170 vezes o volume de dados do Pix.</p></article>
+
+<article class="vcard" data-status="ok"><header><h3>6. Crédito só quando o fornecedor pagar — e o RAD</h3><span class="badge b-ok">Confirmada</span></header><p>Constituição, art. 156-A, § 5º, II, e LC 214/2025, art. 47: no regime regular, o crédito só surge quando o débito é extinto (art. 27) — por compensação, pagamento, split payment, pagamento pelo responsável ou <strong>RAD</strong>. O RAD (art. 36) é o recolhimento pelo adquirente: quem compra recolhe o imposto do fornecedor quando o meio de pagamento não permite split, para tomar o crédito na hora. A API do RAD foi liberada em 17/11/2026 e ele opera a partir de janeiro de 2027.</p><p><strong>Nuance de transição (art. 48):</strong> enquanto <em>nenhuma</em> das duas modalidades — split ou RAD — estiver implementada, basta o destaque correto na nota. Com o RAD implementado, essa dispensa cai.</p></article>
+
+<article class="vcard" data-status="part"><header><h3>7. Simples híbrido, com opção até 20/12/2026</h3><span class="badge b-part">Parcialmente correta</span></header><p>O <strong>Simples híbrido existe</strong>: a empresa continua no Simples/DAS para os demais tributos e apura IBS e CBS pelo regime regular, por fora, gerando crédito integral ao comprador (Resoluções CGSN 186/2026 e 196/2026). <strong>O prazo está trocado:</strong> a opção para janeiro–junho de 2027 foi de 01/09 a <strong>30/10/2026 e já encerrou</strong>. O dia <strong>20/12/2026 é o fim da janela de cancelamento</strong> (03/11 a 20/12, Res. CGSN 194/2026). A próxima janela é em março de 2027, para julho–dezembro de 2027. MEI não participa do híbrido.</p></article>
+
+<article class="vcard" data-status="bad"><header><h3>8. “A LOA 2027 prevê R$ 750 bilhões de CBS”</h3><span class="badge b-bad">Incorreta na atribuição</span></header><p>Os <strong>R$ 750,4 bilhões são todos os tributos sobre o consumo</strong> no PLOA 2027 (PLN 24/2026). A composição é: <strong>CBS R$ 636,8 bi</strong> + Imposto Seletivo R$ 41,9 bi + resíduos de PIS/Pasep R$ 34,4 bi + Cofins R$ 31,8 bi + IPI R$ 5,5 bi. É um crescimento de 19% (+R$ 120,2 bi) sobre os R$ 630,2 bi esperados para 2026.</p><p>O comparativo de 2025 está certo: PIS/Pasep + Cofins somaram <strong>R$ 581,946 bilhões em 2025</strong> (Receita, 22/01/2026). Já os “~R$ 590 bi em 2026” não foram confirmados: só de janeiro a setembro de 2026 já foram R$ 466,55 bi, o que projeta o ano cheio bem acima disso.</p><p class="src">Fontes: <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/janeiro/arrecadacao-de-receitas-federais-alcanca-r-2-886-trilhoes-em-2025" target="_blank" rel="noopener">Receita — arrecadação 2025</a> • <a href="https://www.contabeis.com.br/noticias/79218/tributos-sobre-consumo-devem-render-r-750-4-bi-em-2027/" target="_blank" rel="noopener">PLOA 2027 — R$ 750,4 bi no total</a></p></article>
+
+<article class="vcard" data-status="part"><header><h3>9. Lei 15.270/2025: isenção de IR até R$ 5 mil custou R$ 29 bi e só arrecadou R$ 8 bi</h3><span class="badge b-part">Parcialmente correta</span></header><p>A lei, vigente desde 01/01/2026, isenta o IR até <strong>R$ 5.000/mês</strong>, com redução gradual até R$ 7.350/mês. A renúncia estimada é de <strong>R$ 25,8 bi em 2026</strong>. O imposto mínimo vai de 0% a 10% entre R$ 600 mil e R$ 1,2 milhão/ano — mas <strong>só é apurado na declaração de 2027</strong>, portanto não arrecada em 2026. O que arrecada em 2026 é a retenção de 10% sobre dividendos acima de R$ 50 mil/mês da mesma empresa.</p><p>Os “R$ 29 bi” eram a projeção inicial da tributação de dividendos. A arrecadação localizada foi de <strong>R$ 6,4 bi até outubro de 2026</strong>, com a previsão do ano cortada para <strong>R$ 10,5 bi</strong> em 22/09/2026. Os “~R$ 8 bi até novembro” são plausíveis por extrapolação, mas <strong>não foram localizados em publicação oficial da Receita</strong> até 04/12/2026.</p></article>
+
+<article class="vcard" data-status="ok"><header><h3>10. Contencioso tributário de 75% do PIB</h3><span class="badge b-ok">Confirmada — dado antigo</span></header><p>O número é do <strong>Insper, com dados até o fim de 2019</strong>: R$ 5,44 trilhões, 75% do PIB daquele ano. A atualização do Observatório do Contencioso, citada em agosto de 2026, mantém o patamar: <strong>R$ 5,69 trilhões, 74,8% do PIB</strong>. Ou seja, é um estoque medido em 2019 e atualizado, não uma medição nova de 2026. Para comparação, a média da OCDE é de cerca de 0,3% do PIB.</p></article>
+
+<article class="vcard" data-status="ok"><header><h3>11. Tributação no destino acaba com a guerra fiscal</h3><span class="badge b-ok">Confirmada — efeito gradual</span></header><p>O desenho está confirmado (CF, art. 156-A, § 1º, VII; LC 214/2025, art. 11). A ressalva é o prazo: a <strong>repartição da receita migra da origem para o destino entre 2029 e 2078</strong> — 50 anos —, com a fatia por receita histórica (2019–2026) caindo 1/45 ao ano após 2033. Não é um efeito instantâneo em 2027.</p></article>
+
+<article class="vcard" data-status="bad"><header><h3>12. “O Regulamento 2.0 foi prometido para novembro e ainda não foi publicado”</h3><span class="badge b-bad">Incorreta em 04/12/2026</span></header><p>O regulamento original é o <strong>Decreto 12.955/2026</strong>, de 29/04/2026, com <strong>620 artigos</strong> — “600” é uma aproximação aceitável. A consulta pública recebeu cerca de <strong>4.847 sugestões</strong> (847 do IBS + mais de 4.000 da CBS), não exatamente 5.000. E o ponto central: <strong>o Regulamento 2.0 já estava publicado</strong> — é o <strong>Decreto 13.194/2026, de 02/12/2026</strong>, em edição extra do DOU, tratando de pagamentos antecipados, DeRE, créditos, serviços financeiros, milhas e Zona Franca. Afirmar em 04/12 que ele “ainda não foi publicado” é falso. Também não foi localizada fonte para “1.200 artigos com o IPI”.</p><p class="src">Fonte: <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm" target="_blank" rel="noopener">Planalto — Decreto 12.955/2026</a></p></article>
+
+<article class="vcard" data-status="part"><header><h3>13. “Seis meses sem multa para quem agir de boa-fé”</h3><span class="badge b-part">Parcialmente correta</span></header><p>Houve o anúncio em novembro de 2026, mas a formalização é mais ampla e mais estreita ao mesmo tempo: o <strong>Ato Conjunto RFB/CGIBS nº 9/2026, publicado em 02/12/2026</strong>, regulamenta o Programa Nacional de Conformidade Tributária para 2027 — <strong>vale até 31/12/2027</strong>, não só 6 meses, com adesão automática. Porém a proteção cobre <strong>apenas penalidades de obrigações acessórias</strong> em caso de dúvida interpretativa relevante, com <strong>5 condições cumulativas</strong>. Não é anistia geral e não dispensa recolher o tributo.</p><p class="src">Fonte: <a href="https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/programa-de-conformidade-reconhece-boa-fe-do-contribuinte-na-transicao-da-reforma-tributaria" target="_blank" rel="noopener">Ministério da Fazenda — PNCT 2027 (02/12/2026)</a></p></article>
+
+<article class="vcard" data-status="part"><header><h3>14. “IVA total de 31,5%, o maior do mundo”</h3><span class="badge b-part">Parcialmente correta — é simulação</span></header><p>Não há alíquota total oficial fixada. Os <strong>31,3%</strong> são o teto de uma <em>simulação</em> noticiada pelo Valor Econômico: CBS de 11,3% + IBS estimado entre 19% e 20%. Outras contas dão menos: a Resolução CGIBS 14/2026 aponta <strong>27,91%</strong> (IBS 18,70% + CBS 9,21%); somando CBS de 11,3% + IBS de 18,7%, chega-se a 30,0%. A Hungria, com 27%, tem hoje a maior alíquota-padrão entre os países comparados. Se 30% a 31,3% se confirmarem em 2033, seria a maior — mas a comparação mistura uma estimativa futura com alíquotas vigentes hoje.</p></article>
+
+<article class="vcard" data-status="part"><header><h3>15. “O Comitê Gestor do IBS não tem dinheiro e pediu empréstimo”</h3><span class="badge b-part">Parcialmente correta — enquadramento enganoso</span></header><p>O financiamento por operação de crédito existe, mas é <strong>previsto na Constituição e na LC 214/2025</strong>, não um pedido avulso: a União custeia a instalação do CGIBS de 2025 a 2028, com ressarcimento em 20 parcelas semestrais a partir de 2029. O contrato foi assinado em <strong>27/10/2026, autorizando R$ 950 milhões</strong> referentes a 2025–2026; o total previsto é de R$ 3,8 bilhões até 2028. E o Comitê já funciona: editou o regulamento do IBS e atos conjuntos com a Receita ao longo de 2026.</p><p class="src">Fonte: <a href="https://www.cgibs.gov.br/comite-gestor-do-ibs-e-uniao-assinam-contrato-de-operacao-de-credito-para-financiar-a-implantacao-do-orgao" target="_blank" rel="noopener">CGIBS — operação de crédito de R$ 950 milhões (27/10/2026)</a></p></article>
+</div>
+<p id="validEmpty" style="display:none;color:var(--muted);padding:14px 0">Nenhum item neste filtro com o termo buscado. Limpe a busca ou escolha “Todas”.</p>
+</section>
+
+<!-- EMPRESAS -->
+<section id="empresas">
+<h2><span class="num">07 • Empresas</span>Empresas: split, crédito, RAD e Simples</h2>
+<div class="resumo"><strong>Em resumo:</strong><p>Crédito só com imposto pago empurra o mercado para RAD ou split já em 2027, mesmo sem obrigatoriedade. Some a isso a Apuração Assistida, o preço por fora e o fim do regime de caixa no Simples — o impacto é de fluxo de caixa, não só de alíquota.</p></div>
+<div class="grid2">
+<div class="card"><h3>Por que o split “opcional” vira obrigatório na prática</h3><p>Se o crédito só nasce quando o imposto é pago, esperar o fornecedor pagar significa esperar semanas pelo crédito. Quem usa o <strong>RAD</strong> — recolhe o imposto do fornecedor na compra — toma o crédito na hora. Por fluxo de caixa, a tendência é o mercado inteiro migrar para RAD ou split, mesmo sem obrigatoriedade formal em 2027.</p><p>E some a folga antiga: hoje é possível atrasar o imposto e parcelar depois. Com o split, o valor sai na liquidação. A discussão deixa de ser “pagar ou não” e vira pedido de restituição.</p></div>
+<div class="card"><h3>Apuração Assistida e preço “por fora”</h3><p>A partir de janeiro de 2027, Receita e CGIBS apresentam a <strong>Apuração Assistida Eletrônica (ApA-e)</strong>, pré-preenchida, até o dia 15 do mês seguinte (dia 20 para regimes específicos, com a nova declaração DeRE). IBS e CBS <strong>não entram na própria base</strong> (art. 12, § 2º) e são destacados por fora do preço.</p><p>No Simples, acaba o regime de caixa em 2027: a apuração passa a ser por competência, e quem usou caixa em 2026 precisa incluir em dezembro de 2026 o que ainda não recebeu.</p></div>
+</div>
+
+<div class="table-wrap" style="margin-top:14px"><table class="tbl-b">
+<thead><tr><th>Números verificados</th><th class="num">Valor</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>CBS — referência TCU</td><td class="num"><strong>11,3468% → 11,3%</strong></td><td>Efetiva 2027/2028: 11,2% (referência −0,1 p.p.)</td></tr>
+<tr><td>CBS prevista no PLOA 2027 (PLN 24/2026)</td><td class="num"><strong>R$ 636,8 bi</strong></td><td>Total do consumo: R$ 750,4 bi</td></tr>
+<tr><td>PIS/Cofins em 2025</td><td class="num"><strong>R$ 581,946 bi</strong></td><td>Receita Federal, 22/01/2026</td></tr>
+<tr><td>Dividendos / alta renda até out/2026</td><td class="num"><strong>R$ 6,4 bi</strong></td><td>Previsão do ano revisada para R$ 10,5 bi</td></tr>
+<tr><td>Financiamento do CGIBS</td><td class="num"><strong>R$ 950 mi</strong> (2025–2026)</td><td>Total previsto: R$ 3,8 bi até 2028</td></tr>
+<tr><td>Compras governamentais</td><td class="num"><strong>Redutor de 44,16%</strong> na CBS</td><td>TCU, 28/10/2026</td></tr>
+</tbody></table></div>
+<p class="table-hint">No celular, cada linha vira um bloco com os rótulos das colunas — nada fica escondido.</p>
+</section>
+
+<!-- AJUSTE -->
+<section id="ajuste">
+<h2><span class="num">08 • Ajuste fiscal</span>Ajuste fiscal fora da reforma do consumo: LC 239/2026 e dividendos</h2>
+<div class="resumo"><strong>Em resumo:</strong><p>A LC 239/2026 já é lei: pode limitar compensações em contingenciamento e eleva o redutor de benefícios para 20%, com efeito no lucro presumido só acima de R$ 5 milhões/ano. Já a tributação de dividendos a partir de R$ 5 mil/mês é só proposta — a regra vigente continua sendo a retenção de 10% acima de R$ 50 mil/mês por pagadora.</p></div>
+<p class="sub">Duas frentes paralelas à reforma do consumo que afetam empresas e sócios a partir de 2027 — uma já é lei, a outra é só proposta.</p>
+<div class="grid2">
+<div class="card"><h3>LC 239/2026: compensação, benefícios e lucro presumido</h3>
+<p>Publicada em <strong>24/11/2026</strong>, a LC 239/2026 autoriza o Executivo, em situação de <strong>contingenciamento preventivo</strong> do arcabouço fiscal, a reduzir por ato próprio a <strong>compensação de débitos federais com créditos de outros tributos</strong> administrados pela Receita. Não é proibição geral e imediata: o montante é vinculado ao esforço de contenção, os <strong>créditos de PIS/Cofins para compensar CBS foram ressalvados</strong> e os efeitos dependem de regulamentação.</p>
+<p>A mesma lei eleva de <strong>10% para 20%</strong> o redutor linear de benefícios fiscais federais e o aplica ao <strong>lucro presumido</strong>: acréscimo de 20% aos coeficientes de presunção <strong>somente sobre a parcela da receita bruta que exceder R$ 5 milhões no ano</strong>. Em serviços, o coeficiente de 32% vira 38,4% <strong>só sobre essa parcela excedente</strong> — não é 38,4% sobre o faturamento, nem um acréscimo de 20 pontos percentuais. Para empresa com receita até R$ 5 milhões/ano, o efeito direto no presumido pode ser nulo.</p>
+<p class="src">Fontes: <a href="https://www.machadomeyer.com.br/inteligencia-juridica/tributario/lc-239-26-limita-compensacoes-eleva-redutor-de-beneficios-fiscais-e-impoe-teto-ao-reidi" target="_blank" rel="noopener">Machado Meyer — LC 239/2026</a> • <a href="https://conjur.com.br/2026-nov-19/ajuste-fiscal-onera-lucro-presumido-e-ameaca-compensacao-tributaria/" target="_blank" rel="noopener">ConJur — ajuste fiscal e lucro presumido</a> • <a href="https://www.contabeis.com.br/noticias/81083/lucro-presumido-ajuste-aprovado-eleva-acrescimo-para-20" target="_blank" rel="noopener">Contábeis — acréscimo de 20%</a></p></div>
+<div class="card"><h3>Dividendos: regra vigente × propostas não aprovadas</h3>
+<p><strong>Regra vigente (Lei 15.270/2025):</strong> retenção de <strong>10%</strong> quando a mesma empresa paga mais de <strong>R$ 50 mil no mês</strong> em lucros ou dividendos ao mesmo beneficiário pessoa física, além do imposto mínimo anual para rendas acima de R$ 600 mil/ano, chegando a 10% a partir de R$ 1,2 milhão/ano, com regras próprias. Não existe, na lei, uma definição jurídica de “super-rico” acima de R$ 50 mil/mês — R$ 50 mil é apenas o limite mensal da retenção, por pagadora e beneficiário.</p>
+<p><strong>Alerta — propostas de novembro de 2026, sem efeito vigente:</strong> o <strong>PL 5.854/2026</strong> propõe alíquota fixa de 15% sobre dividendos; o <strong>PL 5.889/2026</strong>, apresentado em 17/11/2026, propõe isenção até R$ 5 mil/mês, faixa de transição entre R$ 5 mil e R$ 7.350 e alíquotas progressivas de 10% a 25% — e teve <strong>pedido de retirada dois dias depois</strong>. <strong>Nenhum dos dois foi aprovado.</strong> Tributação de dividendos a partir de R$ 5 mil/mês não é regra atual.</p></div>
+</div>
+</section>
+<!-- OMITIDAS -->
+<section id="omitidas">
+<h2><span class="num">09 • Além do básico</span>O que não foi falado — e muda o seu bolso</h2>
+<div class="resumo"><strong>Em resumo:</strong><p>Cashback para baixa renda, cesta básica com alíquota zero, reduções de 60% e 30%, regras para imóveis, marketplaces, MEI maior e IPVA para barco e avião. Toque em cada item para abrir só o que te interessa.</p></div>
+<p class="sub">Doze mudanças da mesma reforma que raramente entram na conversa, todas com fonte na LC 214/2025, na EC 132/2023 ou em atos de 2026. Toque para abrir cada uma.</p>
+
+<details class="acc" open><summary>1. Cashback para famílias de baixa renda <span aria-hidden="true">›</span></summary><p>Para família no <strong>CadÚnico com renda per capita de até meio salário mínimo</strong> (R$ 810,50 em 2026), com inclusão automática: devolução de <strong>100% da CBS e 20% do IBS</strong> no botijão de gás de até 13 kg e nas contas de energia, água, esgoto, gás canalizado e telecom; <strong>20% de CBS e IBS</strong> nas demais compras, exceto itens do Imposto Seletivo. Nas contas, vem como desconto na fatura; nas compras, como crédito até o dia 25 do mês seguinte. <strong>Só vale com CPF na nota</strong> de membro da família. CBS a partir de janeiro de 2027; IBS, de janeiro de 2029. (LC 214/2025, arts. 112–124)</p></details>
+
+<details class="acc"><summary>2. Cesta Básica Nacional com alíquota zero <span aria-hidden="true">›</span></summary><p>Arroz, feijão, leite, carnes, peixes (com exclusões), café, açúcar, sal, manteiga, margarina, fórmulas infantis, farinhas, massas e pão francês têm <strong>alíquota zero</strong> (art. 125 e Anexo I). Hortícolas, frutas e ovos também (art. 148, Anexo XV). Vale para <strong>qualquer comprador</strong>. Atenção: o enquadramento é pela classificação fiscal (NCM), não pelo nome na prateleira — pão francês é zero; pão de forma tem só redução de 60%.</p></details>
+
+<details class="acc"><summary>3. Reduções de 60%, 30% e regimes com 40% <span aria-hidden="true">›</span></summary><p><strong>Redução de 60%</strong> (paga 40% da alíquota padrão, art. 128): saúde, educação, medicamentos, dispositivos médicos, vários alimentos, higiene e limpeza de consumo popular (sabonete, creme dental, papel higiênico, fraldas, sabão em barra), insumos agropecuários, cultura, transporte coletivo, entre 13 grupos. <strong>Redução de 30%</strong> (art. 127): 18 profissões intelectuais regulamentadas — advogados, contadores, engenheiros, arquitetos, economistas, administradores, entre outras. Nos <strong>regimes específicos</strong>, bares e restaurantes, hotelaria, parques, agências de turismo e transporte intermunicipal/interestadual têm redução própria em torno de 40% — e, em restaurantes e hotelaria, <strong>quem compra não toma crédito</strong>.</p></details>
+
+<details class="acc"><summary>4. Regimes específicos: cada setor apura de um jeito <span aria-hidden="true">›</span></summary><p>Combustíveis têm incidência única, por unidade de medida. Serviços financeiros e planos de saúde têm base própria, com deduções específicas. Loterias e apostas têm regra própria. <strong>Imóveis:</strong> alíquota reduzida em 50% nas operações e em <strong>70% na locação</strong>, com redutor social de R$ 100 mil na venda de imóvel residencial novo e de R$ 600/mês na locação residencial. E a pessoa física vira contribuinte no setor imobiliário se, no ano anterior, teve <strong>receita de locação acima de R$ 240 mil com mais de 3 imóveis locados</strong>, ou vendeu mais de 3 imóveis com menos de 5 anos no patrimônio. Esses setores passam a entregar a <strong>DeRE</strong>, a Declaração de Regimes Específicos criada pelo Regulamento 2.0.</p></details>
+
+<details class="acc"><summary>5. Importação paga igual à compra interna; exportação é imune <span aria-hidden="true">›</span></summary><p>Na <strong>importação</strong>, IBS e CBS incidem com a mesma alíquota da operação interna, qualquer que seja a finalidade ou a habitualidade do importador. Em bens, o pagamento é até a entrega e <strong>só em dinheiro, sem compensar com saldo credor</strong>. Na <strong>exportação</strong>, há imunidade com manutenção dos créditos, e o ressarcimento do saldo pode ser pedido em 30, 60 ou 180 dias conforme o caso, com correção pela Selic se o Fisco não decidir no prazo (art. 39).</p></details>
+
+<details class="acc"><summary>6. Créditos antigos de ICMS e PIS/Cofins não somem — mas demoram <span aria-hidden="true">›</span></summary><p>Saldos de <strong>PIS/Cofins</strong> não usados até 01/01/2027 permanecem válidos, desde que escriturados na EFD-Contribuições, e podem compensar a CBS ou ser ressarcidos. Já o saldo de <strong>ICMS</strong> existente no fim de 2032, depois de homologado pelo estado, será compensado com o IBS em <strong>240 parcelas mensais corrigidas pelo IPCA, a partir de 2033</strong> — ou seja, em até 20 anos. Quem tem crédito acumulado precisa levantar, escriturar e homologar antes de 2033.</p></details>
+
+<details class="acc"><summary>7. A “trava” de 26,5% não é um teto <span aria-hidden="true">›</span></summary><p>O art. 475 da LC 214/2025 manda avaliar, com dados de 2030, se IBS + CBS passariam de 26,5% em 2033. Se passarem, o governo é <strong>obrigado a enviar um projeto ao Congresso até março de 2031 propondo</strong> a redução. É um dever de propor — <strong>não impede</strong> a alíquota de superar 26,5% entre 2027 e 2031.</p><p class="src">Fonte: <a href="https://precedentes.com.br/lei/lc-214-2025/475" target="_blank" rel="noopener">LC 214/2025, art. 475</a></p></details>
+
+<details class="acc"><summary>8. IPVA para barco e avião, e ITCMD progressivo <span aria-hidden="true">›</span></summary><p>A EC 132/2023 também mexeu fora do IVA: o <strong>IPVA passa a alcançar embarcações e aeronaves</strong> particulares, com exceções (aeronaves agrícolas, embarcações de pesca e de transporte com outorga, tratores e máquinas agrícolas, entre outras), e a alíquota pode variar por impacto ambiental. O <strong>ITCMD passa a ser obrigatoriamente progressivo</strong> em todo o país, com teto atual de 8% fixado pelo Senado, e o IPTU pode ter a base atualizada pelo Executivo municipal conforme lei local. Planejamento sucessório e frota ganham um custo novo, definido por lei estadual.</p></details>
+
+<details class="acc"><summary>9. Zona Franca de Manaus mantida até 2073 <span aria-hidden="true">›</span></summary><p>A reforma <strong>não extingue a ZFM</strong>. O IPI vai a zero em 2027, mas é mantido sobre produtos com fabricação equivalente na Zona Franca, e há <strong>créditos presumidos de IBS e CBS</strong> para a indústria incentivada (arts. 439–455). Com o fim gradual da guerra fiscal, a ZFM passa a ser a única região com incentivo estruturado dentro do novo IVA.</p></details>
+
+<details class="acc"><summary>10. Marketplaces podem responder pelo seu imposto <span aria-hidden="true">›</span></summary><p>Pelo art. 22 da LC 214/2025, a plataforma digital que intermedeia a venda responde por IBS/CBS: em substituição ao fornecedor do exterior, e solidariamente com o vendedor nacional <strong>se ele não emitir documento fiscal</strong> ou se a plataforma não prestar as informações exigidas. Na prática, marketplaces tendem a <strong>exigir nota do vendedor ou reter o tributo</strong> — quem vende sem nota pode perder o canal.</p><p class="src">Fonte: <a href="https://conjur.com.br/2025-dez-29/responsabilidade-tributaria-das-plataformas-digitais-na-reforma/" target="_blank" rel="noopener">Responsabilidade das plataformas — art. 22</a></p></details>
+
+<details class="acc"><summary>11. MEI: teto de R$ 110 mil em 2027, R$ 140 mil em 2028 — e o perdão das dívidas <span aria-hidden="true">›</span></summary><p>A LC 238/2026 eleva o teto do MEI de R$ 81 mil para <strong>R$ 110 mil em 2027 e R$ 140 mil em 2028</strong> e permite <strong>até 2 empregados</strong>. Ressalva importante: a ampliação está <strong>condicionada à previsão da renúncia nas leis orçamentárias</strong> de 2027 a 2029 — é dela que depende também o limite de R$ 55 mil do nanoempreendedor. O MEI não pode optar pelo Simples híbrido.</p><p><strong>Perdão das dívidas:</strong> a remissão alcança <strong>principal, juros, multas e encargos</strong>, mas <strong>somente da contribuição previdenciária (o INSS dentro do DAS)</strong> vencida até <strong>13/10/2026</strong> — ICMS e ISS do DAS <strong>não</strong> foram perdoados. A baixa é <strong>automática a partir de 01/01/2027</strong>, sem requerimento (salvo dívida em discussão judicial). Quem continuar como MEI precisa <strong>pagar em dia o DAS de janeiro a junho de 2027</strong> para manter o perdão. Quem já pagou os valores perdoados <strong>não tem direito a restituição nem compensação</strong>.</p><p class="src">Fontes: <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/perdao-das-dividas-do-mei-sera-automatico-nao-e-preciso-fazer-pedido" target="_blank" rel="noopener">Receita Federal — perdão automático do MEI</a> • <a href="https://www.gov.br/pgfn/pt-br/servicos/perguntas-frequentes/perguntas-frequentes-perdao-do-mei" target="_blank" rel="noopener">PGFN — perguntas frequentes sobre o perdão do MEI</a></p></details>
+
+<details class="acc"><summary>12. Condomínio, produtor rural e o Fundo Regional <span aria-hidden="true">›</span></summary><p><strong>Condomínio edilício, em regra, não é contribuinte</strong> (art. 26, I): a cota é rateio, não receita. Mas se as taxas dos condôminos forem menos de 80% da receita total, ele paga IBS/CBS sobre as <em>demais</em> receitas (salão, antena, fachada, estacionamento) — e, a partir de 01/01/2027, precisa emitir <strong>NFS-e das cobranças condominiais</strong> (código 99.05.01). Emitir a nota não é o mesmo que pagar o tributo. <strong>Produtor rural</strong> com receita abaixo de R$ 3,6 milhões/ano não é contribuinte (art. 164). E a EC 132 criou o <strong>Fundo Nacional de Desenvolvimento Regional</strong>, para substituir os incentivos estaduais, com aportes estimados de R$ 40 bilhões/ano a partir de 2033.</p></details>
+</section>
+
+<!-- ABERTO -->
+<section id="aberto">
+<h2><span class="num">10 • Próximos passos</span>O que ainda está em aberto em 09/12/2026</h2>
+<div class="resumo"><strong>Em resumo:</strong><p>Quatro pontos seguem sem resposta oficial: a resolução final da CBS, a data obrigatória do split, o teste exato do nanoempreendedor em 2027 e dois totais de arrecadação. Enquanto isso, pessoa física e empresa já têm tarefas concretas — veja ao lado.</p></div>
+<div class="grid2">
+<div class="card"><h3>Sem resposta oficial localizada</h3><p>• A resolução do Senado com a alíquota final da CBS ainda não havia sido votada — a previsão era de votação na CAE até 09/12/2026.<br>• A data exata de obrigatoriedade do split payment não existe em norma.<br>• Qual ano de receita e qual teto valem no teste do nanoempreendedor em 2027.<br>• O acumulado de dividendos até novembro de 2026 e um total oficial de PIS/Cofins de “R$ 590 bi em 2026”.</p></div>
+<div class="card"><h3>✓ O que fazer agora</h3><p><strong>Pessoa física com atividade habitual:</strong> some a receita bruta anual e compare com R$ 40,5 mil (2026) e R$ 55 mil (2027, se confirmado). Abaixo do limite, nenhuma ação até 2028. Acima, faça o cadastro gratuito da PFAE antes de 01/01/2027 — ou avalie o MEI com um contador.<br><strong>Empresa:</strong> revise cadastro de produtos e serviços (NCM/NBS), contratos e fluxo de caixa para RAD/split, e levante os saldos de crédito de ICMS e PIS/Cofins.</p></div>
+</div>
+</section>
+
+<!-- FONTES -->
+<section id="fontes">
+<h2><span class="num">11 • Fontes</span>Fontes</h2>
+<p class="sub">Pesquisa realizada em 4 de dezembro de 2026 e atualizada em 9 de dezembro de 2026. Fontes oficiais primeiro; fontes secundárias qualificadas apenas onde a fonte oficial não publicava o detalhe. As fontes de cada afirmação também aparecem, de forma discreta, ao fim do próprio bloco.</p>
+<div class="card sources"><strong>Oficiais</strong><ul>
+<li>TCU — cálculo da CBS de 11,3%: <a href="https://portal.tcu.gov.br/imprensa/noticias/tcu-calcula-aliquota-de-referencia-de-113-para-novo-tributo-sobre-consumo" target="_blank" rel="noopener">portal.tcu.gov.br</a> (28/10/2026)</li>
+<li>TCU — entrega do acórdão ao Senado: <a href="https://portal.tcu.gov.br/imprensa/noticias/presidente-do-tcu-entrega-ao-senado-acordao-sobre-aliquota-de-referencia-da-cbs" target="_blank" rel="noopener">portal.tcu.gov.br</a> (10/11/2026)</li>
+<li>Planalto — Decreto 12.955/2026, Regulamento da CBS: <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm" target="_blank" rel="noopener">planalto.gov.br</a></li>
+<li>Receita Federal — arrecadação de 2025: <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/janeiro/arrecadacao-de-receitas-federais-alcanca-r-2-886-trilhoes-em-2025" target="_blank" rel="noopener">gov.br/receitafederal</a> (22/01/2026)</li>
+<li>Receita Federal — PFAE, CNPJ de pessoa física 413-8: <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/rfb-disponibiliza-funcionalidades-para-pessoas-fisicas-com-atividade-economica-pfae-e-expansao-do-atendimento-ao-produtor-rural-prpf" target="_blank" rel="noopener">gov.br/receitafederal</a> (01/12/2026)</li>
+<li>Ministério da Fazenda — Programa de Conformidade, Ato Conjunto 9/2026: <a href="https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/programa-de-conformidade-reconhece-boa-fe-do-contribuinte-na-transicao-da-reforma-tributaria" target="_blank" rel="noopener">gov.br/fazenda</a> (02/12/2026)</li>
+<li>CGIBS — operação de crédito de R$ 950 milhões: <a href="https://www.cgibs.gov.br/comite-gestor-do-ibs-e-uniao-assinam-contrato-de-operacao-de-credito-para-financiar-a-implantacao-do-orgao" target="_blank" rel="noopener">cgibs.gov.br</a> (27/10/2026)</li>
+<li>CGIBS — Atos Conjuntos: <a href="https://www.cgibs.gov.br/atos-conjuntos" target="_blank" rel="noopener">cgibs.gov.br/atos-conjuntos</a></li>
+</ul>
+<strong>Complementares citadas no texto</strong><ul>
+<li>Cashback (LC 214/2025, arts. 112–124): <a href="https://www.barbieriadvogados.com/cashback-ibs-cbs/" target="_blank" rel="noopener">barbieriadvogados.com/cashback-ibs-cbs</a></li>
+<li>Trava de 26,5% (art. 475): <a href="https://precedentes.com.br/lei/lc-214-2025/475" target="_blank" rel="noopener">precedentes.com.br/lei/lc-214-2025/475</a></li>
+<li>Créditos na transição: <a href="https://taxup.com.br/saldos-credores-transicao-reforma/" target="_blank" rel="noopener">taxup.com.br/saldos-credores-transicao-reforma</a></li>
+<li>MEI — LC 238/2026: <a href="https://conjur.com.br/2026-out-29/nova-lei-do-mei-preve-remissao-de-dividas-previdenciarias-e-amplia-limite-de-receita/" target="_blank" rel="noopener">conjur.com.br</a></li>
+<li>Regulamento 2.0 — Decreto 13.194/2026: <a href="https://www.reformatributaria.com/iva/milhas-dere-e-creditos-entenda-o-que-mudou-no-regulamento-2-0-da-cbs/" target="_blank" rel="noopener">reformatributaria.com</a></li>
+<li>LC 239/2026 — compensação, redutor de benefícios e lucro presumido: <a href="https://www.machadomeyer.com.br/inteligencia-juridica/tributario/lc-239-26-limita-compensacoes-eleva-redutor-de-beneficios-fiscais-e-impoe-teto-ao-reidi" target="_blank" rel="noopener">machadomeyer.com.br</a> • <a href="https://conjur.com.br/2026-nov-19/ajuste-fiscal-onera-lucro-presumido-e-ameaca-compensacao-tributaria/" target="_blank" rel="noopener">conjur.com.br</a></li>
+<li>Perdão das dívidas do MEI — Receita Federal: <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/perdao-das-dividas-do-mei-sera-automatico-nao-e-preciso-fazer-pedido" target="_blank" rel="noopener">gov.br/receitafederal</a> • PGFN: <a href="https://www.gov.br/pgfn/pt-br/servicos/perguntas-frequentes/perguntas-frequentes-perdao-do-mei" target="_blank" rel="noopener">gov.br/pgfn</a></li>
+</ul></div>
+
+<footer>Conteúdo informativo, com data de referência de 9 de dezembro de 2026, baseado na EC 132/2023, nas Leis Complementares 214/2025, 227/2026, 238/2026 e 239/2026, nos Decretos 12.955/2026, 13.140/2026 e 13.194/2026 e nos Atos Conjuntos RFB/CGIBS nº 6, 8 e 9/2026. Normas da reforma ainda estavam sendo editadas nessa data. Para uma decisão sobre o seu caso, confirme com um contador ou advogado tributarista.<br><br><a href="#topo">↑ Voltar ao topo</a></footer>
+</section>
+</main>
+</div>
+<button id="toTop" type="button" aria-label="Voltar ao topo">↑ Topo</button>
+
+<script>
+(function(){
+  "use strict";
+  // Mobile menu
+  var menuBtn=document.getElementById('menuBtn'), navMobile=document.getElementById('navMobile');
+  menuBtn.addEventListener('click',function(){
+    var open=navMobile.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open?'true':'false');
+    menuBtn.textContent= open?'Fechar ✕':'Menu ☰';
+  });
+  navMobile.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ navMobile.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.textContent='Menu ☰'; }); });
+
+  // Back to top
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){ toTop.style.display = window.scrollY>700 ? 'block':'none'; },{passive:true});
+  toTop.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+
+  // Active nav via IntersectionObserver
+  var links={}; document.querySelectorAll('#navDesktop a').forEach(function(a){ links[a.getAttribute('href').slice(1)]=a; });
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          Object.keys(links).forEach(function(k){ links[k].classList.remove('active'); });
+          var l=links[e.target.id]; if(l) l.classList.add('active');
+        }
+      });
+    },{rootMargin:'-30% 0px -60% 0px'});
+    ['resumo','cronograma','para-voce','seletivo','validacao','empresas','fontes'].forEach(function(id){ var el=document.getElementById(id); if(el) obs.observe(el); });
+  }
+
+  // Profile shortcuts flash
+  document.querySelectorAll('[data-goto]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var id=a.getAttribute('data-goto'); var el=document.getElementById(id);
+      if(el){ setTimeout(function(){ el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); },350); }
+    });
+  });
+
+  // Validation filter
+  var btns=document.querySelectorAll('.filters button');
+  var cards=document.querySelectorAll('#validList .vcard');
+  var currentFilter='all', currentQuery='';
+  function applyValid(){
+    var visible=0;
+    cards.forEach(function(c){
+      var okF=(currentFilter==='all'||c.getAttribute('data-status')===currentFilter);
+      var okQ=(!currentQuery || c.textContent.toLowerCase().indexOf(currentQuery)>-1);
+      var show=okF&&okQ; c.style.display= show?'':'none'; if(show) visible++;
+    });
+    var empty=document.getElementById('validEmpty'); if(empty) empty.style.display= visible? 'none':'block';
+    return visible;
+  }
+  btns.forEach(function(b){ b.addEventListener('click',function(){
+    btns.forEach(function(x){x.classList.remove('active')}); b.classList.add('active');
+    currentFilter=b.getAttribute('data-filter'); applyValid();
+  });});
+
+  // Search with highlight
+  var q=document.getElementById('q'), meta=document.getElementById('searchMeta'), clearBtn=document.getElementById('clearSearch');
+  var searchable=document.querySelectorAll('#validList .vcard, details.acc, .tl, section .card');
+  function clearMarks(){
+    document.querySelectorAll('mark[data-hl]').forEach(function(m){
+      var t=document.createTextNode(m.textContent); m.parentNode.replaceChild(t,m);
+    });
+  }
+  function highlight(term){
+    if(!term||term.length<3) return 0;
+    var count=0, lower=term.toLowerCase();
+    searchable.forEach(function(el){
+      if(el.style.display==='none') return;
+      var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+        if(!n.nodeValue||n.nodeValue.toLowerCase().indexOf(lower)===-1) return NodeFilter.FILTER_REJECT;
+        if(n.parentNode && (n.parentNode.tagName==='MARK'||n.parentNode.tagName==='A'||n.parentNode.tagName==='SCRIPT')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }});
+      var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function(node){
+        var text=node.nodeValue, idx=text.toLowerCase().indexOf(lower);
+        if(idx===-1) return;
+        var frag=document.createDocumentFragment(), last=0;
+        var lt=text.toLowerCase(), pos=0;
+        while(true){ var i=lt.indexOf(lower,pos); if(i===-1) break;
+          frag.appendChild(document.createTextNode(text.slice(pos,i)));
+          var mk=document.createElement('mark'); mk.setAttribute('data-hl','1'); mk.textContent=text.slice(i,i+term.length); frag.appendChild(mk); count++;
+          pos=i+term.length;
+        }
+        frag.appendChild(document.createTextNode(text.slice(pos)));
+        node.parentNode.replaceChild(frag,node);
+      });
+    });
+    return count;
+  }
+  function runSearch(){
+    clearMarks();
+    var term=q.value.trim();
+    currentQuery=term.toLowerCase();
+    // open accordions containing matches so results are visible
+    if(term.length>=3){
+      document.querySelectorAll('details.acc').forEach(function(d){
+        if(d.textContent.toLowerCase().indexOf(currentQuery)>-1){ d.setAttribute('open',''); d.classList.remove('hidden-by-search'); }
+      });
+    }
+    var vVisible=applyValid();
+    if(term.length<3){
+      meta.textContent= term? 'Digite ao menos 3 letras para destacar os resultados.' : 'Dica: use os atalhos abaixo se preferir ir direto ao seu caso.';
+      // restore accordion visibility
+      document.querySelectorAll('details.acc, .tl, section .card').forEach(function(el){ el.classList.remove('hidden-by-search'); });
+      return;
+    }
+    // hide non-matching accordions/cards lightly: only validation is hard-filtered; others get highlight
+    var hits=highlight(term);
+    meta.innerHTML= hits? ('<strong>'+hits+' ocorrência(s)</strong> destacada(s) para “'+term.replace(/</g,'&lt;')+'”. Na checagem, '+vVisible+' de 15 itens contêm o termo. Role a página — os trechos estão em amarelo.') : 'Nenhuma ocorrência para “'+term.replace(/</g,'&lt;')+'”. Tente outro termo, como MEI, PIX, split ou cashback.';
+  }
+  var debounce; q.addEventListener('input',function(){ clearTimeout(debounce); debounce=setTimeout(runSearch,220); });
+  q.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); runSearch(); var first=document.querySelector('mark[data-hl]'); if(first) first.scrollIntoView({behavior:'smooth',block:'center'}); } });
+  clearBtn.addEventListener('click',function(){ q.value=''; runSearch(); q.focus(); });
+
+  // Calculator
+  var btn=document.getElementById('calcBtn'), input=document.getElementById('receita'), out=document.getElementById('calcResult');
+  function fmt(v){ return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}); }
+  function calc(){
+    var v=parseFloat(input.value);
+    if(isNaN(v)||v<0){ out.style.display='block'; out.innerHTML='<strong>Informe um valor anual válido.</strong> Use só números — por exemplo, 48000 para R$ 48 mil no ano.'; return; }
+    var l26=40500, l27=55000; var html='';
+    if(v<l26){ html='<strong>✅ Abaixo dos dois limites.</strong> Com '+fmt(v)+'/ano, você ficaria abaixo de R$ 40.500 (2026) e de R$ 55.000 (2027). Se não tiver MEI e a atividade permitir, o enquadramento tende a ser o de nanoempreendedor — dispensado de CNPJ e de nota até 31/12/2028. A habitualidade e o tipo de atividade ainda precisam ser confirmados.'; }
+    else if(v<l27){ html='<strong>⚠️ Zona de atenção.</strong> Com '+fmt(v)+'/ano, você passa de R$ 40.500 (limite de 2026), mas fica abaixo de R$ 55.000 (limite projetado para 2027). O resultado em 2027 depende de qual teto e qual ano de receita valerão no teste — ponto ainda sem definição fechada em 04/12/2026. Vale confirmar com um contador antes de 01/01/2027.'; }
+    else { html='<strong>Acima dos dois limites.</strong> Com '+fmt(v)+'/ano, a receita supera R$ 40.500 e R$ 55.000. Se a atividade é habitual ou profissional e você não tem MEI ou empresa nela, a tendência é precisar do CNPJ de pessoa física (PFAE 413-8) para emitir documento fiscal a partir de 01/01/2027 — ou avaliar o MEI, cujo teto projetado é de R$ 110 mil em 2027.'; }
+    out.style.display='block'; out.innerHTML=html;
+  }
+  btn.addEventListener('click',calc);
+  input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); calc(); } });
+  input.addEventListener('input',function(){ if(out.style.display==='block' && input.value!=='') calc(); });
+})();
+</script>
+</body>
+</html>
