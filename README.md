@@ -9,6 +9,8 @@ Data de referência do conteúdo: 14 de dezembro de 2026.
 ## O que tem no site
 
 - O que muda em 2027: CBS final de 10,5% (efetiva 10,4%), Imposto Seletivo e pessoa física habitual
+- Meu caso: busca por profissão ou atividade com estimativa de alíquota em 2027 e no sistema completo, crédito do cliente e ações práticas (25 perfis)
+- Casos setoriais da virada: aviação (fim do PIS/Cofins zero, redução regional de 40%) e água mineral (fora da cesta básica, alíquota cheia)
 - Risco operacional na virada de 01/01/2027: notas fiscais, RAD, ADI 8053 e pendências do TCU
 - CIDE-Digital em bloco separado, fora da reforma do consumo
 - Transição do IBS até 2033
