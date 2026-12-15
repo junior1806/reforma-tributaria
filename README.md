@@ -4,7 +4,7 @@ Site explicando as mudanças da Reforma Tributária no Brasil, com fontes oficia
 
 **Site público:** https://junior1806.github.io/reforma-tributaria/
 
-Data de referência do conteúdo: 14 de dezembro de 2026.
+Data de referência do conteúdo: 15 de dezembro de 2026.
 
 ## O que tem no site
 
