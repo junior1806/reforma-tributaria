@@ -4,11 +4,13 @@ Site explicando as mudanças da Reforma Tributária no Brasil, com fontes oficia
 
 **Site público:** https://junior1806.github.io/reforma-tributaria/
 
-Data de referência do conteúdo: 9 de dezembro de 2026.
+Data de referência do conteúdo: 14 de dezembro de 2026.
 
 ## O que tem no site
 
-- O que muda em 2027: CBS, Imposto Seletivo e pessoa física habitual
+- O que muda em 2027: CBS final de 10,5% (efetiva 10,4%), Imposto Seletivo e pessoa física habitual
+- Risco operacional na virada de 01/01/2027: notas fiscais, RAD, ADI 8053 e pendências do TCU
+- CIDE-Digital em bloco separado, fora da reforma do consumo
 - Transição do IBS até 2033
 - Nanoempreendedor, MEI e Simples Nacional
 - Split payment, créditos e fluxo de caixa
