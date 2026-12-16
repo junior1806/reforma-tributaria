@@ -2,11 +2,15 @@
 
 Você vai editar o site público **Reforma Tributária** (https://junior1806.github.io/reforma-tributaria/), do Vanderlei. Este site é mantido por mais de um agente (Muse/Bub e você, Claude). Para ninguém sobrescrever o trabalho do outro nem publicar informação errada, siga este protocolo **sempre**, nesta ordem.
 
+## 0. O log de alterações fica em repositório privado
+
+O log oficial de alterações (**CHANGELOG.md**) fica no repositório privado **`junior1806/reforma-tributaria-log`** (decisão do Vanderlei em 16/12/2026). As instruções completas de edição também estão lá, no arquivo `CLAUDE.md` daquele repositório. Se você não tiver acesso ao repositório privado, peça ao Vanderlei — não edite o site sem ler o log.
+
 ## 1. Antes de mexer em qualquer coisa
 
-1. Leia o arquivo **`CHANGELOG.md`** deste repositório inteiro (ou, no mínimo, todas as entradas dos últimos 30 dias). Ele é o log oficial: diz o que já foi feito, por quem, com qual fonte, e o que está pendente.
-2. Confira o **commit mais recente** da branch `main` e compare com a última entrada do log. Se houver commit sem entrada correspondente no log, trate o conteúdo desse commit como a verdade atual e registre a divergência no log antes de continuar.
-3. Baixe/abra a versão atual do `index.html` do repositório (não trabalhe sobre cópia antiga).
+1. Leia o **`CHANGELOG.md`** do repositório privado `junior1806/reforma-tributaria-log` inteiro (ou, no mínimo, todas as entradas dos últimos 30 dias). Ele diz o que já foi feito, por quem, com qual fonte, e o que está pendente.
+2. Confira o **commit mais recente** da branch `main` deste repositório e compare com a última entrada do log. Se houver commit sem entrada correspondente, trate o conteúdo desse commit como a verdade atual e registre a divergência no log antes de continuar.
+3. Trabalhe sobre a versão atual do `index.html` deste repositório (não sobre cópia antiga).
 4. Se a sua alteração tocar um tema listado como **pendência** no log, leia a pendência: ela indica o que ainda não foi confirmado em fonte oficial.
 
 ## 2. Regras de conteúdo (inegociáveis)
@@ -30,14 +34,14 @@ Você vai editar o site público **Reforma Tributária** (https://junior1806.git
 
 ## 4. Ao publicar
 
-1. Faça commit na branch `main` com mensagem clara em português, no padrão das mensagens existentes (ex.: "Atualiza perfil X com Ato Y/2026 e data DD/MM/AAAA").
-2. **Imediatamente após o commit**, adicione uma entrada nova no **topo** do `CHANGELOG.md`, no formato definido nele: data, título, autor (**Claude**), commit, o que mudou, fonte oficial com link, verificação e pendências. Se o commit do log for separado do commit do site, tudo bem — o importante é o log estar atualizado no mesmo dia.
+1. Faça commit na branch `main` deste repositório com mensagem clara em português, no padrão das mensagens existentes (ex.: "Atualiza perfil X com Ato Y/2026 e data DD/MM/AAAA").
+2. **Imediatamente após o commit**, adicione uma entrada nova no **topo** do `CHANGELOG.md` do repositório privado `junior1806/reforma-tributaria-log`, no formato definido nele: data, título, autor (**Claude**), commit, o que mudou, fonte oficial com link, verificação e pendências.
 3. Verifique o site **ao vivo** em https://junior1806.github.io/reforma-tributaria/ (o GitHub Pages pode levar 1–2 minutos para atualizar). Confira se a alteração aparece e se a data de referência mudou. Só então considere publicado — e registre a verificação no log.
 4. Se algo falhar (push recusado, página não atualizou, fonte inacessível), **não afirme que publicou**. Registre a falha no log como pendência e avise o Vanderlei.
 
 ## 5. Coordenação com o outro agente
 
-- O Muse (Bub) roda monitoramentos agendados que também atualizam este site (execução diária de Economia/Reforma e varredura semanal às segundas). Ele lê este log antes de editar e registra as alterações dele aqui — faça o mesmo.
+- O Muse (Bub) roda monitoramentos agendados que também atualizam este site (execução diária de Economia/Reforma e varredura semanal às segundas). Ele lê o log privado antes de editar e registra as alterações dele lá — faça o mesmo.
 - Se você encontrar uma entrada do Muse posterior à sua última leitura, releia o log antes de publicar para não duplicar nem reverter o trabalho dele.
 - Em caso de conflito entre o que você ia publicar e o que já está no log/site, **prevaleça a fonte oficial mais recente** e registre a correção no log.
 
