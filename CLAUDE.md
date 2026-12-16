@@ -1,6 +1,6 @@
 # Instruções para o Claude (e qualquer agente) — Site Reforma Tributária
 
-Você vai editar o site público **Reforma Tributária** (https://junior1806.github.io/reforma-tributaria/), do Vanderlei. Este site é mantido por mais de um agente (Muse/Bub e você, Claude). Para ninguém sobrescrever o trabalho do outro nem publicar informação errada, siga este protocolo **sempre**, nesta ordem.
+Você vai editar o site público **Reforma Tributária** (https://solutionsnowit.com/reforma-tributaria/), do Vanderlei. Este site é mantido por mais de um agente (Muse/Bub e você, Claude). Para ninguém sobrescrever o trabalho do outro nem publicar informação errada, siga este protocolo **sempre**, nesta ordem.
 
 ## 0. O log de alterações fica em repositório privado
 
@@ -36,7 +36,7 @@ O log oficial de alterações (**CHANGELOG.md**) fica no repositório privado **
 
 1. Faça commit na branch `main` deste repositório com mensagem clara em português, no padrão das mensagens existentes (ex.: "Atualiza perfil X com Ato Y/2026 e data DD/MM/AAAA").
 2. **Imediatamente após o commit**, adicione uma entrada nova no **topo** do `CHANGELOG.md` do repositório privado `junior1806/reforma-tributaria-log`, no formato definido nele: data, título, autor (**Claude**), commit, o que mudou, fonte oficial com link, verificação e pendências.
-3. Verifique o site **ao vivo** em https://junior1806.github.io/reforma-tributaria/ (o GitHub Pages pode levar 1–2 minutos para atualizar). Confira se a alteração aparece e se a data de referência mudou. Só então considere publicado — e registre a verificação no log.
+3. Verifique o site **ao vivo** em https://solutionsnowit.com/reforma-tributaria/ (o GitHub Pages pode levar 1–2 minutos para atualizar). Confira se a alteração aparece e se a data de referência mudou. Só então considere publicado — e registre a verificação no log.
 4. Se algo falhar (push recusado, página não atualizou, fonte inacessível), **não afirme que publicou**. Registre a falha no log como pendência e avise o Vanderlei.
 
 ## 5. Coordenação com o outro agente

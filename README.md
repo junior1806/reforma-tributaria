@@ -2,7 +2,7 @@
 
 Site explicando as mudanças da Reforma Tributária no Brasil, com fontes oficiais, validação de afirmações, linha do tempo 2026–2033 e calculadora do nanoempreendedor.
 
-**Site público:** https://junior1806.github.io/reforma-tributaria/
+**Site público:** https://solutionsnowit.com/reforma-tributaria/
 
 Data de referência do conteúdo: 15 de dezembro de 2026.
 
