@@ -23,7 +23,7 @@ O log oficial de alterações (**CHANGELOG.md**) fica no repositório privado **
 - **CIDE-Digital** (PL 6.155/2026) é pacote fiscal separado, **não** faz parte da reforma do consumo e nunca altera alíquotas de CBS/IBS. Fica sempre em bloco próprio.
 - O site é informação geral, **não orientação fiscal definitiva**; mantenha o aviso de confirmar casos concretos com contador.
 - **Não remova nem reescreva conteúdo validado** sem registrar no log o motivo e a fonte da correção.
-- Estrutura atual: página única `index.html` com Meu caso (51 perfis por profissão, com busca por sinônimos — não duplique sinônimo entre perfis), Resumo, Cronograma, Para você, Seletivo, Por dentro, Validação, Empresas, Risco operacional, Ajuste, CIDE-Digital, Omitidas, Em aberto, Glossário e Fontes. Preserve a estrutura e o visual salvo pedido expresso do Vanderlei.
+- Estrutura atual: página única `index.html` com Meu caso (52 perfis por profissão, com busca por sinônimos — não duplique sinônimo entre perfis), Resumo, Cronograma, Para você, Seletivo, Por dentro, Validação, Empresas, Risco operacional, Ajuste, CIDE-Digital, Omitidas, Em aberto, Glossário e Fontes. Preserve a estrutura e o visual salvo pedido expresso do Vanderlei.
 
 ## 3. Ao alterar
 
