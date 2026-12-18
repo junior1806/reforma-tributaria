@@ -442,9 +442,9 @@ footer a{color:#8fe6ba;font-weight:700}
 <section id="meu-caso" aria-labelledby="meu-caso-titulo">
 <div class="mc">
 <h2 id="meu-caso-titulo"><span class="num">Comece por aqui • Busca por profissão</span>Meu caso: como a reforma fica para você</h2>
-<div class="resumo"><strong>Em resumo:</strong><p>São <strong>52 perfis</strong> de profissões e atividades. Busque sua profissão ou atividade, responda três perguntas curtas e veja a alíquota estimada em 2027 e no sistema completo, um exemplo em R$ 1.000, se você precisa de CNPJ técnico e nota, se o cliente credita e o que fazer primeiro. Tudo é calculado no seu navegador — nada é enviado.</p></div>
+<div class="resumo"><strong>Em resumo:</strong><p>São <strong>52 perfis</strong> de profissões e atividades. Busque sua profissão ou atividade, responda três perguntas simples e veja quanto de imposto aparece na nota em 2027, um exemplo em reais, se você precisa fazer cadastro e emitir nota, se o seu cliente pode descontar esse imposto e o que fazer primeiro. Tudo é calculado no seu navegador — nada é enviado.</p></div>
 
-<div class="notice" style="max-width:none;margin:0 0 16px"><strong>Valores corrigidos pelo IPCA — Ato Conjunto RFB/CGIBS nº 13, de 14/12/2026</strong> (DOU 15/12/2026):<p>O ato disciplina a atualização pelo IPCA de <strong>10 valores</strong> dos regulamentos da CBS/IBS. O <strong>limite do produtor rural não contribuinte</strong> (base de R$ 3,6 milhões), os <strong>redutores sociais de alienação e de locação residencial</strong> (base de R$ 600/mês na locação), a <strong>receita total da pessoa física para caracterização como contribuinte</strong> (base de R$ 240 mil da locação por pessoa física) e a <strong>UPF</strong> serão <strong>atualizados mensalmente pelo IPCA</strong> e divulgados <strong>até o último dia útil de cada mês</strong> nos sítios do <strong>CGIBS</strong> e da <strong>Receita Federal</strong>. Os valores-base exibidos nos cartões não mudam — o valor que vale é o mensal divulgado. O <strong>patrimônio líquido da empresa comercial exportadora</strong> usa, para 2027, o IPCA acumulado de <strong>fevereiro de 2025 a outubro de 2026</strong>. Se o IBGE atrasar o IPCA, usa-se provisoriamente a <strong>média das últimas 12 variações mensais</strong>, com <strong>documento fiscal eletrônico de ajuste em até 30 dias</strong> da divulgação definitiva.</p></div>
+<details class="notice" style="max-width:none;margin:0 0 16px"><summary style="cursor:pointer"><strong>Alguns valores mudam todo mês pela inflação (IPCA)</strong> — toque para ver quais</summary><p><strong>Valores corrigidos pelo IPCA — Ato Conjunto RFB/CGIBS nº 13, de 14/12/2026</strong> (DOU 15/12/2026).</p><p>O ato disciplina a atualização pelo IPCA de <strong>10 valores</strong> dos regulamentos da CBS/IBS. O <strong>limite do produtor rural não contribuinte</strong> (base de R$ 3,6 milhões), os <strong>redutores sociais de alienação e de locação residencial</strong> (base de R$ 600/mês na locação), a <strong>receita total da pessoa física para caracterização como contribuinte</strong> (base de R$ 240 mil da locação por pessoa física) e a <strong>UPF</strong> serão <strong>atualizados mensalmente pelo IPCA</strong> e divulgados <strong>até o último dia útil de cada mês</strong> nos sítios do <strong>CGIBS</strong> e da <strong>Receita Federal</strong>. Os valores-base exibidos nos cartões não mudam — o valor que vale é o mensal divulgado. O <strong>patrimônio líquido da empresa comercial exportadora</strong> usa, para 2027, o IPCA acumulado de <strong>fevereiro de 2025 a outubro de 2026</strong>. Se o IBGE atrasar o IPCA, usa-se provisoriamente a <strong>média das últimas 12 variações mensais</strong>, com <strong>documento fiscal eletrônico de ajuste em até 30 dias</strong> da divulgação definitiva.</p></details>
 <div class="mc-search">
   <label for="mcQ">Qual é a sua profissão ou atividade?</label>
   <input id="mcQ" type="search" autocomplete="off" placeholder="Ex.: manicure, diarista, cuidador de idosos, farmácia, airbnb, uber, lojista…" role="combobox" aria-expanded="false" aria-controls="mcSugg" aria-autocomplete="list">
@@ -456,28 +456,29 @@ footer a{color:#8fe6ba;font-weight:700}
 
 <div class="mc-qs">
   <fieldset>
-    <legend>1. Como você atua?</legend>
-    <label class="mc-opt"><input type="radio" name="mcAtua" value="pf" checked> Autônomo pessoa física</label>
-    <label class="mc-opt"><input type="radio" name="mcAtua" value="mei"> MEI</label>
-    <label class="mc-opt"><input type="radio" name="mcAtua" value="simples"> Empresa no Simples Nacional</label>
-    <label class="mc-opt"><input type="radio" name="mcAtua" value="fora"> Empresa fora do Simples</label>
-    <label class="mc-opt"><input type="radio" name="mcAtua" value="clt"> Empregado CLT</label>
-    <label class="mc-opt"><input type="radio" name="mcAtua" value="consumidor"> Só compro (consumidor)</label>
+    <legend>1. Como você trabalha hoje?</legend>
+    <label class="mc-opt"><input type="radio" name="mcAtua" value="pf" checked> Por conta própria, sem CNPJ (autônomo)</label>
+    <label class="mc-opt"><input type="radio" name="mcAtua" value="mei"> Sou MEI (tenho CNPJ de MEI e pago a guia DAS todo mês)</label>
+    <label class="mc-opt"><input type="radio" name="mcAtua" value="simples"> Tenho empresa no Simples Nacional</label>
+    <label class="mc-opt"><input type="radio" name="mcAtua" value="fora"> Tenho empresa em outro regime (lucro presumido ou lucro real)</label>
+    <label class="mc-opt"><input type="radio" name="mcAtua" value="clt"> Trabalho de carteira assinada (CLT)</label>
+    <label class="mc-opt"><input type="radio" name="mcAtua" value="consumidor"> Não vendo nada: só quero entender como consumidor</label>
   </fieldset>
   <fieldset>
-    <legend>2. Quanto fatura por ano?</legend>
-    <label class="mc-opt"><input type="radio" name="mcFat" value="ate405"> Até R$ 40,5 mil</label>
-    <label class="mc-opt"><input type="radio" name="mcFat" value="405a55"> De R$ 40,5 mil a R$ 55 mil</label>
-    <label class="mc-opt"><input type="radio" name="mcFat" value="55a81"> De R$ 55 mil a R$ 81 mil</label>
-    <label class="mc-opt"><input type="radio" name="mcFat" value="81a360"> De R$ 81 mil a R$ 360 mil</label>
-    <label class="mc-opt"><input type="radio" name="mcFat" value="acima360"> Acima de R$ 360 mil</label>
+    <legend>2. Quanto entra por mês com esse trabalho, em média?</legend>
+    <p class="mc-msg" style="margin:0 0 6px">Some tudo o que você recebe pelo trabalho (Pix, dinheiro, cartão), antes de tirar os gastos.</p>
+    <label class="mc-opt"><input type="radio" name="mcFat" value="ate405"> Até R$ 3.375 por mês</label>
+    <label class="mc-opt"><input type="radio" name="mcFat" value="405a55"> De R$ 3.375 a R$ 4.583 por mês</label>
+    <label class="mc-opt"><input type="radio" name="mcFat" value="55a81"> De R$ 4.583 a R$ 6.750 por mês</label>
+    <label class="mc-opt"><input type="radio" name="mcFat" value="81a360"> De R$ 6.750 a R$ 30 mil por mês</label>
+    <label class="mc-opt"><input type="radio" name="mcFat" value="acima360"> Mais de R$ 30 mil por mês</label>
     <label class="mc-opt"><input type="radio" name="mcFat" value="naosei" checked> Não sei / não se aplica</label>
   </fieldset>
   <fieldset>
-    <legend>3. Vende para empresas que aproveitam crédito?</legend>
-    <label class="mc-opt"><input type="radio" name="mcCred" value="sim"> Sim, principalmente empresas</label>
-    <label class="mc-opt"><input type="radio" name="mcCred" value="nao"> Não, para consumidor final</label>
-    <label class="mc-opt"><input type="radio" name="mcCred" value="misto" checked> Misto</label>
+    <legend>3. Quem paga pelo seu trabalho?</legend>
+    <label class="mc-opt"><input type="radio" name="mcCred" value="sim"> Mais empresas (clientes com CNPJ)</label>
+    <label class="mc-opt"><input type="radio" name="mcCred" value="nao"> Mais pessoas comuns (clientes do dia a dia)</label>
+    <label class="mc-opt"><input type="radio" name="mcCred" value="misto" checked> Os dois</label>
   </fieldset>
 </div>
 
@@ -489,23 +490,23 @@ footer a{color:#8fe6ba;font-weight:700}
 
 <div class="mc-fallback" id="mcFallback">
   <h3 style="margin:0 0 4px">Caminho guiado</h3>
-  <p class="mc-msg" style="margin:0">Responda três perguntas e montamos o perfil genérico mais próximo, com alíquota cheia como teto de referência.</p>
+  <p class="mc-msg" style="margin:0">Responda três perguntas e montamos o caso mais parecido com o seu. Sem desconto no imposto, usamos a alíquota cheia como referência.</p>
   <div class="mc-qs">
     <fieldset>
-      <legend>Você vende produto ou serviço?</legend>
+      <legend>Você vende produto ou presta serviço?</legend>
       <label class="mc-opt"><input type="radio" name="mcFbTipo" value="servico" checked> Serviço</label>
       <label class="mc-opt"><input type="radio" name="mcFbTipo" value="produto"> Produto</label>
     </fieldset>
     <fieldset>
-      <legend>Está em lista de redução conhecida?</legend>
-      <label class="mc-opt"><input type="radio" name="mcFbRed" value="sim"> Sim (saúde, educação, alimento, profissão regulamentada…)</label>
+      <legend>Sua atividade tem desconto no imposto?</legend>
+      <label class="mc-opt"><input type="radio" name="mcFbRed" value="sim"> Sim ou acho que sim (saúde, educação, alimentos, profissão com conselho, como advogado ou contador…)</label>
       <label class="mc-opt"><input type="radio" name="mcFbRed" value="nao" checked> Não / não sei</label>
     </fieldset>
     <fieldset>
-      <legend>Vende para empresa ou consumidor?</legend>
-      <label class="mc-opt"><input type="radio" name="mcFbCli" value="empresa"> Empresa</label>
-      <label class="mc-opt"><input type="radio" name="mcFbCli" value="consumidor" checked> Consumidor final</label>
-      <label class="mc-opt"><input type="radio" name="mcFbCli" value="misto"> Misto</label>
+      <legend>Quem paga pelo seu trabalho?</legend>
+      <label class="mc-opt"><input type="radio" name="mcFbCli" value="empresa"> Empresas</label>
+      <label class="mc-opt"><input type="radio" name="mcFbCli" value="consumidor" checked> Pessoas comuns</label>
+      <label class="mc-opt"><input type="radio" name="mcFbCli" value="misto"> Os dois</label>
     </fieldset>
   </div>
   <div class="mc-actions">
@@ -1163,36 +1164,35 @@ footer a{color:#8fe6ba;font-weight:700}
     var o=opts||{}; o.id=id;o.name=name;o.cat=cat;o.factor=factor;o.syn=syn;o.legal=legal;o.credit=credit;o.actions=actions;o.risk=risk;return o;
   }
   var PROFILES=[
-  P("autonomo","Autônomo de serviços sem redução específica","Serviços • alíquota cheia",1,
+  P("autonomo","Serviços por conta própria (manicure, barbeiro, eletricista e outros)","Serviços • sem desconto no imposto",1,
     ["manicure","cabeleireiro","cabeleireira","designer","freelancer","freelancer de ti","consultor pessoa fisica","fotografo","eletricista","encanador","autonomo","prestador de servico","barbeiro","pedreiro","pintor","mecanico","tecnico de informatica","programador freelancer","social media","editor de video","nail designer","maquiador","tatuador","sapateiro","chaveiro","vidraceiro","marceneiro","serralheiro","soldador","funileiro","borracheiro","lava jato","instalador de ar condicionado","gesseiro","azulejista","carpinteiro","mestre de obras","jardineiro","piscineiro","dedetizador","controle de pragas","tecnico de geladeira","conserto de eletrodomesticos","assistencia tecnica celular","instalador de energia solar","tecnico em eletronica","tradutor","interprete","revisor de texto","guia de turismo","cerimonialista","organizador de eventos","decorador de festas","locutor","modelo","influencer","criador de conteudo","youtuber","streamer","coach","mentor","palestrante","cozinheira","personal chef","churrasqueiro","bartender","garcom freelancer","pet sitter","banho e tosa","tosador","adestrador de caes","despachante","leiloeiro","geologo","perito","sindico profissional","bombeiro civil","lavanderia","engraxate","astrologia","tarologo"],
     "LC 214/2025, arts. 21 e 26 — contribuinte habitual e nanoempreendedor. Sem redução específica para a atividade, vale a alíquota cheia. Responsabilidade solidária do tomador: quem toma serviço sem documento fiscal idôneo responde solidariamente pelo tributo (art. 24, I), e essa responsabilidade alcança imposto, correção, juros e multas (art. 25); com o split payment recolhido na liquidação financeira, o débito se extingue na operação. Orientação prática para quem contrata: exija a nota. Multa por falta de inscrição no cadastro com identificação única no prazo: 10 UPF (art. 341-G, I) — UPF de R$ 200, atualizada anualmente pelo IPCA (art. 341-C), ou seja, R$ 2.000 no valor-base; o valor de 2027 depende do ato conjunto de atualização. A inscrição é antes do início das atividades e a obrigatoriedade produz efeitos a partir de 01/01/2027 (Decreto 12.955/2026, art. 105, caput e §4º-A). Prestar serviço sem documento fiscal: multa de 100% do tributo de referência da operação (art. 341-G, XI).",
     "full",
-    ["Some sua receita bruta anual e compare com R$ 40,5 mil (2026) e R$ 55 mil (2027, teto do MEI aprovado no Congresso com a LOA, aguardando sanção).","Prepare a emissão de nota e o cadastro do CNPJ de pessoa física (PFAE 413-8) se passar do limite.",
-    "Inscreva-se antes de operar em 2027 (sistema PFAE desde 30/11/2026, gratuito, Gov.br prata ou ouro): deixar de se inscrever no prazo custa 10 UPF, R$ 2.000 no valor-base. Quem só tem emprego CLT, sem atividade paralela, não precisa do CNPJ técnico — e não se inscreva por garantia: a baixa da inscrição só está prevista para o 1º trimestre de 2027.","Simule seu preço com o imposto destacado por fora — e lembre que salário e mão de obra própria não geram crédito.","Guarde notas das compras do trabalho: insumos com imposto pago podem gerar crédito no regime regular.","Emita a nota de cada serviço: sem documento fiscal idôneo, quem toma o serviço responde solidariamente pelo tributo, com correção, juros e multas (arts. 24, I, e 25) — o cliente tem motivo direto para exigi-la."],
-    "Precificar como hoje e absorver o imposto destacado na margem, sem revisar contrato e tabela."),
-  P("diarista","Diarista e empregada doméstica","Serviços domésticos • o vínculo decide o caminho",1,
+    ["Some quanto entra por mês com o trabalho e compare com o limite de quem ganha pouco: R$ 3.375 por mês em 2026 e R$ 4.583 por mês em 2027 (se a lei do orçamento for sancionada).","Se passar do limite, faça o CNPJ de pessoa física (cadastro gratuito no Gov.br, com conta prata ou ouro, código PFAE 413-8) antes de começar a trabalhar em 2027. Quem não se cadastra no prazo paga multa de 10 UPF (unidade usada para multas), R$ 2.000 no valor-base.","Não se cadastre “por garantia”: quem fica abaixo do limite, ou só tem emprego de carteira assinada, não precisa. E o cancelamento do cadastro só está previsto para o começo de 2027 (1º trimestre).","Acima do limite, emita nota de cada serviço: sem nota, o cliente também pode ser cobrado pelo imposto (LC 214/2025, arts. 24 e 25), então ele tem motivo para pedir a nota.","Reveja seus preços: o imposto aparece separado na nota, e o seu próprio trabalho não dá desconto no imposto. Guarde as notas do que compra para o trabalho, porque o imposto delas pode ser descontado."],
+    "Cobrar o mesmo preço de hoje e pagar o imposto do próprio bolso, sem rever a tabela de preços e o combinado com os clientes."),
+  P("diarista","Diarista e empregada doméstica","Serviços domésticos • quantos dias na mesma casa decide o caminho",1,
     ["diarista","faxineira","faxina","empregada domestica","domestica","limpeza residencial","diarista independente","baba","passadeira","caseiro","empregada domestica mensalista"],
     "LC 214/2025, arts. 21 e 26 — contribuinte pessoa física habitual e nanoempreendedor; Ato Conjunto RFB/CGIBS 6/2026 — dispensa de CNPJ técnico e de documento fiscal do nanoempreendedor até 31/12/2028; LC 150/2015, art. 1º — mais de 2 dias por semana na mesma residência, de forma contínua, subordinada, pessoal e onerosa, é vínculo de empregada doméstica; Anexo XI da Resolução CGSN 140/2018 — ocupação “Diarista Independente” (CNAE 9700-5/00) na lista do MEI. Limpeza residencial não está nas listas de redução de 60%, 40% ou 30%: para a diarista autônoma contribuinte, vale a alíquota cheia. Babá e passadeira seguem a mesma regra dos 2 dias da LC 150/2015. Responsabilidade solidária de quem contrata: quem toma serviço sem documento fiscal idôneo responde solidariamente pelo tributo (LC 214/2025, art. 24, I), alcançando imposto, correção, juros e multas (art. 25) — vale também para a contratação da diarista em casa. Ressalva prática: a cobrança contra o consumidor final é o ponto ainda não testado; a orientação é exigir o documento fiscal (ou o documento consolidado, no caso MEI). O meio de pagamento não muda a regra: pagar no Pix, em dinheiro ou por transferência não cria nem afasta a obrigação — o que importa é o documento fiscal de quem presta o serviço. Não há tributo nem monitoramento sobre o Pix.",
     "full",
-    ["Conte os dias por semana em cada casa: para seguir diarista, no máximo 2 dias na mesma residência.","Some a receita anual das diárias e compare com o limite do nanoempreendedor: R$ 40.500 (2026) e R$ 55.000 em 2027, com o teto do MEI aprovado no Congresso com a LOA, aguardando sanção.","Decida entre MEI (DAS fixo, que também cobre o seu INSS) e autônoma pessoa física, comparando o valor mensal de cada caminho.","Guarde comprovantes de pagamento (Pix ou recibo) com data e cliente.","Se passar de 2 dias fixos numa casa, trate como vínculo doméstico (carteira assinada e eSocial) e procure orientação.","Documento fiscal é o que protege quem contrata: sem documento idôneo, o tomador responde solidariamente pelo tributo, com correção, juros e multas (LC 214/2025, arts. 24, I, e 25), inclusive na contratação da diarista em casa — a cobrança contra o consumidor final ainda não foi testada, e a orientação é exigir o documento fiscal (ou o documento consolidado, no caso MEI). Pix, dinheiro ou transferência não mudam a regra: não há tributo nem monitoramento sobre o Pix."],
-    "Passar de 2 dias por semana na mesma residência e continuar como diarista, MEI ou CNPJ técnico: pela LC 150/2015, art. 1º, isso é vínculo de empregada doméstica desde o primeiro dia — MEI e CNPJ técnico não cobrem vínculo de emprego, e a rotina real prevalece sobre o nome do contrato.",
+    ["Conte quantos dias por semana você trabalha em cada casa: para continuar diarista, no máximo 2 dias na mesma casa.","Some quanto entra por mês com as diárias e compare com o limite de quem ganha pouco: R$ 3.375 por mês em 2026 e R$ 4.583 por mês em 2027 (se a lei do orçamento for sancionada).","Compare as duas opções pelo valor mensal: MEI (guia fixa por mês, que também paga o seu INSS) ou autônoma sem CNPJ.","Guarde os comprovantes do que recebe (Pix ou recibo), com data e nome do cliente.","Se passar de 2 dias fixos numa mesma casa, isso é emprego doméstico, com carteira assinada e eSocial. Procure orientação.","A nota protege quem contrata: sem nota, o cliente pode ser cobrado pelo imposto junto com você (LC 214/2025, arts. 24 e 25), até numa casa de família, embora essa cobrança ainda não tenha sido testada. Pagar por Pix, dinheiro ou transferência não muda nada: não existe imposto nem fiscalização sobre o Pix."],
+    "Trabalhar mais de 2 dias por semana na mesma casa e continuar como diarista, MEI ou autônoma. Pela lei (LC 150/2015, art. 1º), isso é emprego doméstico desde o primeiro dia, e o MEI não muda isso: vale a rotina real, não o nome do contrato.",
     {special:"diarista",sources:[SRC.diarista1,SRC.diarista2],actionsByAtua:{
-      clt:["Nenhuma ação de cadastro por causa da reforma: o registro segue no eSocial Doméstico, como hoje.","Guarde holerites e comprovantes do eSocial (INSS, FGTS) como já faz.","Se fizer diárias autônomas fora desse emprego, teste esse caso separadamente: até 2 dias por semana na mesma casa e o limite do nanoempreendedor."],
-      mei:["Mantenha o DAS-MEI em dia: ele cobre IBS/CBS em valor fixo e a sua contribuição ao INSS.","Acompanhe o faturamento contra o teto do MEI: R$ 110 mil em 2027 (LC 238/2026, aprovado no Congresso com a LOA em 17/12/2026, aguardando sanção).","Conte os dias por semana em cada casa: mais de 2 dias fixos na mesma residência é vínculo de empregada doméstica, mesmo com MEI.","Guarde comprovantes de pagamento (Pix ou recibo) com data e cliente.","A partir de 01/01/2027, documente os serviços prestados a pessoa física pelo documento mensal consolidado (emitido até o último dia do mês da operação) ou pela DASN-Simei (Resoluções CGSN 190/195/196/2026); para cliente com CNPJ ou quando o cliente pedir, emita a nota da operação. Ser MEI não significa zero documento."]
+      clt:["Você não precisa fazer nenhum cadastro por causa da reforma: o registro continua no eSocial Doméstico, como hoje.","Guarde os holerites e os comprovantes de INSS e FGTS, como já faz.","Se fizer diárias por conta própria fora desse emprego, elas contam à parte: no máximo 2 dias por semana na mesma casa e o limite de quem ganha pouco."],
+      mei:["Pague a guia do MEI (DAS) todo mês em dia: ela já inclui o imposto novo, num valor fixo, e o seu INSS.","Acompanhe o limite do MEI: R$ 110 mil por ano em 2027, cerca de R$ 9.167 por mês (LC 238/2026, aprovado no Congresso com a lei do orçamento em 17/12/2026, aguardando sanção).","Conte os dias por semana em cada casa: mais de 2 dias fixos na mesma casa é emprego doméstico, mesmo com MEI.","Guarde os comprovantes do que recebe (Pix ou recibo), com data e nome do cliente.","A partir de 01/01/2027, para clientes pessoas comuns, faça uma nota por mês com o total (até o último dia do mês) ou use a declaração anual do MEI (DASN-Simei) (Resoluções CGSN 190/195/196/2026). Para cliente com CNPJ, ou quando o cliente pedir, faça a nota de cada serviço. Ser MEI não quer dizer ficar sem documento."]
     }}),
-  P("motorista-app","Motorista de aplicativo","Transporte por aplicativo • regra dos 25%",1,
+  P("motorista-app","Motorista de aplicativo","Transporte por aplicativo • só 25% do que você recebe conta",1,
     ["motorista de aplicativo","uber","99","motorista","taxista aplicativo","transporte por aplicativo"],
     "LC 214/2025, art. 26 — no teste do limite do nanoempreendedor, só 25% da receita bruta do motorista de aplicativo conta. Responsabilidade da plataforma em casos definidos: art. 22.",
     "full",
-    ["Acompanhe o bruto anual e multiplique por 25%: é esse valor que entra no teste do limite do nanoempreendedor.","Se 25% do bruto passar de R$ 55 mil (bruto acima de R$ 220 mil/ano), prepare o CNPJ de pessoa física e a nota.","Guarde os relatórios da plataforma: eles provam a receita e o que foi retido.","Confirme com a plataforma como o documento fiscal da corrida será emitido a partir de 2027."],
-    "Olhar só o valor que cai na conta e esquecer que o teste usa a receita bruta — mesmo contando só 25% dela.",
+    ["Some tudo o que você recebe dos passageiros no mês, antes de tirar gasolina e taxas, e multiplique por 25% (um quarto): só esse valor conta para o limite de quem ganha pouco.","Se esse um quarto passar do limite (recebendo mais de cerca de R$ 18.333 por mês, ou R$ 220 mil por ano), faça o CNPJ de pessoa física (cadastro gratuito no Gov.br) e prepare a nota.","Guarde os relatórios do aplicativo: eles mostram quanto você recebeu e o que foi descontado.","Pergunte ao aplicativo como será feita a nota de cada corrida a partir de 2027."],
+    "Olhar só o valor que cai na conta e esquecer que o limite usa o total recebido dos passageiros, mesmo contando só um quarto (25%) dele.",
     {app25:true}),
-  P("entregador-app","Entregador de aplicativo","Entregas por aplicativo • regra dos 25%",1,
+  P("entregador-app","Entregador de aplicativo","Entregas por aplicativo • só 25% do que você recebe conta",1,
     ["entregador","entregador de aplicativo","motoboy","delivery","ifood entregador","courier"],
     "LC 214/2025, art. 26 — no teste do limite do nanoempreendedor, só 25% da receita bruta do entregador de aplicativo conta. Responsabilidade da plataforma em casos definidos: art. 22.",
     "full",
-    ["Acompanhe o bruto anual e multiplique por 25% para o teste do limite do nanoempreendedor.","Se 25% do bruto passar de R$ 55 mil, prepare o CNPJ de pessoa física e a nota.","Guarde os relatórios da plataforma com o bruto e as retenções.","Confirme como o documento fiscal da entrega será emitido a partir de 2027."],
-    "Confundir repasse líquido com receita bruta no teste do limite.",
+    ["Some tudo o que você recebe pelas entregas no mês, antes de tirar gastos e taxas, e multiplique por 25% (um quarto): só esse valor conta para o limite de quem ganha pouco.","Se esse um quarto passar do limite (recebendo mais de cerca de R$ 18.333 por mês), faça o CNPJ de pessoa física (cadastro gratuito no Gov.br) e prepare a nota.","Guarde os relatórios do aplicativo com o total recebido e o que foi descontado.","Pergunte ao aplicativo como será feita a nota de cada entrega a partir de 2027."],
+    "Confundir o valor que cai na conta com o total recebido, que é o que conta para o limite.",
     {app25:true}),
   P("profissoes-127","Profissão intelectual regulamentada — redução de 30%","Art. 127 • paga 70% da alíquota",0.7,
     ["advogado","advogada","contador","contabilista","engenheiro","engenheira","arquiteto","arquiteta","economista","administrador","agronomo","assistente social","bibliotecario","biologo","estatistico","medico veterinario","veterinario","zootecnista","museologo","quimico","relacoes publicas","tecnico industrial","tecnico agricola","profissional de educacao fisica","economista domestico","urbanista","profissao regulamentada","personal trainer","perito contador","perito engenheiro","arquiteto paisagista"],
@@ -1307,12 +1307,12 @@ footer a{color:#8fe6ba;font-weight:700}
     ["Documente a residência do cliente e o local de consumo do serviço em cada contrato.","Mantenha a escrituração dos créditos das compras: a imunidade não cancela o crédito.","Confira se o serviço é mesmo consumido no exterior — cliente brasileiro usando aqui não é exportação.","Prepare o pedido de ressarcimento de saldo credor, se ele se acumular."],
     "Chamar de exportação um serviço consumido no Brasil e ficar sem recolher o imposto devido.",
     {special:"zero"}),
-  P("mei","MEI — Microempreendedor Individual","MEI • IBS/CBS em valor fixo dentro do DAS",null,
+  P("mei","MEI — Microempreendedor Individual","MEI • imposto novo em valor fixo dentro da guia DAS",null,
     ["mei","microempreendedor","microempreendedor individual","das mei","abrir mei"],
     "O MEI continua no DAS-MEI, com IBS/CBS em valor fixo dentro do DAS. O teto de R$ 110 mil em 2027 (LC 238/2026) foi aprovado no Congresso com a LOA em 17/12/2026, aguardando sanção; R$ 140 mil em 2028 depende de lei orçamentária futura. O perdão das dívidas de INSS do DAS vencidas até 13/10/2026 é automático em 01/01/2027 e se mantém pagando o DAS de janeiro a junho de 2027. O cliente credita só o valor do DAS. MEI não pode optar pelo Simples híbrido. Documento fiscal: a partir de 01/01/2027, o MEI documenta também vendas e serviços a pessoa física (Resolução CGSN 190/2026), mas sem nota por atendimento — para consumidor final pessoa física sem CNPJ, pode emitir um documento consolidado por mês, emitido até o último dia do mês da operação, sem identificar cada cliente, ou usar a DASN-Simei como documento fiscal (art. 106-C da Resolução CGSN 140/2018, incluído pelas Resoluções CGSN 195/196/2026). Nota individual continua para cliente com CNPJ e quando o cliente pede. O meio de recebimento não muda o faturamento: Pix, cartão, dinheiro ou transferência da atividade entram na receita bruta do MEI (LC 123/2006, art. 3º, §1º) e contam para o teto e para a DASN-Simei — registre todas as receitas.",
     "das",
-    ["Prepare o documento de 2027: para consumidor final pessoa física sem CNPJ, um documento consolidado por mês (até o último dia do mês da operação) ou a DASN-Simei como documento fiscal; nota individual para cliente com CNPJ.","Registre todo o faturamento da atividade, seja Pix, cartão ou dinheiro: tudo entra na receita bruta e na DASN-Simei.","Acompanhe o faturamento contra o teto: R$ 110 mil em 2027, aprovado no Congresso com a LOA e aguardando sanção; R$ 140 mil em 2028 depende de lei orçamentária futura.","Pague o DAS de janeiro a junho de 2027 em dia para manter o perdão das dívidas antigas do INSS.","Se vende para empresas, saiba que o cliente credita só o valor do DAS — isso pode pesar na negociação.","Se estourar o teto, prepare a migração para o Simples e simule o híbrido com um contador."],
-    "Estourar o teto sem perceber ou perder o perdão por atrasar o DAS do primeiro semestre de 2027.",
+    ["Prepare a nota de 2027: para clientes pessoas comuns, uma nota por mês com o total (até o último dia do mês) ou a declaração anual do MEI (DASN-Simei) como documento. Para cliente com CNPJ, uma nota por serviço ou venda.","Anote tudo o que recebe pelo trabalho, por Pix, cartão ou dinheiro: tudo conta para o limite e entra na declaração anual.","Acompanhe o limite do MEI: R$ 110 mil por ano em 2027 (cerca de R$ 9.167 por mês), aprovado no Congresso com a lei do orçamento e aguardando sanção. R$ 140 mil em 2028 ainda depende de outra lei.","Pague as guias de janeiro a junho de 2027 em dia para manter o perdão das dívidas antigas de INSS.","Se vende para empresas, saiba que elas descontam só o pouco de imposto que está na sua guia. Isso pode pesar na negociação.","Se passar do limite, prepare a mudança para o Simples e simule o Simples híbrido com um contador."],
+    "Passar do limite sem perceber ou perder o perdão das dívidas por atrasar a guia no primeiro semestre de 2027.",
     {special:"mei"}),
   P("clt","Empregado CLT / salário","Salário • fora do IBS/CBS",null,
     ["clt","empregado","salario","funcionario","carteira assinada","trabalhador assalariado","servidor publico","funcionario publico","vereador","prefeito","deputado","militar","policial","estagiario","jovem aprendiz","bolsista","porteiro","zelador","garcom empregado","piloto de aviao empregado","comissario de bordo","trabalhador rural empregado"],
@@ -1343,14 +1343,14 @@ footer a{color:#8fe6ba;font-weight:700}
     "Aplicar a alíquota cheia sobre o valor bruto da operação financeira, fora da base do regime específico.",
     {special:"financeiro"})
   ,
-  P("cuidador-idosos","Cuidador de idosos e enfermos","Serviços domésticos e de cuidado • o vínculo decide o caminho",1,
+  P("cuidador-idosos","Cuidador de idosos e enfermos","Serviços domésticos e de cuidado • quantos dias na mesma casa decide o caminho",1,
     ["cuidador de idosos","cuidadora de idosos","cuidador","acompanhante de idosos","cuidador de enfermos","home care cuidador"],
     "MEI: ocupação “cuidador(a) de idosos e enfermos independente”, CNAE 8712-3/00 (Anexo XI da Resolução CGSN 140/2018). Mais de 2 dias por semana na mesma casa, de forma contínua, subordinada, pessoal e onerosa, é emprego doméstico (LC 150/2015, art. 1º) — MEI não cobre vínculo. Enfermagem é profissão regulamentada, não pode ser MEI e segue o perfil de saúde (redução de 60%); cuidador não executa procedimentos de enfermagem. Autônomo pessoa física: teste do nanoempreendedor e, acima do limite, CNPJ de pessoa física (PFAE 413-8). Sem redução específica: alíquota cheia para o contribuinte do regime regular.",
     "full",
-    ["Conte os dias por semana em cada casa: para seguir cuidador autônomo ou MEI, no máximo 2 dias na mesma residência.","Decida entre MEI (DAS fixo, que também cobre o seu INSS) e autônomo pessoa física, somando a receita anual e comparando com o limite do nanoempreendedor.","Guarde comprovantes de pagamento (Pix ou recibo) com data e cliente.","Não execute procedimentos de enfermagem sem formação e registro: isso muda o enquadramento e a responsabilidade."],
-    "Trabalhar mais de 2 dias fixos por semana na mesma casa como MEI ou autônomo e ter o vínculo de empregada doméstica reconhecido retroativamente, com encargos desde o primeiro dia.",
-    {cnpj:"Depende do caminho: até 2 dias por semana na mesma casa, você pode ser MEI como “cuidador(a) de idosos e enfermos independente” (CNAE 8712-3/00), com IBS/CBS em valor fixo dentro do DAS, ou autônomo pessoa física — abaixo do limite do nanoempreendedor, dispensado de CNPJ técnico e de documento fiscal até 31/12/2028; acima, CNPJ de pessoa física (PFAE 413-8) e documento fiscal a partir de 01/01/2027. Mais de 2 dias fixos na mesma residência é emprego doméstico com carteira assinada e eSocial, sem CNPJ técnico.",
-     credTxt:"Cliente pessoa física não aproveita crédito. Se você atender uma empresa ou clínica e for contribuinte do regime regular, ela credita o imposto destacado após a extinção do débito; como MEI, o cliente credita só o valor de IBS/CBS dentro do seu DAS."}),
+    ["Conte quantos dias por semana você trabalha em cada casa: para continuar autônomo ou MEI, no máximo 2 dias na mesma casa.","Compare MEI (guia fixa por mês, que também paga o seu INSS) e autônomo sem CNPJ. Some quanto entra por mês e compare com o limite de quem ganha pouco: R$ 3.375 por mês em 2026 e R$ 4.583 por mês em 2027 (se a lei do orçamento for sancionada).","Guarde os comprovantes do que recebe (Pix ou recibo), com data e nome do cliente.","Não faça procedimentos de enfermagem sem formação e registro: isso muda as regras e a sua responsabilidade."],
+    "Trabalhar mais de 2 dias fixos por semana na mesma casa como MEI ou autônomo e depois ter o emprego doméstico reconhecido, com encargos cobrados desde o primeiro dia.",
+    {cnpj:"Depende do caminho. Até 2 dias por semana na mesma casa, você pode ser MEI como “cuidador(a) de idosos e enfermos independente” (CNAE 8712-3/00), pagando a guia fixa do MEI (DAS), que já inclui o imposto novo; ou autônomo sem CNPJ. Como autônomo, abaixo do limite de quem ganha pouco (nanoempreendedor), você não precisa de CNPJ nem de nota até o fim de 2028; acima, precisa do CNPJ de pessoa física (cadastro gratuito no Gov.br, código PFAE 413-8) e de nota a partir de 01/01/2027. Mais de 2 dias fixos na mesma casa é emprego doméstico, com carteira assinada e eSocial, sem CNPJ.",
+     credTxt:"Cliente pessoa comum não desconta imposto. Se você atender uma empresa ou clínica e emitir nota no regime regular, ela pode descontar o imposto da nota depois que ele for pago. Como MEI, o cliente desconta só o pouco de imposto que está dentro da sua guia."}),
   P("estetica-terapias","Estética e terapias complementares","Serviços de estética e terapias • alíquota cheia hoje, ADI 8060 pendente",1,
     ["esteticista","clinica de estetica","acupunturista","acupuntura","massoterapeuta","massagem","podologo","podologia","quiropraxista","quiropraxia","naturologo","depiladora","depilacao","micropigmentacao","designer de sobrancelha","harmonizacao facial"],
     "O Anexo III da LC 214/2025 (saúde, redução de 60%) não inclui estética, acupuntura, massoterapia, podologia, quiropraxia e naturologia: hoje vale a alíquota cheia. A ADI 8060, no STF (rel. Toffoli, sem decisão nem liminar até 15/12/2026), pede a redução de 60% para essas atividades — se o STF estender o benefício, este cartão muda. MEI: confira a ocupação exata no Portal do Empreendedor (esteticista independente existe na lista).",
@@ -1475,28 +1475,28 @@ footer a{color:#8fe6ba;font-weight:700}
            ["Exemplo em R$ 1.000","R$ 0,00 no item imune","R$ 1.000 em livros sem destaque de IBS/CBS. R$ 1.000 em papelaria destacam R$ 105,00 em 2027, antes dos créditos."]],
      cnpj:"Editora e livraria mantêm CNPJ e documento fiscal normalmente: a imunidade aparece na classificação do item, sem destaque de IBS/CBS no livro, jornal e periódico.",
      credTxt:"No item imune não há imposto destacado para o comprador creditar. Nos demais produtos, o cliente do regime regular credita o imposto destacado após a extinção do débito."}),
-  P("feirante-alimentos","Feirante, quitanda e comércio de alimentos","Alimentos por item • cesta zero, redução de 60% ou alíquota cheia",null,
+  P("feirante-alimentos","Feirante, quitanda e comércio de alimentos","Alimentos • depende do produto: imposto zero, com desconto ou cheio",null,
     ["feirante","feira livre","quitanda","hortifruti","sacolao","acougue","peixaria","verdureiro","vendedor de ovos"],
     "O enquadramento é por item: a Cesta Básica Nacional tem alíquota zero (LC 214/2025, art. 125 e Anexo I) — hortifrutis, ovos, carnes bovina, suína, de aves e peixes (exceto salmão e bacalhau), leite, pão francês, arroz, feijão, café, açúcar, farinhas, massas, manteiga e margarina, alguns queijos, sal e mate, entre outros. Alimentos do Anexo VII têm redução de 60%; os demais itens pagam alíquota cheia. Água mineral ficou fora das listas e tem perfil próprio. MEI: confira a ocupação exata de comércio ambulante de alimentos no Portal do Empreendedor.",
     "full",
-    ["Classifique os produtos por NCM: cesta zero, redução de 60% e alíquota cheia convivem na mesma banca.","Separe os itens de cada regra no caixa e no documento fiscal.","Guarde notas de compra: são a prova de origem e a base de crédito onde houver.","Confira a ocupação MEI no Portal e some a receita anual contra o teto."],
-    "Aplicar um percentual único à banca inteira e recolher errado em todos os itens.",
-    {mets:[["Em 2027 — cesta básica","0%","Hortifrutis, ovos, carnes da lista, leite, pão francês, arroz, feijão e demais itens do Anexo I."],
-           ["Em 2027 — alimentos do Anexo VII","4,2% destacados","Redução de 60% sobre 10,5%. Item fora das listas: 10,5% destacados."],
-           ["Exemplo em R$ 1.000","R$ 0,00 / R$ 42,00 / R$ 105,00","Conforme o item vendido, antes dos créditos das compras."]],
-     credTxt:"Cliente consumidor não credita. Restaurante ou empresa do regime regular que compra de você credita o imposto destacado, após a extinção do débito — em item de alíquota zero, não há destaque para creditar."}),
-  P("ambulante","Vendedor ambulante","Comércio ambulante • alíquota cheia, salvo itens com benefício",1,
+    ["Separe os seus produtos em três grupos: os da cesta básica (imposto zero), os alimentos com desconto de 60% e os demais (imposto cheio). Na mesma banca podem existir os três.","Peça ajuda a um contador para conferir o código fiscal de cada produto (NCM): é ele que define o grupo.","Guarde as notas do que compra: elas provam de onde veio a mercadoria e permitem descontar imposto, quando houver.","Se for MEI, confira a sua ocupação no Portal do Empreendedor e acompanhe quanto entra por mês contra o limite."],
+    "Usar um percentual só para a banca inteira e pagar imposto errado em todos os produtos.",
+    {mets:[["Em 2027 — cesta básica","0%","Imposto zero: frutas, verduras e legumes, ovos, carnes da lista, leite, pão francês, arroz, feijão e os outros itens do Anexo I."],
+           ["Em 2027 — alimentos com desconto","4,2% na nota","Desconto de 60% sobre 10,5% (Anexo VII). Produto fora das listas: 10,5% na nota."],
+           ["Exemplo em R$ 1.000","R$ 0,00 / R$ 42,00 / R$ 105,00","Depende do produto vendido, antes de descontar o imposto das suas compras."]],
+     credTxt:"Cliente pessoa comum não desconta imposto. Restaurante ou empresa do regime regular que compra de você pode descontar o imposto da nota depois que ele for pago. Em produto de imposto zero, não há nada para descontar."}),
+  P("ambulante","Vendedor ambulante","Comércio ambulante • imposto cheio, salvo produtos com desconto",1,
     ["vendedor ambulante","camelo","ambulante","barraca","vendedor de rua","comercio ambulante"],
     "Comércio com alíquota cheia como regra; itens da cesta básica e alimentos com redução seguem o perfil de feirante e comércio de alimentos. O MEI tem ocupações de comerciante ambulante — confira a ocupação exata no Portal do Empreendedor. A licença municipal para uso do espaço público é regra local, separada do IBS/CBS. Pessoa física habitual acima do limite do nanoempreendedor: CNPJ de pessoa física (PFAE 413-8) e documento fiscal.",
     "full",
-    ["Confira a ocupação MEI de comerciante ambulante no Portal do Empreendedor.","Some a receita anual e compare com o limite do nanoempreendedor e com o teto do MEI.","Guarde comprovantes de compra da mercadoria: provam origem e sustentam crédito onde houver.","Mantenha a licença municipal do ponto em dia — ela é separada do imposto sobre o consumo."],
-    "Vender sem documento de compra e não conseguir provar a origem da mercadoria nem o crédito."),
-  P("costureira-confeccao","Costureira, alfaiate e confecção","Costura e confecção • alíquota cheia com crédito de insumos",1,
+    ["Se for MEI, confira a sua ocupação de comerciante ambulante no Portal do Empreendedor.","Some quanto entra por mês com as vendas e compare com o limite de quem ganha pouco (R$ 3.375 por mês em 2026 e R$ 4.583 por mês em 2027 (se a lei do orçamento for sancionada)) e com o limite do MEI.","Guarde os comprovantes de compra da mercadoria: provam de onde ela veio e permitem descontar imposto, quando houver.","Mantenha a licença da prefeitura para o ponto em dia. Ela é separada do imposto da reforma."],
+    "Vender sem comprovante de compra e não conseguir provar de onde veio a mercadoria nem descontar o imposto pago nela."),
+  P("costureira-confeccao","Costureira, alfaiate e confecção","Costura e confecção • imposto cheio, com desconto do imposto do tecido",1,
     ["costureira","alfaiate","atelie de costura","confeccao","costura","ajuste de roupas","bordadeira","costureira de roupas"],
     "Serviço de costura e ajuste de roupas paga alíquota cheia, sem redução específica. Existe ocupação MEI de costureira de roupas sob encomenda — confira a ocupação exata no Portal do Empreendedor. Confecção que vende roupa pronta é indústria/comércio: no regime regular, credita o imposto de tecido e insumos. Conserto de calçados e sapateiro seguem o perfil de autônomo de serviços.",
     "full",
-    ["Separe receita de serviço (ajuste, sob encomenda) de venda de peça pronta: documento e regra mudam.","Guarde notas de tecido, aviamentos e insumos: são a base do crédito no regime regular.","Decida entre MEI e autônomo pessoa física somando a receita anual contra os limites.","Precifique o serviço com o imposto destacado por fora, sem absorver na margem."],
-    "Misturar receita de serviço e de mercadoria no mesmo documento e apurar errado nos dois."),
+    ["Separe o que é serviço (ajuste, roupa sob encomenda) do que é venda de peça pronta: a nota e a regra mudam.","Guarde as notas de tecido, linhas e aviamentos: o imposto delas pode ser descontado se você emitir nota no regime regular.","Compare MEI e autônoma sem CNPJ: some quanto entra por mês e compare com o limite de quem ganha pouco (R$ 3.375 por mês em 2026 e R$ 4.583 por mês em 2027 (se a lei do orçamento for sancionada)).","Coloque o imposto no preço do serviço, em vez de pagar do próprio bolso."],
+    "Misturar serviço e venda de peça pronta na mesma nota e pagar imposto errado nos dois."),
   P("taxista-mototaxi","Taxista, mototaxista e transporte escolar","Transporte de passageiros • sem a regra dos 25% do aplicativo",1,
     ["taxista","taxi","motorista de taxi","mototaxista","mototaxi","transporte escolar","van escolar"],
     "A regra dos 25% no teste do nanoempreendedor vale só para motorista e entregador de aplicativo via plataforma. Táxi tradicional e transporte escolar contam 100% da receita no teste do limite. O MEI tem ocupações de mototaxista e de motorista de aplicativo; táxi tradicional exige licença municipal e a ocupação deve ser conferida no Portal do Empreendedor. Transporte coletivo regular de linhas tem redução de 40% (perfil de transporte coletivo); escolar e fretamento devem ter o enquadramento conferido. Sem redução específica, vale a alíquota cheia para o contribuinte do regime regular.",
@@ -1686,130 +1686,130 @@ footer a{color:#8fe6ba;font-weight:700}
   function cnpjText(p,atua,fat){
     if(p.cnpj) return p.cnpj;
     if(p.special==='diarista'&&atua==='clt')
-      return "Nenhum cadastro novo: empregada doméstica com carteira assinada não precisa de CNPJ técnico nem emite nota. O empregador pessoa física continua recolhendo pelo eSocial Doméstico (INSS, FGTS etc.), como hoje.";
+      return "Nenhum cadastro novo. Empregada doméstica de carteira assinada não precisa de CNPJ nem emite nota. Quem contrata continua pagando INSS e FGTS pelo eSocial Doméstico, como hoje.";
     if(p.special==='diarista'&&atua==='mei')
-      return "Você já tem CNPJ de MEI na ocupação “Diarista Independente” (CNAE 9700-5/00) e recolhe pelo DAS-MEI, com IBS/CBS em valor fixo dentro do DAS — o DAS também cobre a sua contribuição ao INSS. Acompanhe o teto: R$ 110 mil em 2027 (LC 238/2026, aprovado no Congresso com a LOA em 17/12/2026, aguardando sanção).";
+      return "Você já tem CNPJ de MEI como “Diarista Independente” (CNAE 9700-5/00) e paga a guia mensal do MEI (DAS), que já inclui o imposto novo num valor fixo e também o seu INSS. Fique de olho no limite do MEI: R$ 110 mil por ano em 2027, cerca de R$ 9.167 por mês (LC 238/2026, aprovado no Congresso com a lei do orçamento em 17/12/2026, aguardando sanção).";
     if(p.special==='diarista'&&atua==='pf'&&(fat==='55a81'||fat==='81a360'||fat==='acima360'))
-      return "Acima do limite do nanoempreendedor: atuando com habitualidade e sem MEI, você precisa do CNPJ de pessoa física (PFAE 413-8, gratuito) e de documento fiscal a partir de 01/01/2027 — ou abrir MEI como “Diarista Independente” (CNAE 9700-5/00), com IBS/CBS em valor fixo dentro do DAS.";
+      return "Pelo que você ganha, você passa do limite de quem ganha pouco (nanoempreendedor). Se trabalha como diarista com frequência e sem MEI, a partir de janeiro de 2027 precisa do CNPJ de pessoa física (cadastro gratuito no Gov.br, código PFAE 413-8) e de emitir nota. Outra opção é abrir MEI como “Diarista Independente” (CNAE 9700-5/00): você paga uma guia fixa por mês (DAS), que já inclui o imposto novo e o seu INSS.";
     if(p.special==='clt'||atua==='clt'&&p.special!=='clt'&&fat==='naosei')
-      return "Para o salário, nenhum cadastro novo. Se houver atividade autônoma habitual fora do emprego, ela é testada separadamente pelos limites do nanoempreendedor.";
+      return "Pelo salário, nenhum cadastro novo. Se você faz bicos por conta própria com frequência, esse trabalho extra é analisado à parte, pelo limite de quem ganha pouco (nanoempreendedor).";
     if(p.special==='consumidor'||atua==='consumidor')
-      return "Você não precisa de CNPJ técnico nem emite nota como consumidor. O documento é de quem vende — peça e, se for o caso do cashback, coloque o CPF.";
+      return "Você não precisa de cadastro nem emite nota como consumidor. A nota é de quem vende: peça sempre e, se a sua família estiver no CadÚnico, coloque o CPF para receber o cashback (parte do imposto de volta).";
     if(p.special==='aviacao')
       return "Passageiro não faz cadastro: o documento é o bilhete da companhia (Bilhete de Passagem Eletrônico no aéreo a partir de 01/03/2027). Companhia aérea apura no regime regular, com documento fiscal das operações.";
     if(p.special==='mei'||atua==='mei')
-      return "Você já tem CNPJ de MEI e recolhe pelo DAS-MEI, com IBS/CBS em valor fixo dentro do DAS. A partir de 01/01/2027, para consumidor final pessoa física sem CNPJ, você pode emitir um documento consolidado por mês, emitido até o último dia do mês da operação, sem identificar cada cliente, ou usar a DASN-Simei como documento fiscal (Resoluções CGSN 190/195/196/2026) — não é uma nota por atendimento. Nota individual continua para cliente com CNPJ e quando o cliente pede. Todo recebimento da atividade, por Pix, cartão ou dinheiro, conta no faturamento e para o teto.";
+      return "Você já tem CNPJ de MEI e paga a guia mensal (DAS), que já inclui o imposto novo num valor fixo. A partir de 01/01/2027, para clientes pessoas comuns (sem CNPJ), você não precisa fazer uma nota por atendimento: pode fazer uma nota por mês com o total, até o último dia do mês, sem o nome de cada cliente, ou usar a declaração anual do MEI (DASN-Simei) como documento (Resoluções CGSN 190/195/196/2026). Para cliente com CNPJ, ou quando o cliente pedir, faça a nota de cada serviço ou venda. Tudo o que você recebe pelo trabalho, por Pix, cartão ou dinheiro, conta para o limite do MEI.";
     if(p.special==='locador')
       return "Só precisa de cadastro e documento fiscal se for contribuinte: receita de locação acima de R$ 240 mil no ano anterior E mais de 3 imóveis distintos, ou acima de R$ 288 mil no próprio ano. Abaixo disso, sem IBS/CBS sobre o aluguel.";
     if(p.special==='rural')
       return "Abaixo de R$ 3,6 milhões/ano de receita, você não é contribuinte e, como pessoa física, está dispensado de CNPJ até 31/12/2028 — mas emite documento da venda. Acima do limite ou por opção, entra no regime regular com cadastro e nota.";
     if(atua==='simples')
-      return "Você já tem CNPJ. No Simples, IBS/CBS ficam dentro do DAS; se optar pelo regime regular (híbrido), apura CBS/IBS por fora do DAS e emite nota com destaque cheio.";
+      return "Você já tem CNPJ. No Simples, o imposto novo fica dentro da guia DAS. Se escolher o “Simples híbrido” (pagar o imposto novo por fora da guia, no regime regular), a nota passa a mostrar o imposto cheio, e o cliente empresa pode descontá-lo.";
     if(atua==='fora')
-      return "Você já tem CNPJ e emite nota com CBS/IBS destacados por fora, no regime regular.";
+      return "Você já tem CNPJ. A partir de 2027, a sua nota mostra o imposto novo (CBS e IBS) separado do preço, no regime regular.";
     /* autonomo PF */
     if(p.noNano)
-      return "Profissão regulamentada fora do MEI não entra no nanoempreendedor: atuando com habitualidade, prepare o CNPJ de pessoa física (PFAE 413-8, gratuito) e a emissão de nota a partir de 01/01/2027. Confirme o enquadramento com um contador.";
+      return "Profissão regulamentada (com conselho de classe) que não pode ser MEI não entra na faixa de quem ganha pouco (nanoempreendedor). Se trabalha por conta própria com frequência, faça o CNPJ de pessoa física (cadastro gratuito no Gov.br, código PFAE 413-8) e emita nota a partir de 01/01/2027. Confirme o seu caso com um contador.";
     if(p.app25){
       if(fat==='ate405'||fat==='405a55'||fat==='55a81')
-        return "Contando só 25% do bruto, sua faixa fica abaixo do limite de R$ 55 mil: tende ao nanoempreendedor, dispensado de CNPJ técnico e de documento fiscal até 31/12/2028 (Ato Conjunto 6/2026), se não tiver MEI na atividade.";
+        return "No aplicativo, só um quarto (25%) do que você recebe conta para o limite. Na sua faixa, você fica como nanoempreendedor (quem ganha pouco): não precisa de CNPJ nem de nota até o fim de 2028 (Ato Conjunto RFB/CGIBS 6/2026), se não tiver MEI nessa atividade.";
       if(fat==='acima360')
-        return "Com bruto acima de R$ 360 mil, 25% já passa de R$ 90 mil — acima do limite do nanoempreendedor. Prepare o CNPJ de pessoa física (PFAE 413-8) e a nota a partir de 01/01/2027.";
-      return "Depende do bruto anual: só 25% conta no teste. Se 25% do bruto ficar abaixo de R$ 55 mil (bruto até R$ 220 mil/ano), tende ao nanoempreendedor dispensado até 31/12/2028; acima disso, CNPJ de pessoa física (PFAE 413-8) e nota.";
+        return "Recebendo mais de R$ 30 mil por mês, um quarto (25%) disso já passa do limite de quem ganha pouco. Você precisa do CNPJ de pessoa física (cadastro gratuito no Gov.br, código PFAE 413-8) e de emitir nota a partir de 01/01/2027.";
+      return "Depende do total que você recebe: só um quarto (25%) conta para o limite. Até cerca de R$ 18.333 por mês (R$ 220 mil por ano), você tende a ficar como nanoempreendedor (quem ganha pouco), sem CNPJ nem nota até o fim de 2028. Acima disso, precisa do CNPJ de pessoa física (cadastro gratuito no Gov.br, código PFAE 413-8) e de nota.";
     }
     if(fat==='ate405')
-      return "Abaixo de R$ 40,5 mil/ano e sem MEI, tende ao nanoempreendedor: dispensado de CNPJ técnico e de documento fiscal até 31/12/2028 (Ato Conjunto RFB/CGIBS 6/2026).";
+      return "Ganhando até R$ 3.375 por mês (R$ 40,5 mil no ano) e sem MEI, você fica como nanoempreendedor (quem trabalha por conta própria e ganha pouco): não precisa de CNPJ nem de nota até o fim de 2028 (Ato Conjunto RFB/CGIBS 6/2026).";
     if(fat==='405a55')
-      return "Zona de atenção: passa de R$ 40,5 mil (2026), mas fica abaixo de R$ 55 mil (2027, teto do MEI de R$ 110 mil aprovado no Congresso com a LOA em 17/12/2026, aguardando sanção). O teste exato de 2027 ainda depende de confirmação — confirme com um contador antes de 01/01/2027 e deixe o cadastro pronto.";
+      return "Atenção: você passa de R$ 3.375 por mês, o limite de 2026, mas fica abaixo de R$ 4.583 por mês, o limite previsto para 2027 (depende da sanção da lei do orçamento, aprovada no Congresso em 17/12/2026). Converse com um contador antes de 01/01/2027 e deixe o cadastro pronto.";
     if(fat==='55a81'||fat==='81a360'||fat==='acima360')
-      return "Acima do limite do nanoempreendedor: atuando com habitualidade e sem MEI ou empresa na atividade, você precisa do CNPJ de pessoa física (PFAE 413-8, gratuito) para emitir documento fiscal a partir de 01/01/2027 — ou avaliar o MEI, se a atividade permitir.";
-    return "Some a receita bruta anual: abaixo de R$ 40,5 mil (2026) ou de R$ 55 mil (2027, teto do MEI aprovado no Congresso com a LOA, aguardando sanção) e sem MEI, tende ao nanoempreendedor dispensado até 31/12/2028; acima, CNPJ de pessoa física (PFAE 413-8) e nota a partir de 01/01/2027.";
+      return "Pelo que você ganha, você passa do limite de quem ganha pouco (nanoempreendedor). Se trabalha por conta própria com frequência e sem MEI ou empresa, precisa do CNPJ de pessoa física (cadastro gratuito no Gov.br, código PFAE 413-8) e de emitir nota a partir de 01/01/2027. Se a sua atividade for permitida e couber no limite, o MEI pode ser outra opção.";
+    return "Some quanto entra por mês com o trabalho. Até R$ 3.375 por mês (2026), ou R$ 4.583 por mês em 2027 se a lei do orçamento for sancionada, e sem MEI, você fica como nanoempreendedor (quem ganha pouco): sem CNPJ nem nota até o fim de 2028. Acima disso, CNPJ de pessoa física (cadastro gratuito no Gov.br, código PFAE 413-8) e nota a partir de 01/01/2027.";
   }
 
   function creditText(p,atua,fat,cred){
     if(p.credTxt) return p.credTxt;
     if(p.special==='diarista'&&atua==='clt')
-      return "Não há imposto destacado sobre o salário, então não há crédito para o empregador. A contratação doméstica segue pelo eSocial, sem IBS/CBS.";
+      return "Não. Salário não tem esse imposto, então não há nada para o patrão descontar. A contratação continua pelo eSocial Doméstico.";
     if(p.special==='diarista'&&atua==='mei')
-      return "Cliente pessoa física não aproveita crédito. Se você atender uma empresa, ela credita só o valor de IBS/CBS recolhido dentro do seu DAS — não a alíquota cheia destacada.";
+      return "Cliente pessoa comum não desconta imposto. Se você atender uma empresa, ela desconta só o pouco de imposto que está dentro da sua guia do MEI, e não o valor cheio.";
     if(cred==='nao' && p.credit!=='none' && p.special!=='consumidor' && p.special!=='clt')
-      return "Você vende para consumidor final: crédito do cliente não é o ponto. O que importa é o preço final com o imposto destacado e o seu crédito nas compras.";
+      return "Seus clientes são pessoas comuns, e pessoa comum não desconta imposto. O que importa para você é o preço final e o imposto que você paga nas suas compras do trabalho.";
     if(p.credit==='none')
-      return "Nesse regime, quem compra não toma crédito de IBS/CBS — mesmo sendo empresa. Isso precisa entrar na negociação com clientes corporativos.";
+      return "Nesse caso, quem compra de você não pode descontar o imposto, mesmo sendo empresa. Leve isso em conta ao negociar com clientes empresa.";
     if(p.credit==='imune')
-      return "Na exportação imune não há imposto destacado para o cliente creditar — e você mantém os créditos das suas compras, com ressarcimento do saldo nas condições da lei.";
+      return "Na exportação não há imposto na nota para o cliente descontar. Você continua podendo descontar o imposto das suas compras e pedir de volta o que sobrar, nas condições da lei.";
     if(p.credit==='presumido')
       return "Se você não for contribuinte (abaixo de R$ 3,6 milhões/ano), o comprador do regime regular toma crédito presumido na compra, cujo percentual de 2027 (art. 168) continua sem ato; o PLP 337/2026 (08/12/2026, em fase de apresentação) propõe 70% provisório enquanto o ato não sai — proposta, não regra vigente.";
     if(p.special==='consumidor'||p.special==='clt'||atua==='consumidor')
-      return "Como consumidor, você não credita imposto — o retorno, para famílias do CadÚnico, é o cashback com CPF na nota.";
+      return "Como consumidor, você não desconta imposto. Para famílias do CadÚnico, parte do imposto volta como cashback (dinheiro de volta), com CPF na nota.";
     if(p.special==='mei'||atua==='mei')
-      return "O cliente do regime regular credita só o valor de IBS/CBS pago dentro do seu DAS — não a alíquota cheia destacada. MEI não pode optar pelo Simples híbrido.";
+      return "Se o cliente for empresa, ele desconta só o pouco de imposto que está dentro da sua guia do MEI (DAS), e não o valor cheio. MEI não pode escolher o Simples híbrido.";
     if(atua==='simples')
-      return "No DAS comum, o cliente credita só o valor pago no DAS. Optando pelo regime regular (Simples híbrido), você destaca a alíquota do perfil por fora e o cliente credita o valor cheio, após a extinção do débito.";
+      return "Na guia comum do Simples, o cliente empresa desconta só o imposto pago na guia. No Simples híbrido, ele desconta o valor cheio que aparece na nota, depois que esse imposto é pago.";
     if(atua==='pf' && (fat==='ate405'||(p.app25&&(fat==='405a55'||fat==='55a81'))))
-      return "Como nanoempreendedor dispensado de documento fiscal, não há imposto destacado para o cliente creditar nessa compra. Se o cliente for empresa e exigir crédito, isso pode mudar a negociação.";
+      return "Como você não emite nota, não há imposto na nota para o cliente descontar. Se o cliente for empresa e quiser esse desconto, isso pode pesar na negociação.";
     if(p.credit==='condicional')
-      return "O crédito do cliente depende do regime da operação e das condições dos arts. 47 a 56 da LC 214/2025 — em regra, só nasce quando o débito é extinto (pagamento, compensação, split ou RAD). Confirme o caso com um contador.";
-    return "Cliente do regime regular credita o imposto destacado, mas só quando o débito da operação é extinto — por pagamento, compensação, split payment ou RAD (arts. 47 a 56). Nota emitida, sozinha, não gera crédito.";
+      return "O desconto do cliente depende de como a operação é tributada e das regras dos arts. 47 a 56 da LC 214/2025. Em regra, ele só pode descontar depois que o imposto da venda for pago. Confirme o caso com um contador.";
+    return "Sim, se o cliente for empresa do regime regular: ela pode descontar do imposto dela o imposto que aparece na sua nota, mas só depois que o imposto da venda for pago (por pagamento, compensação, split payment ou recolhimento pelo adquirente, arts. 47 a 56 da LC 214/2025). Só ter a nota não basta.";
   }
 
   function metrics(p,atua){
     if(p.mets) return p.mets;
     if(p.special==='diarista'&&atua==='clt') return [
-      ["Em 2027","0% sobre o salário","Salário de empregada doméstica fora do IBS/CBS: a reforma do consumo não cria imposto sobre o salário nem sobre a contratação doméstica."],
-      ["Sistema completo","0% sobre o salário","Nada muda no registro: o empregador pessoa física continua recolhendo pelo eSocial Doméstico (INSS, FGTS etc.)."],
-      ["Exemplo em R$ 1.000","R$ 0,00","De salário, nenhum destaque. O efeito da reforma é via preços do que você compra."]];
+      ["Em 2027","0% sobre o salário","Salário de empregada doméstica não paga o imposto novo: a reforma não cria imposto sobre o salário nem sobre a contratação."],
+      ["Quando a reforma terminar","0% sobre o salário","Nada muda no registro: quem contrata continua pagando INSS e FGTS pelo eSocial Doméstico."],
+      ["Exemplo em R$ 1.000","R$ 0,00","No salário, nenhum imposto novo. A reforma só mexe nos preços do que você compra."]];
     if(p.special==='diarista'&&atua==='mei') return [
-      ["Em 2027","Dentro do DAS","IBS/CBS em valor fixo dentro do DAS-MEI, sem alíquota cheia por diária. A ocupação “Diarista Independente” (CNAE 9700-5/00) está na lista do MEI."],
-      ["Sistema completo","Dentro do DAS","O MEI segue em valor fixo enquanto estiver no regime e dentro do teto — R$ 110 mil em 2027 (LC 238/2026, aprovado no Congresso com a LOA em 17/12/2026, aguardando sanção)."],
-      ["Exemplo: diária de R$ 200","Sem destaque","Não há imposto destacado por diária; o DAS mensal também cobre a sua contribuição ao INSS."]];
+      ["Em 2027","Dentro da guia do MEI","O imposto novo fica dentro da guia mensal do MEI (DAS), num valor fixo, sem imposto em cada diária. “Diarista Independente” (CNAE 9700-5/00) é uma ocupação permitida no MEI."],
+      ["Quando a reforma terminar","Dentro da guia do MEI","Continua em valor fixo enquanto você for MEI e ficar dentro do limite: R$ 110 mil por ano em 2027 (LC 238/2026, aprovado no Congresso com a lei do orçamento em 17/12/2026, aguardando sanção)."],
+      ["Exemplo: diária de R$ 200","Sem imposto na diária","Não há imposto separado em cada diária. A guia mensal do MEI também paga o seu INSS."]];
     if(p.special==='diarista') return [
-      ["Alíquota estimada em 2027","10,5% destacados","Alíquota cheia: CBS de 10,4% + IBS de 0,1%. Limpeza residencial não tem redução de 60%, 40% ou 30%. Vale se você for contribuinte do regime regular — abaixo do limite do nanoempreendedor, há dispensa de CNPJ técnico e de documento fiscal até 31/12/2028."],
-      ["Sistema completo (2033)","29,2% a 30,5%","Faixa estimada da alíquota cheia, antes dos créditos. Você quase não tem crédito de compras relevante; produtos de limpeza que você compra podem gerar crédito se for contribuinte do regime regular."],
-      ["Exemplo: diária de R$ 200","R$ 21,00 destacados","Diária de R$ 200,00 + R$ 21,00 de imposto por fora em 2027, se contribuinte do regime regular. Destacado não é acréscimo automático na diária: depende da negociação com o cliente e dos créditos."]];
+      ["Imposto na nota em 2027","10,5%","Só vale se você precisar emitir nota, acima do limite de quem ganha pouco. Limpeza de casa não tem desconto no imposto: são 10,4% de CBS (federal) + 0,1% de IBS (estados e municípios). Abaixo do limite, não há cadastro nem nota até o fim de 2028."],
+      ["Quando a reforma terminar (2033)","29,2% a 30,5%","Estimativa, antes de descontar o imposto das suas compras. Você compra pouco para o trabalho; o imposto dos produtos de limpeza pode ser descontado se você emitir nota no regime regular."],
+      ["Exemplo: diária de R$ 200","R$ 21,00 de imposto","Diária de R$ 200,00 + R$ 21,00 de imposto na nota em 2027, se você precisar emitir nota. Isso não aumenta a diária sozinho: depende do que você combinar com o cliente."]];
     if(p.special==='mei'||(atua==='mei'&&!p.special)) return [
-      ["Em 2027","Dentro do DAS","IBS/CBS em valor fixo dentro do DAS-MEI, sem destaque por operação."],
-      ["Sistema completo","Dentro do DAS","O MEI segue em valor fixo enquanto estiver no regime e dentro do teto."],
-      ["Exemplo em R$ 1.000","Sem destaque","Não há R$ de CBS/IBS destacados sobre a venda; o cliente credita só o valor do DAS."]];
+      ["Em 2027","Dentro da guia do MEI","O imposto novo fica dentro da guia mensal do MEI (DAS), num valor fixo, sem aparecer em cada venda."],
+      ["Quando a reforma terminar","Dentro da guia do MEI","Continua em valor fixo enquanto você for MEI e ficar dentro do limite."],
+      ["Exemplo em R$ 1.000","Sem imposto separado","Não aparece imposto na venda. Se o cliente for empresa, ele desconta só o que está dentro da sua guia."]];
     if(p.special==='clt') return [
-      ["Em 2027","0% sobre o salário","Salário fora do IBS/CBS."],
-      ["Sistema completo","0% sobre o salário","Sem imposto novo sobre a folha."],
-      ["Exemplo em R$ 1.000","R$ 0,00","De salário, nenhum destaque. O efeito é via preços do que você compra."]];
+      ["Em 2027","0% sobre o salário","Salário não paga o imposto novo."],
+      ["Quando a reforma terminar","0% sobre o salário","Nenhum imposto novo sobre o salário."],
+      ["Exemplo em R$ 1.000","R$ 0,00","No salário, nenhum imposto novo. A reforma só mexe nos preços do que você compra."]];
     if(p.special==='financeiro') return [
       ["Em 2027","Regime específico","Base própria sobre receitas financeiras (arts. 182–233), sem alíquota cheia genérica."],
-      ["Sistema completo","Regime específico","A faixa de 29,2%–30,5% não se aplica diretamente sobre a operação."],
+      ["Quando a reforma terminar","Regime específico","A faixa de 29,2%–30,5% não se aplica diretamente sobre a operação."],
       ["Exemplo em R$ 1.000","Não se aplica","O cálculo é sobre a base do regime, não sobre R$ 1.000 de operação. Simule com a área tributária."]];
     if(p.special==='zero') return [
       ["Em 2027","0% — imune","Exportação de serviços imune, com manutenção de créditos."],
-      ["Sistema completo","0% — imune","A imunidade da exportação permanece no regime pleno."],
-      ["Exemplo em R$ 1.000","R$ 0,00 destacados","Total da operação: R$ 1.000,00, sem CBS/IBS destacados."]];
+      ["Quando a reforma terminar","0% — imune","A imunidade da exportação permanece no regime pleno."],
+      ["Exemplo em R$ 1.000","R$ 0,00 na nota","Total da operação: R$ 1.000,00, sem CBS/IBS destacados."]];
     if(p.special==='consumidor') return [
       ["Em 2027","0% a 10,5%","Cesta básica zero; itens com redução pagam menos; item sem benefício, como a água mineral, paga 10,5% destacados."],
-      ["Sistema completo","0% a 29,2%–30,5%","Faixa estimada antes dos créditos da cadeia — não é reajuste automático de preço."],
+      ["Quando a reforma terminar","0% a 29,2%–30,5%","Faixa estimada antes dos créditos da cadeia — não é reajuste automático de preço."],
       ["Exemplo em R$ 1.000","Até R$ 105,00","Num item sem benefício: R$ 1.000,00 + R$ 105,00 destacados em 2027. Na cesta básica: R$ 0,00."]];
     if(p.special==='aviacao') return [
-      ["Em 2027 — doméstico comum","10,5% destacados","CBS de 10,4% + IBS de 0,1%. Base de R$ 400 → R$ 42, antes dos créditos da companhia."],
-      ["Em 2027 — voo regional","6,3% destacados","Redução de 40%: CBS de 6,24% + IBS de 0,06%. Base de R$ 400 → R$ 25,20. Classificação das rotas publicada pela ANAC (Portaria nº 20460/SSA, de 04/12/2026); ato conjunto CGIBS/Fazenda que define as rotas ainda pendente."],
+      ["Em 2027 — doméstico comum","10,5% na nota","CBS de 10,4% + IBS de 0,1%. Base de R$ 400 → R$ 42, antes dos créditos da companhia."],
+      ["Em 2027 — voo regional","6,3% na nota","Redução de 40%: CBS de 6,24% + IBS de 0,06%. Base de R$ 400 → R$ 25,20. Classificação das rotas publicada pela ANAC (Portaria nº 20460/SSA, de 04/12/2026); ato conjunto CGIBS/Fazenda que define as rotas ainda pendente."],
       ["Exemplo em R$ 1.000","R$ 105,00 / R$ 63,00","Doméstico comum: R$ 105,00 destacados. Regional: R$ 63,00. Antes dos créditos da cadeia."]];
     if(p.special==='locador') return [
-      ["Em 2027 — se for contribuinte","3,15% destacados","Redução de 70% sobre 10,5%, depois do redutor social de R$ 600/mês por imóvel residencial. Abaixo dos limites: 0%."],
-      ["Sistema completo — contribuinte","8,76% a 9,15%","Faixa estimada de 29,2%–30,5% com redução de 70%, antes dos créditos."],
+      ["Em 2027 — se for contribuinte","3,15% na nota","Redução de 70% sobre 10,5%, depois do redutor social de R$ 600/mês por imóvel residencial. Abaixo dos limites: 0%."],
+      ["Quando a reforma terminar — contribuinte","8,76% a 9,15%","Faixa estimada de 29,2%–30,5% com redução de 70%, antes dos créditos."],
       ["Exemplo em R$ 1.000","R$ 12,60","Aluguel residencial de R$ 1.000: base de R$ 400 após o redutor de R$ 600; 3,15% sobre R$ 400 = R$ 12,60 em 2027, se contribuinte."]];
     if(p.special==='imobiliaria') return [
       ["Em 2027 — venda / locação","5,25% / 3,15%","Redução de 50% na venda e de 70% na locação, sobre 10,5%, com redutores sociais na base."],
-      ["Sistema completo","14,6%–15,25% / 8,76%–9,15%","Faixa estimada com as reduções aplicadas, antes dos créditos."],
+      ["Quando a reforma terminar","14,6%–15,25% / 8,76%–9,15%","Faixa estimada com as reduções aplicadas, antes dos créditos."],
       ["Exemplo em R$ 1.000","R$ 52,50 / R$ 31,50","Antes dos redutores sociais: venda destaca R$ 52,50 e locação, R$ 31,50 em 2027."]];
     if(p.special==='rural') return [
       ["Em 2027 — abaixo de R$ 3,6 mi/ano","0% para você","Não contribuinte; o comprador do regime regular toma crédito presumido."],
       ["Acima do limite ou por opção","Conforme o produto","Regime regular: produto in natura com redução de 60% ou zero conforme o anexo; insumos com redução de 60%."],
-      ["Exemplo em R$ 1.000","R$ 0,00 destacados","Abaixo do limite, nenhum destaque na sua venda. O crédito presumido é do comprador."]];
+      ["Exemplo em R$ 1.000","R$ 0,00 na nota","Abaixo do limite, nenhum destaque na sua venda. O crédito presumido é do comprador."]];
     var f=p.factor, r27=TOT27*f, cbs=CBS27*f, ibs=IBS27*f;
-    var red = f===1 ? "Alíquota cheia: CBS de 10,4% + IBS de 0,1%."
-      : "Com a redução do perfil: CBS de "+pct(cbs)+" + IBS de "+pct(ibs)+".";
+    var red = f===1 ? "Sem desconto no imposto: 10,4% de CBS (federal) + 0,1% de IBS (estados e municípios)."
+      : "Com o desconto do seu perfil: CBS (federal) de "+pct(cbs)+" + IBS (estados e municípios) de "+pct(ibs)+".";
     return [
-      ["Alíquota estimada em 2027",pct(r27)+" destacados",red],
-      ["Sistema completo (2033)",pct(FULL_MIN*f)+" a "+pct(FULL_MAX*f),"Faixa estimada de 29,2%–30,5% com a redução do perfil aplicada. Simulação, não alíquota oficial."],
-      ["Exemplo em R$ 1.000",brl(1000*r27/100)+" destacados","Operação de R$ 1.000,00 + "+brl(1000*r27/100)+" de imposto por fora = "+brl(1000+1000*r27/100)+" em 2027, antes dos créditos das suas compras."]];
+      ["Imposto na nota em 2027",pct(r27),red],
+      ["Quando a reforma terminar (2033)",pct(FULL_MIN*f)+" a "+pct(FULL_MAX*f),(f===1?"Estimativa para quando a reforma estiver completa (faixa de 29,2% a 30,5%). É uma simulação, não a alíquota oficial.":"Estimativa para quando a reforma estiver completa (faixa de 29,2% a 30,5%), já com o desconto do seu perfil. É uma simulação, não a alíquota oficial.")],
+      ["Exemplo em R$ 1.000",brl(1000*r27/100)+" de imposto","Serviço ou venda de R$ 1.000,00 + "+brl(1000*r27/100)+" de imposto na nota = "+brl(1000+1000*r27/100)+" em 2027, antes de descontar o imposto das suas compras."]];
   }
 
   function dasText(p){
@@ -1825,7 +1825,7 @@ footer a{color:#8fe6ba;font-weight:700}
       "O valor exato da sua guia é o que o PGMEI mostrar após o decreto.";
   }
   function dasHtml(p){
-    return '<div class="mc-box" style="margin-top:14px"><h4>Quanto é o DAS do MEI?</h4><p>'+esc(dasText(p))+'</p>'+
+    return '<div class="mc-box" style="margin-top:14px"><h4>Quanto é a guia do MEI (DAS)?</h4><p>'+esc(dasText(p))+'</p>'+
       '<p class="mc-legal" style="margin-top:8px">Fontes: <a href="https://www.in.gov.br/web/dou/-/resolucao-cgsn-n-190-de-4-de-agosto-de-2026-724454118" target="_blank" rel="noopener">Resolução CGSN nº 190/2026 (DOU 10/08/2026), Anexo Único</a> • <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm" target="_blank" rel="noopener">Decreto nº 12.797/2025 — salário mínimo de 2026</a> • <a href="https://economia.uol.com.br/noticias/redacao/2026/12/18/minimo-de-r-1743-muda-inss-abono-e-seguro-desemprego-em-2027.ghtm" target="_blank" rel="noopener">UOL Economia — salário mínimo de R$ 1.743 confirmado para 2027, decreto pendente (18/12/2026)</a></p></div>';
   }
 
@@ -1846,7 +1846,30 @@ footer a{color:#8fe6ba;font-weight:700}
   }
   var CAELO_URL="https://orienta.caeloconsultoriaa.com.br/regime-tributario";
   var CAELO_TXT="Quer saber quanto vai pagar em cada regime ou falar com um contador? O simulador Caelo Orienta, site parceiro, calcula o custo em R$ por regime (DAS, INSS, IR e Fator R) e leva você ao atendimento de um contador: "+CAELO_URL;
-  var CAELO_HTML='<div class="mc-box" style="margin-top:14px"><h4>Quer o custo em R$ ou falar com um contador?</h4><p>Este guia mostra o que a reforma muda para o seu perfil. Para saber <strong>quanto vai pagar em cada regime</strong> (DAS, INSS, IR e Fator R) e já falar com um contador, use o simulador <a href="'+CAELO_URL+'" target="_blank" rel="noopener"><strong>Caelo Orienta</strong></a>, site parceiro.</p></div>';
+  var CAELO_HTML='<div class="mc-box" style="margin-top:14px"><h4>Quer o custo em R$ ou falar com um contador?</h4><p>Este guia mostra o que a reforma muda para o seu perfil. Para saber <strong>quanto vai pagar no total em cada forma de trabalhar</strong> (guia do MEI, INSS e Imposto de Renda) e já falar com um contador, use o simulador <a href="'+CAELO_URL+'" target="_blank" rel="noopener"><strong>Caelo Orienta</strong></a>, site parceiro.</p></div>';
+  var MEI_ACTIONS=["Pague a guia do MEI (DAS) todo mês em dia. Ela já inclui o imposto novo, num valor fixo.","A partir de 01/01/2027, para clientes pessoas comuns, faça uma nota por mês com o total (até o último dia do mês) ou use a declaração anual do MEI (DASN-Simei). Para cliente com CNPJ, faça uma nota por serviço ou venda.","Anote tudo o que recebe, por Pix, cartão ou dinheiro, e acompanhe o limite do MEI: R$ 81 mil por ano em 2026 e R$ 110 mil em 2027, se a lei do orçamento for sancionada.","Pague as guias de janeiro a junho de 2027 em dia para manter o perdão das dívidas antigas de INSS do MEI."];
+  var NO_SIMPLE={locador:1,rural:1,aviacao:1,financeiro:1,zero:1,imobiliaria:1};
+  function simpleSummary(p,atua,fat,cred){
+    if(NO_SIMPLE[p.special]) return null;
+    if(atua==='consumidor'||p.special==='consumidor') return ["Você não precisa fazer cadastro nem emitir nota.","O imposto já vem no preço do que você compra. A cesta básica tem imposto zero.","Se a sua família está no CadÚnico, peça nota com CPF: parte do imposto volta como cashback (dinheiro de volta)."];
+    if(atua==='clt'||p.special==='clt') return ["Salário não paga o imposto novo.","Você não precisa fazer cadastro por causa do emprego.","Se fizer bicos por conta própria, esse trabalho extra é analisado à parte."];
+    if(atua==='mei'||p.special==='mei') return ["Você continua pagando só a guia mensal do MEI (DAS). O imposto novo já está dentro dela, num valor fixo de cerca de R$ 1 por mês.","A partir de janeiro de 2027, para clientes pessoas comuns, basta uma nota por mês com o total (feita até o último dia do mês) ou usar a declaração anual do MEI. Para cliente com CNPJ, continua uma nota para cada serviço ou venda.","Anote tudo o que recebe, por Pix, cartão ou dinheiro: tudo conta para o limite do MEI (R$ 81 mil por ano em 2026; R$ 110 mil em 2027 se a lei do orçamento for sancionada)."];
+    if(atua==='simples') return ["Você continua no Simples, pagando pela guia DAS.","Se a maioria dos seus clientes é empresa, simule com um contador o “Simples híbrido” (pagar o imposto novo por fora da guia): ele deixa o cliente descontar mais imposto.","Prepare o sistema de notas para os campos novos de 2027."];
+    if(atua==='fora') return ["Sua empresa vai mostrar o imposto novo separado em cada nota a partir de 2027.","Os seus clientes empresa podem descontar esse imposto, e você pode descontar o imposto das suas compras.","Revise preços, contratos e o sistema de notas antes de janeiro de 2027."];
+    if(p.special&&p.special!=='diarista') return null;
+    if(p.cnpj&&p.id!=='cuidador-idosos') return null;
+    var s;
+    if(p.noNano) s=["Sua profissão não entra na faixa de quem ganha pouco (nanoempreendedor), mesmo que você ganhe pouco.","Se trabalha por conta própria com frequência, precisa fazer o CNPJ de pessoa física (cadastro gratuito no Gov.br) e emitir nota a partir de janeiro de 2027.","Confirme o seu caso com um contador."];
+    else if(p.app25&&(fat==='ate405'||fat==='405a55'||fat==='55a81')) s=["No aplicativo, só um quarto (25%) do que você recebe conta para o limite. Na sua faixa, você não precisa fazer cadastro nem emitir nota até o fim de 2028.","Não precisa se inscrever “por garantia”: quem não é obrigado não deve se cadastrar.","Guarde os relatórios do aplicativo com o total que você recebe."];
+    else if(p.app25&&fat!=='acima360') s=["No aplicativo, só um quarto (25%) do que você recebe conta para o limite. Recebendo até cerca de R$ 18.333 por mês, você tende a não precisar de cadastro nem nota até o fim de 2028.","Acima disso, precisa do CNPJ de pessoa física (cadastro gratuito no Gov.br) e de emitir nota a partir de 2027.","Guarde os relatórios do aplicativo com o total que você recebe."];
+    else if(fat==='ate405') s=["Com o que você ganha, você não precisa fazer cadastro nem emitir nota até o fim de 2028.","Não precisa se inscrever “por garantia”: quem não é obrigado não deve se cadastrar.","Guarde os comprovantes do que recebe (Pix ou recibo) e acompanhe quanto entra por mês."];
+    else if(fat==='405a55') s=["Você está perto do limite de quem ganha pouco: R$ 3.375 por mês em 2026, que deve subir para R$ 4.583 por mês em 2027 se a lei do orçamento for sancionada.","Converse com um contador antes de janeiro de 2027 para saber se vai precisar do cadastro.","Deixe pronto o CNPJ de pessoa física (cadastro gratuito no Gov.br), caso precise."];
+    else if(fat==='naosei') s=["O que decide se você precisa de cadastro e nota é quanto entra por mês com o trabalho.","Até R$ 3.375 por mês (2026), você não precisa de cadastro nem nota até o fim de 2028. Em 2027 esse limite deve subir para R$ 4.583 por mês, se a lei do orçamento for sancionada.","Acima disso, a partir de janeiro de 2027, você precisa do CNPJ de pessoa física (cadastro gratuito no Gov.br) e de emitir nota."];
+    else s=["Pelo que você ganha, a partir de janeiro de 2027 você precisa do CNPJ de pessoa física (cadastro gratuito no Gov.br) e de emitir nota, se trabalha por conta própria com frequência.","Faça o cadastro antes de começar a trabalhar em 2027: quem não se cadastra no prazo paga multa de R$ 2.000.","Se a sua atividade for permitida e você couber no limite, o MEI pode ser outra opção. Compare com um contador."];
+    if(p.special==='diarista') s[2]="Se trabalhar mais de 2 dias por semana na mesma casa, é empregada doméstica e precisa de carteira assinada.";
+    if(p.id==='cuidador-idosos') s[2]="Se trabalhar mais de 2 dias por semana na mesma casa, é emprego doméstico e precisa de carteira assinada.";
+    return s;
+  }
   function build(generic){
     var p=generic||selected;
     if(!p){ goMsg.textContent="Primeiro busque e escolha uma profissão — ou use “Não achei minha profissão”."; q.focus(); return; }
@@ -1854,12 +1877,13 @@ footer a{color:#8fe6ba;font-weight:700}
     var m=metrics(p,atua);
     var actions=p.actions.slice();
     if(p.actionsByAtua && p.actionsByAtua[atua]) actions=p.actionsByAtua[atua].slice();
+    else if(atua==='mei' && p.special!=='mei' && (p.special===undefined||p.special==='diarista')) actions=MEI_ACTIONS.slice();
     if(atua==='simples' && cred!=='nao' && p.special!=='mei')
       actions.push("Como você vende para empresas, simule o Simples híbrido: é ele que devolve crédito cheio ao cliente.");
     if(atua==='mei' && cred==='sim')
       actions.push("Cliente empresa credita só o valor do seu DAS: prepare a conversa comercial e avalie, com um contador, se vale migrar de regime.");
     actions=actions.slice(0,p.id==='diarista'?6:5);
-    var cnpj=cnpjText(p,atua,fat), credit=creditText(p,atua,fat,cred);
+    var cnpj=cnpjText(p,atua,fat), credit=creditText(p,atua,fat,cred), simple=simpleSummary(p,atua,fat,cred);
     var showDas=(atua==='mei'||p.special==='mei');
     var showFuel=(p.id==='combustiveis-posto');
     var srcHtml=(p.sources||[]).map(function(s){
@@ -1868,39 +1892,42 @@ footer a{color:#8fe6ba;font-weight:700}
     result.innerHTML=
       '<span class="mc-cat">Seu cartão • '+esc(p.cat)+'</span>'+
       '<h3>'+esc(p.name)+'</h3>'+
-      '<p style="color:var(--muted);margin:0;max-width:820px">Imposto destacado <strong style="color:var(--ink)">não é aumento automático de preço</strong>: o valor aparece por fora da operação, e o efeito líquido depende dos créditos nas suas compras e de quanto é repassado. Salários e folha não geram crédito.</p>'+
+      (simple?'<div class="resumo" style="margin:12px 0 14px"><strong>Em poucas palavras:</strong><ul style="margin:6px 0 0 18px;padding:0">'+simple.map(function(s){return '<li style="margin:4px 0">'+esc(s)+'</li>';}).join("")+'</ul></div>':'')+
+      '<p style="color:var(--muted);margin:0;max-width:820px">O imposto aparece separado na nota. Isso <strong style="color:var(--ink)">não quer dizer que o preço sobe na mesma medida</strong>: depende do imposto que você paga nas suas compras e de quanto repassa ao cliente. Gastos com salário não dão desconto no imposto.</p>'+
       '<div class="mc-metrics">'+m.map(function(x){
         return '<div class="mc-metric"><span class="k">'+esc(x[0])+'</span><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></div>';
       }).join("")+'</div>'+
       '<div class="mc-grid">'+
-        '<div class="mc-box"><h4>Precisa de CNPJ técnico e nota?</h4><p>'+esc(cnpj)+'</p></div>'+
-        '<div class="mc-box"><h4>O cliente credita?</h4><p>'+esc(credit)+'</p></div>'+
+        '<div class="mc-box"><h4>Preciso fazer cadastro e emitir nota?</h4><p>'+esc(cnpj)+'</p></div>'+
+        '<div class="mc-box"><h4>Meu cliente pode descontar esse imposto?</h4><p>'+esc(credit)+'</p></div>'+
       '</div>'+
       '<div class="mc-box" style="margin-top:14px"><h4>O que fazer primeiro</h4><ol>'+
         actions.map(function(a){return '<li>'+esc(a)+'</li>';}).join("")+
       '</ol></div>'+
       (showDas?dasHtml(p):'')+
       (showFuel?fuelHtml():'')+
-      '<div class="mc-risk"><strong>Principal risco:</strong><p>'+esc(p.risk)+'</p></div>'+
+      '<div class="mc-risk"><strong>Cuidado com:</strong><p>'+esc(p.risk)+'</p></div>'+
+      '<details class="acc" style="margin-top:14px"><summary>Ver as leis e os detalhes técnicos</summary>'+
       '<p class="mc-legal"><strong>Base legal:</strong> '+esc(p.legal)+srcHtml+'</p>'+
-      '<p class="mc-legal">Parâmetros: CBS de referência de 10,5% em 2027 (Resolução do Senado 61/2026), efetiva padrão de 10,4%, mais IBS de 0,1%. Sistema completo como faixa estimada de 29,2%–30,5% — simulação, não alíquota oficial.</p>'+
+      '<p class="mc-legal">Parâmetros: CBS de referência de 10,5% em 2027 (Resolução do Senado 61/2026), efetiva padrão de 10,4%, mais IBS de 0,1%. Sistema completo como faixa estimada de 29,2%–30,5% — simulação, não alíquota oficial.</p></details>'+
       '<div class="mc-actions"><button class="btn btn-primary" type="button" id="mcCopy">Copiar resumo</button>'+
       '<button class="btn" type="button" id="mcRedo">Refazer</button>'+
       '<span class="mc-msg" id="mcCopyMsg" aria-live="polite"></span></div>'+
-      '<p class="mc-warn">Estimativa educacional com as regras publicadas até 18/12/2026. A classificação fiscal (NCM/NBS) e o seu regime definem o valor real. Confirme o caso concreto com um contador.</p>'+
+      '<p class="mc-warn">Estimativa com as regras publicadas até 18/12/2026. O valor real depende do código fiscal do seu produto ou serviço (NCM/NBS) e da forma como você trabalha. Confirme o seu caso com um contador.</p>'+
       CAELO_HTML;
     result.classList.add('show');
     lastSummary=[
       "MEU CASO — "+p.name+" ("+p.cat+")",
+      (simple?"Em poucas palavras:\n"+simple.map(function(s){return "- "+s;}).join("\n"):""),
       m.map(function(x){return x[0]+": "+x[1]+" — "+x[2];}).join("\n"),
-      "CNPJ técnico e nota: "+cnpj,
-      "Crédito do cliente: "+credit,
+      "Cadastro e nota: "+cnpj,
+      "Desconto para o cliente: "+credit,
       "O que fazer primeiro:\n"+actions.map(function(a,i){return (i+1)+". "+a;}).join("\n"),
-      "Principal risco: "+p.risk,
+      "Cuidado com: "+p.risk,
       "Base legal: "+p.legal,
-      "Parâmetros: CBS efetiva de 10,4% + IBS de 0,1% em 2027; sistema completo estimado em 29,2%–30,5% (simulação). Imposto destacado não é aumento automático de preço.",
-      "Estimativa educacional com as regras publicadas até 18/12/2026. A classificação fiscal (NCM/NBS) e o seu regime definem o valor real. Confirme o caso concreto com um contador."
-    ].concat(showDas?["DAS do MEI: "+dasText(p)]:[]).concat(showFuel?["CBS de combustíveis: "+fuelText()]:[]).concat([CAELO_TXT]).join("\n\n");
+      "Parâmetros: CBS efetiva de 10,4% + IBS de 0,1% em 2027; sistema completo estimado em 29,2%–30,5% (simulação). O imposto aparece separado na nota, o que não quer dizer aumento automático de preço.",
+      "Estimativa com as regras publicadas até 18/12/2026. O valor real depende do código fiscal do seu produto ou serviço (NCM/NBS) e da forma como você trabalha. Confirme o seu caso com um contador."
+    ].filter(Boolean).concat(showDas?["Guia do MEI (DAS): "+dasText(p)]:[]).concat(showFuel?["CBS de combustíveis: "+fuelText()]:[]).concat([CAELO_TXT]).join("\n\n");
     document.getElementById('mcCopy').addEventListener('click',copySummary);
     document.getElementById('mcRedo').addEventListener('click',redo);
     goMsg.textContent="";
