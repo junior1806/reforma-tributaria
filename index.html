@@ -189,6 +189,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:v
 .mc-chips button:hover{border-color:var(--green)}
 .mc-selected{margin-top:16px;background:var(--green-soft);border:1px solid var(--line);border-radius:14px;padding:13px 15px;display:none}
 .mc-selected.show{display:block}
+#mcQ.mc-ok{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
 .mc-selected strong{color:var(--green)}
 .mc-qs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
 .mc-qs fieldset{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0;min-width:0}
@@ -450,8 +451,8 @@ footer a{color:#8fe6ba;font-weight:700}
   <input id="mcQ" type="search" autocomplete="off" placeholder="Ex.: manicure, diarista, cuidador de idosos, farmácia, airbnb, uber, lojista…" role="combobox" aria-expanded="false" aria-controls="mcSugg" aria-autocomplete="list">
   <div class="mc-sugg" id="mcSugg" role="listbox" aria-label="Sugestões de profissão"></div>
 </div>
-<p class="mc-msg" id="mcSearchMsg" aria-live="polite">Digite e escolha uma sugestão — a busca funciona com ou sem acento. Ou toque em um atalho:</p>
-<div class="mc-chips" id="mcChips" aria-label="Perfis em destaque"></div>
+<p class="mc-msg" id="mcSearchMsg" aria-live="polite">Escreva sua profissão e toque na sugestão certa (funciona com ou sem acento). Depois, é só responder as três perguntas.</p>
+<div class="mc-chips" id="mcChips" aria-label="Perfis em destaque" hidden style="display:none"></div>
 <div class="mc-selected" id="mcSelected" aria-live="polite"></div>
 
 <div class="mc-qs">
@@ -1598,23 +1599,37 @@ footer a{color:#8fe6ba;font-weight:700}
       b.addEventListener('click',function(){choose(byId[b.getAttribute('data-mc-id')]);});
     });
   }
-  function choose(p){
+  function clearChoice(){
+    if(!selected) return; selected=null;
+    q.classList.remove('mc-ok'); selBox.classList.remove('show'); selBox.innerHTML="";
+  }
+  function choose(p,noScroll){
     if(!p) return; selected=p;
-    q.value=p.name; renderSugg([]);
-    selBox.innerHTML='Perfil selecionado: <strong>'+esc(p.name)+'</strong> — '+esc(p.cat)+'. Agora responda as três perguntas e toque em “Ver meu caso”.';
+    q.value=p.name; renderSugg([]); q.classList.add('mc-ok');
+    selBox.innerHTML='✓ Profissão escolhida: <strong>'+esc(p.name)+'</strong>. Agora responda as três perguntas abaixo e toque em “Ver meu caso”. Para trocar, toque na busca e escreva de novo.';
     selBox.classList.add('show');
-    msg.textContent='Perfil encontrado. Ajuste as respostas abaixo se precisar.';
+    msg.textContent='Profissão escolhida.';
     goMsg.textContent="";
+    if(!noScroll){
+      q.blur();
+      setTimeout(function(){
+        var t=selBox;
+        if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+      },250);
+    }
   }
   q.addEventListener('input',function(){
+    if(selected && q.value!==selected.name) clearChoice();
     var list=matches(q.value); renderSugg(list);
     if(q.value.trim().length>=2 && !list.length){
       msg.textContent='Nenhuma profissão encontrada para “'+q.value.trim()+'”. Tente outro termo ou use “Não achei minha profissão”.';
     } else if(list.length){
-      msg.textContent=list.length+' sugestão(ões). Escolha uma para continuar.';
+      msg.textContent=list.length+' sugestão(ões). Toque na certa para continuar.';
+    } else if(!q.value.trim()){
+      msg.textContent='Escreva sua profissão e toque na sugestão certa.';
     }
   });
-  q.addEventListener('focus',function(){ if(q.value.trim()) renderSugg(matches(q.value)); });
+  q.addEventListener('focus',function(){ if(selected){ setTimeout(function(){q.select();},0); return; } if(q.value.trim()) renderSugg(matches(q.value)); });
   q.addEventListener('keydown',function(e){
     var btns=sugg.querySelectorAll('button');
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){
@@ -1846,6 +1861,7 @@ footer a{color:#8fe6ba;font-weight:700}
   }
   function build(generic){
     var p=generic||selected;
+    if(!p){ var guess=matches(q.value); if(guess.length){ choose(guess[0],true); p=selected; } }
     if(!p){ goMsg.textContent="Primeiro busque e escolha uma profissão — ou use “Não achei minha profissão”."; q.focus(); return; }
     var atua=radio('mcAtua'), fat=radio('mcFat'), cred=radio('mcCred');
     var m=metrics(p,atua);
@@ -1924,12 +1940,12 @@ footer a{color:#8fe6ba;font-weight:700}
     document.body.removeChild(ta); done(ok);
   }
   function redo(){
-    selected=null; q.value=""; renderSugg([]);
+    selected=null; q.value=""; renderSugg([]); q.classList.remove('mc-ok');
     selBox.classList.remove('show'); selBox.innerHTML="";
     result.classList.remove('show'); result.innerHTML="";
     setRadio('mcAtua','pf'); setRadio('mcFat','naosei'); setRadio('mcCred','misto');
     document.getElementById('mcFallback').classList.remove('show');
-    msg.textContent='Digite e escolha uma sugestão — a busca funciona com ou sem acento. Ou toque em um atalho:';
+    msg.textContent='Escreva sua profissão e toque na sugestão certa (funciona com ou sem acento). Depois, é só responder as três perguntas.';
     goMsg.textContent="";
     document.getElementById('meu-caso').scrollIntoView({behavior:'smooth',block:'start'});
     q.focus({preventScroll:true});
