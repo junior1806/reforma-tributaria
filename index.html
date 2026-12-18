@@ -1812,9 +1812,14 @@ footer a{color:#8fe6ba;font-weight:700}
   }
 
   function dasText(p){
-    var cam=(p.id==='transportador-carga');
-    return (cam?"No MEI transportador autônomo de cargas, o INSS é de 12% do salário mínimo (não 5%). ":"")+
-      "Em 2026, com o salário mínimo de R$ 1.621 (Decreto 12.797/2025), a guia comum é de R$ 82,05 (comércio ou indústria), R$ 86,05 (serviços) ou R$ 87,05 (os dois): 5% do mínimo de INSS (R$ 81,05) + R$ 1,00 de ICMS e/ou R$ 5,00 de ISS. "+
+    if(p.id==='transportador-carga'){
+      return "No MEI transportador autônomo de cargas, o INSS é de 12% do salário mínimo. "+
+        "Em 2026, com o salário mínimo de R$ 1.621 (Decreto 12.797/2025), são 12% de R$ 1.621 = R$ 194,52 de INSS, mais R$ 1,00 de ICMS: total de R$ 195,52. "+
+        "O salário mínimo de 2027 foi confirmado em R$ 1.743 pelo Ministério do Planejamento, mas o decreto ainda não havia sido publicado em 18/12/2026. Com esse valor, o DAS de janeiro/2027 fica estimado em R$ 211,16: INSS de 12% = R$ 209,16, mais ICMS de R$ 1,00 e CBS de R$ 0,994 + IBS de R$ 0,006 por mês (Resolução CGSN 190/2026, valores de 2027 e 2028). "+
+        "O valor exato da sua guia é o que o PGMEI mostrar após o decreto.";
+    }
+    return "No MEI comum, o INSS é de 5% do salário mínimo. "+
+      "Em 2026, com o salário mínimo de R$ 1.621 (Decreto 12.797/2025), a guia é de R$ 82,05 (comércio ou indústria), R$ 86,05 (serviços) ou R$ 87,05 (os dois): 5% do mínimo de INSS (R$ 81,05) + R$ 1,00 de ICMS e/ou R$ 5,00 de ISS. "+
       "O salário mínimo de 2027 foi confirmado em R$ 1.743 pelo Ministério do Planejamento, mas o decreto ainda não havia sido publicado em 18/12/2026. Com esse valor, o DAS de janeiro/2027 fica estimado em: INSS de 5% = R$ 87,15; comércio/indústria R$ 89,15; serviços R$ 93,15; comércio+serviços R$ 94,15 — já somando ICMS de R$ 1,00 e/ou ISS de R$ 5,00 e CBS de R$ 0,994 + IBS de R$ 0,006 por mês (Resolução CGSN 190/2026, valores de 2027 e 2028). "+
       "O valor exato da sua guia é o que o PGMEI mostrar após o decreto.";
   }
