@@ -344,6 +344,41 @@ footer{background:linear-gradient(160deg,var(--navy2),var(--navy));color:#c9daec
 footer a{color:#8fe6ba;font-weight:700}
 @media(max-width:980px){.hero-grid{grid-template-columns:1fr}.q-grid{grid-template-columns:1fr 1fr}.receipt-wrap{grid-template-columns:1fr}}
 @media(max-width:560px){.q-grid{grid-template-columns:1fr}.hero{padding-top:28px}.hero-stats div{padding-right:14px;margin-right:14px}.flow-card{padding:24px 20px}section{padding-top:48px}.chapter-dark{padding-top:48px;padding-bottom:56px}}
+/* Assistente "Tire sua dúvida" (guiado, sem IA) */
+#ddBtn{position:fixed;left:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding)));z-index:55;background:var(--accent);color:#111;border:0;border-radius:999px;padding:13px 18px;font-weight:800;font-family:inherit;font-size:.98rem;cursor:pointer;box-shadow:var(--shadow);min-height:48px}
+#ddBtn[aria-expanded="true"]{display:none}
+#ddPanel{position:fixed;left:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding)));z-index:60;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100vh - 110px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 18px 50px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden}
+#ddPanel.open{display:flex}
+.dd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.dd-head strong{font-size:1rem}
+.dd-head button{background:transparent;border:0;color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;min-width:44px;min-height:44px;border-radius:10px}
+.dd-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:.95rem}
+.dd-msg{max-width:92%;padding:10px 12px;border-radius:14px;line-height:1.5}
+.dd-msg p{margin:0 0 6px}.dd-msg p:last-child{margin:0}
+.dd-bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.dd-user{align-self:flex-end;background:var(--green);color:#fff}
+:root[data-theme="dark"] .dd-user{background:#1f4d33}
+.dd-res{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.dd-res b{display:block;margin-bottom:2px}
+.dd-res .dd-quote{color:var(--muted);font-size:.9rem;margin:4px 0 6px}
+.dd-go,.dd-chip,.dd-fb button,.dd-send{font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;border-radius:999px;min-height:40px;padding:8px 14px}
+.dd-go{background:var(--green);color:#fff;border:0}
+:root[data-theme="dark"] .dd-go{background:#e6f2e9;color:#0b2e1b}
+.dd-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dd-chip{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.dd-chip:hover,.dd-fb button:hover{border-color:var(--green)}
+.dd-fb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.88rem;color:var(--muted)}
+.dd-fb button{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.dd-fb textarea{width:100%;min-height:64px;border-radius:12px;border:1.5px solid var(--line);padding:8px 10px;font-family:inherit;font-size:.92rem;background:var(--bg);color:var(--ink)}
+.dd-input{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.dd-input input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);font-family:inherit;font-size:1rem;background:var(--bg);color:var(--ink)}
+.dd-send{background:var(--green);color:#fff;border:0}
+:root[data-theme="dark"] .dd-send{background:#e6f2e9;color:#0b2e1b}
+.dd-note{margin:0;padding:0 12px 10px;font-size:.76rem;color:var(--muted);line-height:1.4}
+.dd-flash{animation:ddFlash 2.4s ease-out}
+@keyframes ddFlash{0%,40%{box-shadow:0 0 0 4px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+@media (max-width:640px){#ddPanel{left:0;right:0;bottom:0;width:100%;height:85vh;border-radius:var(--radius) var(--radius) 0 0}}
+@media (prefers-reduced-motion:reduce){.dd-flash{animation:none;outline:3px solid var(--accent)}}
 </style>
 </head>
 <body>
@@ -2030,6 +2065,209 @@ footer a{color:#8fe6ba;font-weight:700}
     selBox.classList.add('show');
     build(p);
   });
+  window.RTMeuCaso={matches:matches,choose:choose};
+})();
+</script>
+
+<!-- Assistente "Tire sua dúvida": guiado, sem IA. Responde só com o conteúdo desta página. -->
+<button id="ddBtn" type="button" aria-expanded="false" aria-controls="ddPanel">💬 Tire sua dúvida</button>
+<div id="ddPanel" role="dialog" aria-modal="false" aria-labelledby="ddTitle">
+  <div class="dd-head"><strong id="ddTitle">Tire sua dúvida</strong><button type="button" id="ddClose" aria-label="Fechar">×</button></div>
+  <div class="dd-log" id="ddLog" role="log" aria-live="polite"></div>
+  <div class="dd-input"><input id="ddQ" type="text" maxlength="200" autocomplete="off" placeholder="Escreva sua dúvida ou profissão" aria-label="Sua dúvida"><button type="button" class="dd-send" id="ddSend">Enviar</button></div>
+  <p class="dd-note">As respostas vêm deste guia, que é informação geral. Não escreva CPF, nome ou dados pessoais: as perguntas e as avaliações são registradas sem identificar você, para melhorar o guia.</p>
+</div>
+<script>
+(function(){
+  "use strict";
+  var btn=document.getElementById('ddBtn'), panel=document.getElementById('ddPanel'), log=document.getElementById('ddLog'),
+      inp=document.getElementById('ddQ'), send=document.getElementById('ddSend');
+  if(!btn||!panel) return;
+  function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function clean(s,max){return String(s||"").replace(/\S+@\S+/g,"[email]").replace(/\d[\d.\-\/ ]{5,}\d/g,"[número]").slice(0,max||120);}
+  function track(name,data){try{if(window.umami&&typeof window.umami.track==="function") window.umami.track(name,data);}catch(e){}}
+  function text(el){return el?(el.textContent||"").replace(/\s+/g," ").trim():"";}
+  function cut(s,n){if(s.length<=n) return s; var c=s.slice(0,n); var i=c.lastIndexOf(" "); return c.slice(0,i>60?i:n)+"…";}
+  function resumo(id){var s=document.getElementById(id); return s?text(s.querySelector('.resumo p')):"";}
+
+  // Temas: palavras-chave levam à seção. O texto mostrado vem do "Em resumo" da própria seção, sempre atualizado.
+  var TOPICS=[
+    {id:"cronograma",t:"Cronograma",intro:"As datas de cada etapa estão no cronograma.",k:["quando","data","datas","prazo","prazos","cronograma","comeca","começa","inicio","transicao","2027","2029","2033","vigor","vale a partir"]},
+    {id:"para-voce",t:"Para você (pessoa física)",intro:"Quem trabalha por conta própria encontra aqui o que fazer antes da virada: cadastro, limites e multa.",k:["cadastro","cadastrar","inscricao","inscrever","cnpj","pfae","pessoa fisica","nanoempreendedor","nano","multa","gov.br","autonomo","conta propria","clt","carteira assinada","informal","bico"]},
+    {id:"resumo",t:"O essencial",intro:"Este é o resumo do que muda com a reforma.",k:["o que muda","o que e a reforma","reforma tributaria","cbs","ibs","iva","resumo","explica","entender","impostos novos","pis","cofins","icms","iss"]},
+    {id:"seletivo",t:"Imposto Seletivo",intro:"O Imposto Seletivo tem seção própria, com a lista do que é taxado.",k:["seletivo","cigarro","cigarros","bebida","bebidas","cerveja","refrigerante","alcool","minerio","mineracao","aposta","bet","imposto do pecado"]},
+    {id:"por-dentro",t:"Preço e percentual (“por dentro” × “por fora”)",intro:"Sobre preço e percentual na nota, a explicação está nesta seção.",k:["preco","precos","subir","aumentar","aumento","mais caro","encarecer","por fora","por dentro","destaque","percentual","aliquota","quanto vou pagar","inflacao"]},
+    {id:"validacao",t:"Checagem das afirmações",intro:"As afirmações mais comentadas foram checadas contra fontes oficiais.",k:["verdade","e verdade","fake","mentira","boato","checagem","ouvi dizer","vi no","video","reels","whatsapp","maior do mundo"]},
+    {id:"empresas",t:"Empresas",intro:"Para empresas, a seção explica split payment, crédito, RAD e Simples.",k:["empresa","empresas","split","split payment","rad","credito","creditos","simples","simples nacional","lucro real","fornecedor","fornecedores","nota de compra","b2b"]},
+    {id:"risco-operacional",t:"Risco operacional na virada",intro:"O que pode dar errado na virada do ano, notas fiscais e o andamento no STF estão aqui.",k:["janeiro","virada","nf-e","nfe","nfc-e","emissor","sistema","sistemas","rejeicao","stf","adiar","adiamento","acordo","adi","travar","nota fiscal"]},
+    {id:"ajuste",t:"Ajuste fiscal (fora da reforma do consumo)",intro:"Dividendos e a LC 239/2026 ficam nesta seção, separada da reforma do consumo.",k:["dividendo","dividendos","lc 239","lucro presumido","compensacao","imposto de renda","irpf"]},
+    {id:"cide-digital",t:"CIDE-Digital (fora da reforma do consumo)",intro:"A CIDE-Digital é um tributo separado, que não faz parte da reforma do consumo e não muda a CBS nem o IBS. Tudo sobre ela está no bloco próprio.",k:["cide","cide-digital","cide digital","plataforma digital","plataformas digitais","big tech","big techs","publicidade online","anuncio online"]},
+    {id:"omitidas",t:"O que não foi falado",intro:"Cashback, cesta básica, imóveis, marketplaces e outros pontos que mexem no bolso estão nesta seção.",k:["cashback","devolucao","baixa renda","cesta basica","alimento","alimentos","comida","imovel","imoveis","aluguel","marketplace","shopee","mercado livre","ipva","barco","aviao","mei maior","teto do mei","limite do mei"]},
+    {id:"aberto",t:"O que ainda está em aberto",intro:"O que ainda depende de lei, decreto ou decisão está listado aqui.",k:["pendente","pendencia","em aberto","falta","sancao","ainda nao","depende","decreto","salario minimo","futuro"]},
+    {id:"glossario",t:"Glossário",intro:"Os termos técnicos estão explicados no glossário.",k:["glossario","significa","o que quer dizer","termo","termos","sigla"]},
+    {id:"fontes",t:"Fontes",intro:"Todas as fontes oficiais usadas estão listadas aqui.",k:["fonte","fontes","onde esta escrito","lei complementar","lc 214","planalto","diario oficial"]}
+  ];
+  var STOP=" a o e as os de da do das dos que como para pra pro com sem em no na nos nas um uma uns umas eu meu minha meus minhas vai vou sou tenho ter qual quais quando quanto isso esse essa este esta mais muito se me por ao aos ou ja nao sim tem fica ficar muda mudar mudanca reforma tributaria imposto impostos voce vc oi ola bom dia boa tarde noite queria quero saber preciso sobre vai ser e ".split(" ");
+  function tokens(q){return norm(q).replace(/[^a-z0-9\- ]/g," ").split(" ").filter(function(w){return w.length>=3&&STOP.indexOf(w)<0;});}
+  function hasWord(nq,k){var nk=norm(k); return (" "+nq.replace(/[^a-z0-9\-. ]/g," ")+" ").indexOf(" "+nk+" ")>-1 || (nk.length>=6&&nq.indexOf(nk)>-1);}
+
+  function findProfile(q){
+    var M=window.RTMeuCaso; if(!M||!M.matches) return null;
+    var nq=norm(q), words=tokens(q), cands=[nq].concat(words);
+    for(var i=0;i<words.length-1;i++) cands.push(words[i]+" "+words[i+1]);
+    var best=null, bs=0;
+    cands.forEach(function(c){
+      if(c.length<3) return;
+      M.matches(c).forEach(function(p){
+        [p.name].concat(p.syn||[]).forEach(function(n){
+          var nn=norm(n), s=0;
+          if(nn===c) s=100; else if(c.length>=4&&nn.indexOf(c)===0) s=70; else if(c===nq&&nn.indexOf(c)>-1&&c.length>=5) s=60;
+          if(s>bs){bs=s;best=p;}
+        });
+      });
+    });
+    return bs>=70?best:null;
+  }
+  function findTopics(q){
+    var nq=norm(q), out=[];
+    TOPICS.forEach(function(t){var hits=0; t.k.forEach(function(k){if(hasWord(nq,k)) hits++;}); if(hits) out.push({t:t,s:hits});});
+    out.sort(function(a,b){return b.s-a.s;});
+    return out.map(function(x){return x.t;});
+  }
+  function findGloss(q){
+    var nq=norm(q), r=null;
+    document.querySelectorAll('#glossario details.acc').forEach(function(d){
+      var term=text(d.querySelector('summary')); var parts=norm(term).replace(/[()]/g," ").split(" ").filter(function(w){return w.length>=3;});
+      if(!r&&(hasWord(nq,norm(term))||parts.some(function(p){return p.length>=4&&hasWord(nq,p);}))) r=d;
+    });
+    return r;
+  }
+  var BLOCKS=null;
+  function blocks(){
+    if(BLOCKS) return BLOCKS; BLOCKS=[];
+    document.querySelectorAll('main section:not(#fontes) .card, main section:not(#fontes) .vcard, main section:not(#fontes):not(#glossario) details.acc').forEach(function(el){
+      var h=el.querySelector('h3, summary'); var title=text(h); if(!title) return;
+      BLOCKS.push({el:el,title:title,nt:norm(title),nb:norm(text(el))});
+    });
+    return BLOCKS;
+  }
+  function findBlocks(q){
+    var ws=tokens(q).map(function(w){return w.length>6?w.slice(0,6):w;}); if(!ws.length) return [];
+    var res=[];
+    blocks().forEach(function(b){
+      var s=0; ws.forEach(function(w){ if(b.nt.indexOf(w)>-1) s+=2; else if(b.nb.indexOf(w)>-1) s+=1; });
+      var need=ws.length>=3?3:(ws.length===2?2:1);
+      if(s>=need) res.push({b:b,s:s});
+    });
+    res.sort(function(a,b){return b.s-a.s;});
+    return res.slice(0,2).map(function(x){return x.b;});
+  }
+
+  var turn=0, TARGETS={};
+  function add(cls,html){var d=document.createElement('div'); d.className='dd-msg '+cls; d.innerHTML=html; log.appendChild(d); log.scrollTop=log.scrollHeight; return d;}
+  function goBtn(key,label){return '<button type="button" class="dd-go" data-dd-go="'+esc(key)+'">'+esc(label||"Ver no site")+'</button>';}
+  function reg(fn){var k="t"+(++turn)+"_"+Math.random().toString(36).slice(2,6); TARGETS[k]=fn; return k;}
+  function flash(el){if(!el) return; el.classList.remove('dd-flash'); void el.offsetWidth; el.classList.add('dd-flash');}
+  function goEl(el,dest,always){
+    if(always||window.matchMedia('(max-width:640px)').matches) close();
+    if(el.tagName==='DETAILS') el.open=true;
+    el.scrollIntoView({behavior:'smooth',block:'start'}); flash(el);
+    track('duvida-ver-no-site',{destino:dest});
+  }
+  function feedback(q,dest){
+    var box=add('dd-bot','<div class="dd-fb"><span>Isso respondeu sua dúvida?</span><button type="button" data-v="sim">👍 Ajudou</button><button type="button" data-v="nao">👎 Não resolveu</button></div>');
+    box.querySelectorAll('button[data-v]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var v=b.getAttribute('data-v');
+        track('duvida-avaliacao',{resposta:v==='sim'?'ajudou':'nao-resolveu',pergunta:clean(q),destino:dest});
+        if(v==='sim'){box.innerHTML='<p>Que bom! Se tiver outra dúvida, é só escrever.</p>';return;}
+        box.innerHTML='<div class="dd-fb"><p style="margin:0">Obrigado por avisar. O que você queria saber? (opcional, sem dados pessoais)</p><textarea maxlength="200" aria-label="O que faltou"></textarea><button type="button" data-send>Enviar</button><button type="button" data-skip>Pular</button></div>';
+        var ta=box.querySelector('textarea'); ta.focus();
+        function done(sent){
+          if(sent&&ta.value.trim()) track('duvida-faltou',{texto:clean(ta.value,200),pergunta:clean(q),destino:dest});
+          box.innerHTML='<p>Anotado. Tente escrever de outro jeito, veja <a href="#aberto">o que ainda está em aberto</a> ou, para o seu caso concreto, confirme com um contador.</p>';
+        }
+        box.querySelector('[data-send]').addEventListener('click',function(){done(true);});
+        box.querySelector('[data-skip]').addEventListener('click',function(){done(false);});
+      });
+    });
+  }
+
+  function answer(q,via){
+    var prof=findProfile(q), tops=findTopics(q), gl=findGloss(q), html=[], dest=[];
+    if(prof){
+      var k=reg(function(){
+        var M=window.RTMeuCaso; if(M&&M.choose) M.choose(prof,true);
+        goEl(document.getElementById('mcSelected')||document.getElementById('meu-caso'),'perfil:'+prof.id,true);
+      });
+      html.push('<div class="dd-res"><b>Meu caso: '+esc(prof.name)+'</b><p class="dd-quote">Achei o perfil da sua atividade. Toque no botão, responda três perguntas e veja o que muda para você.</p>'+goBtn(k,"Abrir meu caso")+'</div>');
+      dest.push('perfil:'+prof.id);
+    }
+    if(gl){
+      var kg=reg(function(){goEl(gl,'glossario');});
+      html.push('<div class="dd-res"><b>'+esc(text(gl.querySelector('summary')))+'</b><p class="dd-quote">'+esc(cut(text(gl.querySelector('p')),260))+'</p>'+goBtn(kg)+'</div>');
+      dest.push('glossario:'+norm(text(gl.querySelector('summary'))));
+    }
+    tops.slice(0,(prof||gl)?1:2).forEach(function(t){
+      var sec=document.getElementById(t.id); if(!sec) return;
+      var kt=reg(function(){goEl(sec,t.id);}); var r=resumo(t.id);
+      html.push('<div class="dd-res"><b>'+esc(t.t)+'</b><p style="margin:2px 0">'+esc(t.intro)+'</p>'+(r?'<p class="dd-quote">'+esc(cut(r,260))+'</p>':'')+goBtn(kt)+'</div>');
+      dest.push(t.id);
+    });
+    if(!html.length){
+      findBlocks(q).forEach(function(b){
+        var kb=reg(function(){goEl(b.el,'bloco');});
+        var body=text(b.el).replace(b.title,"").trim();
+        html.push('<div class="dd-res"><b>'+esc(b.title)+'</b><p class="dd-quote">'+esc(cut(body,220))+'</p>'+goBtn(kb)+'</div>');
+        dest.push('bloco:'+cut(b.title,60));
+      });
+    }
+    var found=html.length>0, d=dest.join(" | ")||"nada";
+    if(found){
+      add('dd-bot','<p>'+(html.length>1?'Encontrei isto no guia:':'Encontrei isto no guia:')+'</p>'+html.join(""));
+    }else{
+      add('dd-bot','<p>Não encontrei isso no guia. Tente com outras palavras, por exemplo sua profissão (“manicure”, “motorista de aplicativo”) ou um tema (“cadastro”, “preço”, “quando começa”).</p><p>Se a dúvida for sobre o seu caso concreto, o melhor é confirmar com um contador.</p>');
+    }
+    track('duvida-pergunta',{via:via,pergunta:clean(q),achou:found?'sim':'nao',destino:d});
+    feedback(q,d);
+  }
+
+  var CHIPS=[
+    ["O que muda para mim?",function(){add('dd-bot','<p>Me diga sua profissão ou atividade, por exemplo “diarista”, “manicure”, “motorista de aplicativo” ou “loja de roupas”, que eu abro o seu caso.</p>');inp.focus();track('duvida-pergunta',{via:'botao',pergunta:'O que muda para mim?',achou:'sim',destino:'pede-profissao'});}],
+    ["Quando começa?","quando começa"],
+    ["Preciso fazer cadastro?","cadastro cnpj"],
+    ["Os preços vão subir?","preço vai subir"],
+    ["O que é split payment?","split payment"],
+    ["Vi um vídeo, é verdade?","é verdade"]
+  ];
+  function ask(q,via){
+    q=String(q||"").trim(); if(!q) return;
+    add('dd-user',esc(q)); answer(q,via);
+  }
+  var started=false;
+  function start(){
+    if(started) return; started=true;
+    var m=add('dd-bot','<p>Oi! Escreva sua dúvida ou sua profissão e eu mostro onde está a resposta neste guia.</p><div class="dd-chips"></div>');
+    var box=m.querySelector('.dd-chips');
+    CHIPS.forEach(function(c){
+      var b=document.createElement('button'); b.type='button'; b.className='dd-chip'; b.textContent=c[0];
+      b.addEventListener('click',function(){
+        if(typeof c[1]==='function'){add('dd-user',esc(c[0])); c[1]();}
+        else { add('dd-user',esc(c[0])); answer(c[1],'botao'); }
+      });
+      box.appendChild(b);
+    });
+  }
+  function open(){panel.classList.add('open'); btn.setAttribute('aria-expanded','true'); start(); log.scrollTop=log.scrollHeight; track('duvida-aberta',{}); setTimeout(function(){inp.focus();},50);}
+  function close(){panel.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.focus({preventScroll:true});}
+  btn.addEventListener('click',open);
+  document.getElementById('ddClose').addEventListener('click',close);
+  panel.addEventListener('keydown',function(e){if(e.key==='Escape') close();});
+  log.addEventListener('click',function(e){var g=e.target.closest('[data-dd-go]'); if(g&&TARGETS[g.getAttribute('data-dd-go')]) TARGETS[g.getAttribute('data-dd-go')]();});
+  function submit(){var v=inp.value; inp.value=""; ask(v,'texto');}
+  send.addEventListener('click',submit);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();submit();}});
 })();
 </script>
 
