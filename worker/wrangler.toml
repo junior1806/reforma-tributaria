@@ -8,8 +8,6 @@ compatibility_flags = ["nodejs_compat"]
 SITE_URL = "https://solutionsnowit.com/reforma-tributaria/"
 ORIGENS = "https://solutionsnowit.com,https://www.solutionsnowit.com,https://junior1806.github.io"
 MODELO = "claude-haiku-5-5"
-# Endereço da ponte, sem barra no fim (fica fora do repositório público: definir no painel). Vazio = não avisa a ponte.
-PONTE_URL = ""
 
 # Limite por visitante (IP): 5 perguntas por minuto.
 [[ratelimits]]
@@ -27,4 +25,5 @@ simple = { limit = 5, period = 60 }
 binding = "FILA"
 id = "PREENCHER_COM_O_ID_DO_KV"
 #   FILA_TOKEN — senha longa para ler a fila (segredo)
+#   PONTE_URL   — endereço da ponte, sem barra no fim (segredo para não ficar no repositório público)
 #   PONTE_TOKEN — token do remetente "site" na ponte (só cria itens para o Claude)
