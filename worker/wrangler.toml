@@ -18,3 +18,10 @@ simple = { limit = 5, period = 60 }
 # Segredos (cadastrados no painel da Cloudflare ou com `wrangler secret put`, nunca neste arquivo):
 #   ANTHROPIC_API_KEY  — chave da API da Anthropic
 #   TURNSTILE_SECRET   — chave secreta do Turnstile
+
+# Fila das perguntas que a busca do site não achou (lida pelo worker do notebook).
+# Criar com: npx wrangler kv namespace create FILA  — e colar o id abaixo.
+[[kv_namespaces]]
+binding = "FILA"
+id = "PREENCHER_COM_O_ID_DO_KV"
+#   FILA_TOKEN — senha longa que o worker do notebook usa para ler a fila (segredo)

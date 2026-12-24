@@ -72,6 +72,64 @@ export function validar(entrada, guia) {
   return { tipo, resposta, secao, perfil, fontes: tipo === "oficial" ? fontes : [] };
 }
 
+// ---------- Fila de perguntas que a busca do site não achou ----------
+export function normalizar(p) {
+  return String(p || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\[\] ]+/g, " ").replace(/\s+/g, " ").trim();
+}
+export async function chaveDe(p) {
+  const bytes = new TextEncoder().encode(normalizar(p));
+  const h = await crypto.subtle.digest("SHA-256", bytes);
+  return "p:" + [...new Uint8Array(h)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+const CACHE_DIAS = 7, GUARDA_DIAS = 60;
+
+async function registrar(env, chave, pergunta, saida, anterior) {
+  if (!env.FILA) return;
+  const agora = new Date().toISOString();
+  const item = {
+    id: chave.slice(2), pergunta, ...saida,
+    motivo: saida.tipo === "guia" ? "o guia responde, faltou palavra-chave na busca" : "o guia não responde",
+    status: anterior?.status && anterior.status !== "pendente" ? anterior.status : "pendente",
+    vezes: (anterior?.vezes || 0) + 1, primeira: anterior?.primeira || agora, ultima: agora,
+    respondidaEm: anterior && anterior.respondidaEm && saida === anterior ? anterior.respondidaEm : agora,
+  };
+  await env.FILA.put(chave, JSON.stringify(item), {
+    expirationTtl: GUARDA_DIAS * 86400, metadata: { status: item.status, vezes: item.vezes, tipo: item.tipo } });
+}
+
+function autorizado(request, env) {
+  const t = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  const s = String(env.FILA_TOKEN || "");
+  if (!s || t.length !== s.length) return false;
+  let d = 0; for (let i = 0; i < s.length; i++) d |= s.charCodeAt(i) ^ t.charCodeAt(i);
+  return d === 0;
+}
+
+async function tratarFila(request, env, url) {
+  if (!env.FILA || !autorizado(request, env)) return json({ erro: "não autorizado" }, 401, "");
+  if (request.method === "GET" && url.pathname === "/pendentes") {
+    const lista = await env.FILA.list({ prefix: "p:", limit: 1000 });
+    const ids = lista.keys.filter((k) => (k.metadata?.status || "pendente") === "pendente").slice(0, 50);
+    const itens = [];
+    for (const k of ids) { const v = await env.FILA.get(k.name, "json"); if (v) itens.push(v); }
+    itens.sort((a, b) => b.vezes - a.vezes);
+    return json({ total: itens.length, itens }, 200, "");
+  }
+  const m = url.pathname.match(/^\/pendentes\/([a-f0-9]{24})\/status$/);
+  if (request.method === "POST" && m) {
+    const corpo = await request.json().catch(() => ({}));
+    if (!["pendente", "enviada", "publicada", "descartada"].includes(corpo.status)) return json({ erro: "status inválido" }, 400, "");
+    const chave = "p:" + m[1];
+    const v = await env.FILA.get(chave, "json");
+    if (!v) return json({ erro: "não encontrada" }, 404, "");
+    v.status = corpo.status; v.nota = String(corpo.nota || "").slice(0, 300); v.alteradaEm = new Date().toISOString();
+    await env.FILA.put(chave, JSON.stringify(v), { expirationTtl: GUARDA_DIAS * 86400, metadata: { status: v.status, vezes: v.vezes, tipo: v.tipo } });
+    return json({ ok: true, id: m[1], status: v.status }, 200, "");
+  }
+  return json({ erro: "não encontrado" }, 404, "");
+}
+
 export async function perguntarIA(cliente, modelo, textoGuia, pergunta) {
   const params = {
     model: modelo,
@@ -110,6 +168,7 @@ export async function tratar(request, env, deps = {}) {
       "access-control-allow-origin": permitida, "access-control-allow-methods": "POST",
       "access-control-allow-headers": "content-type", "access-control-max-age": "86400", vary: "Origin" } : {} });
   }
+  if (url.pathname.startsWith("/pendentes")) return tratarFila(request, env, url);
   if (url.pathname !== "/pergunta" || request.method !== "POST") return json({ erro: "não encontrado" }, 404, permitida);
   if (!permitida) return json({ erro: "origem não permitida" }, 403, "");
 
@@ -124,6 +183,15 @@ export async function tratar(request, env, deps = {}) {
   if (pergunta.length < 3) return json({ erro: "pergunta vazia" }, 400, permitida);
   if (!(await verificarTurnstile(env, corpo?.token, ip, f))) return json({ erro: "verificação" }, 403, permitida);
 
+  const chave = await chaveDe(pergunta);
+  const anterior = env.FILA ? await env.FILA.get(chave, "json").catch(() => null) : null;
+  // Mesma pergunta respondida há pouco: devolve a resposta guardada, sem chamar a API.
+  if (anterior && anterior.status === "pendente" && anterior.tipo !== "nao_encontrado" && anterior.respondidaEm &&
+      Date.now() - Date.parse(anterior.respondidaEm) < CACHE_DIAS * 86400_000) {
+    await registrar(env, chave, pergunta, anterior, anterior);
+    const { tipo, resposta, secao, perfil, fontes } = anterior;
+    return json({ tipo, resposta, secao, perfil, fontes }, 200, permitida);
+  }
   try {
     const { guia, texto } = await carregarGuia(env, f);
     const cliente = deps.cliente || new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout: TEMPO_LIMITE_MS, maxRetries: 0 });
@@ -132,6 +200,7 @@ export async function tratar(request, env, deps = {}) {
     // Log sem a pergunta: só o resultado e o consumo, para acompanhar custo.
     console.log(JSON.stringify({ tipo: saida.tipo, parada, entrada: uso?.input_tokens, cache: uso?.cache_read_input_tokens,
       saida: uso?.output_tokens, buscas: uso?.server_tool_use?.web_search_requests || 0 }));
+    await registrar(env, chave, pergunta, saida, anterior).catch(() => {});
     return json(saida, 200, permitida);
   } catch (e) {
     console.log(JSON.stringify({ erro: String(e && e.name || e) }));
