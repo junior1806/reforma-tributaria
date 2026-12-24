@@ -384,6 +384,10 @@ footer a{color:#8fe6ba;font-weight:700}
 .dd-note{margin:0;padding:0 12px 10px;font-size:.76rem;color:var(--muted);line-height:1.4}
 .dd-flash{animation:ddFlash 2.4s ease-out}
 @keyframes ddFlash{0%,40%{box-shadow:0 0 0 4px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+.dd-ia-selo{font-size:.82rem;font-weight:700;color:var(--amber);background:var(--amber-bg);border-radius:8px;padding:6px 8px}
+.dd-dots i{font-style:normal;animation:ddDot 1.2s infinite}.dd-dots i:nth-child(2){animation-delay:.2s}.dd-dots i:nth-child(3){animation-delay:.4s}
+@keyframes ddDot{0%,60%,100%{opacity:.2}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.dd-dots i{animation:none}}
 @media (max-width:640px){#ddPanel{left:0;right:0;bottom:0;width:100%;height:85vh;border-radius:var(--radius) var(--radius) 0 0}}
 @media (prefers-reduced-motion:reduce){.dd-flash{animation:none;outline:3px solid var(--accent)}}
 </style>
@@ -2141,7 +2145,7 @@ footer a{color:#8fe6ba;font-weight:700}
     selBox.classList.add('show');
     build(p);
   });
-  window.RTMeuCaso={matches:matches,choose:choose};
+  window.RTMeuCaso={matches:matches,choose:choose,byId:function(id){return byId[id]||null;}};
 })();
 </script>
 
@@ -2240,6 +2244,37 @@ footer a{color:#8fe6ba;font-weight:700}
     return res.slice(0,2).map(function(x){return x.b;});
   }
 
+  // IA de reserva (Cloudflare Worker em worker/). Desligada enquanto IA_URL estiver vazio.
+  var IA_URL="", IA_SITEKEY="", IA_ESPERA_MS=30000;
+  var tsId=null, tsPend=null, tsCarregando=false;
+  function iaLigada(){return !!(IA_URL&&IA_SITEKEY&&window.fetch);}
+  function carregarTurnstile(){
+    if(!iaLigada()||tsCarregando||window.turnstile) return; tsCarregando=true;
+    window.ddTsPronto=function(){
+      var box=document.createElement('div'); box.id='ddTs'; panel.appendChild(box);
+      tsId=window.turnstile.render(box,{sitekey:IA_SITEKEY,execution:'execute',appearance:'interaction-only',language:'pt-br',
+        callback:function(t){if(tsPend){var f=tsPend;tsPend=null;f(t);}},
+        'error-callback':function(){if(tsPend){var f=tsPend;tsPend=null;f("");}}});
+    };
+    var s=document.createElement('script'); s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=ddTsPronto'; s.async=true; document.head.appendChild(s);
+  }
+  function tokenTurnstile(){
+    return new Promise(function(res){
+      if(!window.turnstile||tsId===null) return res("");
+      tsPend=res; try{window.turnstile.reset(tsId); window.turnstile.execute(tsId);}catch(e){tsPend=null;res("");}
+      setTimeout(function(){if(tsPend===res){tsPend=null;res("");}},12000);
+    });
+  }
+  function limpaIA(s){return String(s||"").replace(/\S+@\S+/g,"[email]").replace(/\d[\d.\-\/ ]{5,}\d/g,"[número]").slice(0,300);}
+  function perguntarIA(q){
+    return tokenTurnstile().then(function(token){
+      var ctl=window.AbortController?new AbortController():null, t=setTimeout(function(){if(ctl)ctl.abort();},IA_ESPERA_MS);
+      return fetch(IA_URL.replace(/\/$/,"")+'/pergunta',{method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({pergunta:limpaIA(q),token:token}),signal:ctl?ctl.signal:undefined})
+        .then(function(r){clearTimeout(t); return r.ok?r.json():null;})
+        .catch(function(){clearTimeout(t); return null;});
+    });
+  }
   var turn=0, TARGETS={};
   function add(cls,html){var d=document.createElement('div'); d.className='dd-msg '+cls; d.innerHTML=html; log.appendChild(d); log.scrollTop=log.scrollHeight; return d;}
   function goBtn(key,label){return '<button type="button" class="dd-go" data-dd-go="'+esc(key)+'">'+esc(label||"Ver no site")+'</button>';}
@@ -2294,6 +2329,7 @@ footer a{color:#8fe6ba;font-weight:700}
       });
     }
     var found=html.length>0, d=dest.join(" | ")||"nada";
+    if(!found&&iaLigada()){ answerIA(q,via); return; }
     if(found){
       add('dd-bot','<p>'+(html.length>1?'Encontrei isto no guia:':'Encontrei isto no guia:')+'</p>'+html.join(""));
     }else{
@@ -2301,6 +2337,34 @@ footer a{color:#8fe6ba;font-weight:700}
     }
     track('duvida-pergunta',{via:via,achou:found?'sim':'nao',destino:d});
     feedback(q,d);
+  }
+  var NAO_ACHEI='<p>Não encontrei isso no guia. Tente com outras palavras, por exemplo sua profissão (“manicure”, “motorista de aplicativo”) ou um tema (“cadastro”, “preço”, “quando começa”).</p><p>Se a dúvida for sobre o seu caso concreto, o melhor é confirmar com um contador.</p>';
+  function answerIA(q,via){
+    var box=add('dd-bot','<p class="dd-wait">Estou verificando melhor seu caso, aguarde mais alguns segundos<span class="dd-dots"><i>.</i><i>.</i><i>.</i></span></p>');
+    perguntarIA(q).catch(function(){return null;}).then(function(r){
+      var tipo=r&&r.tipo||'erro', html='', dest='ia:'+tipo;
+      if(r&&(tipo==='guia'||tipo==='oficial')&&r.resposta){
+        html='<p>'+esc(r.resposta)+'</p>';
+        var M=window.RTMeuCaso, prof=null;
+        if(r.perfil&&M&&M.byId) prof=M.byId(r.perfil);
+        if(prof){
+          var kp=reg(function(){ if(M.choose) M.choose(prof,true); goEl(document.getElementById('mcSelected')||document.getElementById('meu-caso'),'perfil:'+prof.id,true); });
+          html+='<p>'+goBtn(kp,'Abrir meu caso: '+prof.name)+'</p>'; dest+=' | perfil:'+prof.id;
+        }
+        var sec=r.secao&&document.getElementById(r.secao);
+        if(sec&&sec.tagName==='SECTION'){ var ks=reg(function(){goEl(sec,r.secao);}); html+='<p>'+goBtn(ks)+'</p>'; dest+=' | '+r.secao; }
+        if(tipo==='oficial'){
+          html='<p class="dd-ia-selo">Resposta automática com base em fonte oficial. Ainda não está no guia nem foi conferida pela equipe.</p>'+html;
+          (r.fontes||[]).forEach(function(f){ if(/^https:\/\//.test(f.url)) html+='<p class="dd-quote">Fonte: <a href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.titulo||f.url)+'</a></p>'; });
+          html+='<p class="dd-quote">É informação geral. Para o seu caso concreto, confirme com um contador.</p>';
+        }
+      }
+      box.innerHTML=html||NAO_ACHEI;
+      log.scrollTop=log.scrollHeight;
+      track('duvida-ia',{via:via,tipo:tipo});
+      track('duvida-pergunta',{via:via,achou:html?'sim':'nao',destino:dest});
+      feedback(q,dest);
+    });
   }
 
   var CHIPS=[
@@ -2318,6 +2382,7 @@ footer a{color:#8fe6ba;font-weight:700}
     q=String(q||"").trim(); if(!q) return;
     add('dd-user',esc(q)); answer(q,via);
   }
+  if(iaLigada()){var nota=panel.querySelector('.dd-note'); if(nota) nota.textContent='As respostas vêm deste guia, que é informação geral. Não escreva CPF, nome ou dados pessoais. O site registra só se a resposta ajudou e qual seção foi indicada, sem o texto da pergunta. Quando o guia não tiver a resposta, o texto da pergunta é enviado a um serviço de IA (Anthropic) para procurar em fontes oficiais.';}
   var started=false;
   function start(){
     if(started) return; started=true;
@@ -2332,7 +2397,7 @@ footer a{color:#8fe6ba;font-weight:700}
       box.appendChild(b);
     });
   }
-  function open(){panel.classList.add('open'); btn.setAttribute('aria-expanded','true'); start(); log.scrollTop=log.scrollHeight; track('duvida-aberta',{}); setTimeout(function(){inp.focus();},50);}
+  function open(){carregarTurnstile(); panel.classList.add('open'); btn.setAttribute('aria-expanded','true'); start(); log.scrollTop=log.scrollHeight; track('duvida-aberta',{}); setTimeout(function(){inp.focus();},50);}
   function close(){panel.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.focus({preventScroll:true});}
   btn.addEventListener('click',open);
   document.getElementById('ddClose').addEventListener('click',close);

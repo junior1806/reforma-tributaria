@@ -1,0 +1,17 @@
+{
+  "name": "reforma-tributaria-duvidas",
+  "private": true,
+  "type": "module",
+  "description": "IA de reserva do assistente Tire sua dúvida (Cloudflare Worker + Claude)",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  },
+  "devDependencies": {
+    "wrangler": "latest"
+  }
+}

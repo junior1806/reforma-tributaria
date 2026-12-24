@@ -1,0 +1,20 @@
+# IA de reserva do "Tire sua dúvida" — Cloudflare Worker
+name = "reforma-tributaria-duvidas"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+SITE_URL = "https://solutionsnowit.com/reforma-tributaria/"
+ORIGENS = "https://solutionsnowit.com,https://www.solutionsnowit.com,https://junior1806.github.io"
+MODELO = "claude-haiku-5-5"
+
+# Limite por visitante (IP): 5 perguntas por minuto.
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+# Segredos (cadastrados no painel da Cloudflare ou com `wrangler secret put`, nunca neste arquivo):
+#   ANTHROPIC_API_KEY  — chave da API da Anthropic
+#   TURNSTILE_SECRET   — chave secreta do Turnstile
