@@ -54,3 +54,30 @@ test("pergunta sem resposta não é servida do cache: chama a IA de novo", async
   await tratar(pedir("abc def ghi"), env(kv), { fetch: f, cliente: c });
   assert.equal(c.n, 2);
 });
+
+test("primeira vez avisa a ponte uma única vez; repetição não gera outro item", async () => {
+  _limparCache();
+  const kv = kvFalso(), avisos = [];
+  const ff = async (url, init) => {
+    if (String(url).endsWith("/site/duvida")) { avisos.push({ auth: init.headers.authorization, corpo: JSON.parse(init.body) }); return new Response('{"item_id":42}'); }
+    return f(url, init);
+  };
+  const e = { ...env(kv), PONTE_URL: "https://ponte.exemplo/base/", PONTE_TOKEN: "tok-site" };
+  const c = cliente({ tipo: "nao_encontrado", resposta: "", secao: "", perfil: "", fontes: [] });
+  await tratar(pedir("pergunta inédita xyz"), e, { fetch: ff, cliente: c });
+  await tratar(pedir("Pergunta inédita XYZ?"), e, { fetch: ff, cliente: c });
+  assert.equal(avisos.length, 1);
+  assert.equal(avisos[0].auth, "Bearer tok-site");
+  assert.match(avisos[0].corpo.titulo, /^\[Site Reforma\] Dúvida sem resposta: pergunta inédita xyz/);
+  assert.equal(JSON.parse([...kv.m.values()][0].v).ponte, 42);
+});
+
+test("ponte fora do ar não atrapalha a resposta ao visitante", async () => {
+  _limparCache();
+  const kv = kvFalso();
+  const ff = async (url, init) => String(url).endsWith("/site/duvida") ? new Response("x", { status: 502 }) : f(url, init);
+  const e = { ...env(kv), PONTE_URL: "https://ponte.exemplo/base", PONTE_TOKEN: "tok-site" };
+  const r = await tratar(pedir("outra pergunta qualquer"), e, { fetch: ff, cliente: cliente({ tipo: "guia", resposta: "Veja o cronograma.", secao: "cronograma", perfil: "", fontes: [] }) });
+  assert.equal(r.status, 200);
+  assert.equal(JSON.parse([...kv.m.values()][0].v).ponte, null); // tenta de novo na próxima vez
+});

@@ -85,17 +85,19 @@ export async function chaveDe(p) {
 const CACHE_DIAS = 7, GUARDA_DIAS = 60;
 
 async function registrar(env, chave, pergunta, saida, anterior) {
-  if (!env.FILA) return;
+  if (!env.FILA) return null;
   const agora = new Date().toISOString();
   const item = {
     id: chave.slice(2), pergunta, ...saida,
     motivo: saida.tipo === "guia" ? "o guia responde, faltou palavra-chave na busca" : "o guia não responde",
     status: anterior?.status && anterior.status !== "pendente" ? anterior.status : "pendente",
+    ponte: anterior?.ponte || null,
     vezes: (anterior?.vezes || 0) + 1, primeira: anterior?.primeira || agora, ultima: agora,
     respondidaEm: anterior && anterior.respondidaEm && saida === anterior ? anterior.respondidaEm : agora,
   };
   await env.FILA.put(chave, JSON.stringify(item), {
     expirationTtl: GUARDA_DIAS * 86400, metadata: { status: item.status, vezes: item.vezes, tipo: item.tipo } });
+  return item;
 }
 
 function autorizado(request, env) {
@@ -128,6 +130,36 @@ async function tratarFila(request, env, url) {
     return json({ ok: true, id: m[1], status: v.status }, 200, "");
   }
   return json({ erro: "não encontrado" }, 404, "");
+}
+
+// Primeira vez que a pergunta aparece: avisa o Claude pela Ponte Bub (rota própria do site, token só para isso).
+export function montarAviso(item) {
+  const fontes = (item.fontes || []).map((x) => x.url);
+  const linhas = [
+    `Pergunta do visitante: ${item.pergunta}`,
+    `Motivo: ${item.motivo}`,
+    `Resposta dada na hora pela API (tipo ${item.tipo}): ${item.resposta || "(nenhuma)"}`,
+    item.secao ? `Seção indicada: #${item.secao}` : "",
+    item.perfil ? `Perfil indicado: ${item.perfil}` : "",
+    `Id na fila: ${item.id}`,
+    "",
+    "A fazer: se o guia já responde, acrescentar palavras-chave na busca do assistente; se não responde, conferir em fonte oficial e incluir no guia (protocolo do log). A resposta acima é da IA e não foi conferida.",
+  ].filter((l) => l !== "");
+  return { titulo: ("[Site Reforma] Dúvida sem resposta: " + item.pergunta).slice(0, 200), conteudo: linhas.join("\n"), fontes };
+}
+
+async function avisarPonte(env, chave, item, f) {
+  if (!env.PONTE_URL || !env.PONTE_TOKEN) return;
+  const r = await f(env.PONTE_URL.replace(/\/$/, "") + "/site/duvida", {
+    method: "POST",
+    headers: { authorization: "Bearer " + env.PONTE_TOKEN, "content-type": "application/json" },
+    body: JSON.stringify(montarAviso(item)),
+  });
+  if (!r.ok) throw new Error("ponte " + r.status);
+  const d = await r.json().catch(() => ({}));
+  item.ponte = d.item_id || true;
+  await env.FILA.put(chave, JSON.stringify(item), {
+    expirationTtl: GUARDA_DIAS * 86400, metadata: { status: item.status, vezes: item.vezes, tipo: item.tipo } });
 }
 
 export async function perguntarIA(cliente, modelo, textoGuia, pergunta) {
@@ -188,7 +220,11 @@ export async function tratar(request, env, deps = {}) {
   // Mesma pergunta respondida há pouco: devolve a resposta guardada, sem chamar a API.
   if (anterior && anterior.status === "pendente" && anterior.tipo !== "nao_encontrado" && anterior.respondidaEm &&
       Date.now() - Date.parse(anterior.respondidaEm) < CACHE_DIAS * 86400_000) {
-    await registrar(env, chave, pergunta, anterior, anterior);
+    const it = await registrar(env, chave, pergunta, anterior, anterior);
+    if (it && !it.ponte) {
+      const aviso = avisarPonte(env, chave, it, f).catch(() => {});
+      if (deps.ctx?.waitUntil) deps.ctx.waitUntil(aviso); else await aviso;
+    }
     const { tipo, resposta, secao, perfil, fontes } = anterior;
     return json({ tipo, resposta, secao, perfil, fontes }, 200, permitida);
   }
@@ -200,7 +236,11 @@ export async function tratar(request, env, deps = {}) {
     // Log sem a pergunta: só o resultado e o consumo, para acompanhar custo.
     console.log(JSON.stringify({ tipo: saida.tipo, parada, entrada: uso?.input_tokens, cache: uso?.cache_read_input_tokens,
       saida: uso?.output_tokens, buscas: uso?.server_tool_use?.web_search_requests || 0 }));
-    await registrar(env, chave, pergunta, saida, anterior).catch(() => {});
+    const item = await registrar(env, chave, pergunta, saida, anterior).catch(() => null);
+    if (item && !item.ponte) {
+      const aviso = avisarPonte(env, chave, item, f).catch((e) => console.log(JSON.stringify({ erro: "ponte", detalhe: String(e.message || e) })));
+      if (deps.ctx?.waitUntil) deps.ctx.waitUntil(aviso); else await aviso;
+    }
     return json(saida, 200, permitida);
   } catch (e) {
     console.log(JSON.stringify({ erro: String(e && e.name || e) }));
@@ -208,7 +248,7 @@ export async function tratar(request, env, deps = {}) {
   }
 }
 
-export default { fetch: (request, env) => tratar(request, env) };
+export default { fetch: (request, env, ctx) => tratar(request, env, { ctx }) };
 
 // Só para os testes.
 export function _limparCache() { guiaCache = null; }
