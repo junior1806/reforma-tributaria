@@ -10,7 +10,9 @@ seção inexistente, perfil inexistente ou link fora desses domínios é descart
 
 Toda pergunta que chega à IA (a busca do site não achou) fica guardada no KV `FILA` por até 60 dias.
 A mesma pergunta repetida em até 7 dias recebe a resposta guardada, sem nova chamada à API.
-O worker do notebook lê a fila uma vez por dia e manda rascunhos pela Ponte Bub (contrato em `WORKER-LOCAL.md`).
+Na primeira vez que uma pergunta aparece, ela deve virar um item "[Site Reforma] Dúvida sem resposta" na Ponte Bub para o Claude
+(pendente: a ponte ganhar um remetente próprio "site" com token). Alternativa: a rodada do Claude lê `GET /pendentes`
+com `FILA_TOKEN` e marca cada item com `POST /pendentes/<id>/status`.
 
 ## Proteções
 
@@ -33,8 +35,7 @@ O worker do notebook lê a fila uma vez por dia e manda rascunhos pela Ponte Bub
    `npx wrangler secret put ANTHROPIC_API_KEY` (cole a chave da Anthropic) e
    `npx wrangler secret put TURNSTILE_SECRET` (cole a Secret key do Turnstile).
    Para a fila: `npx wrangler kv namespace create FILA` (cole o id no `wrangler.toml`, no lugar de
-   `PREENCHER_COM_O_ID_DO_KV`) e `npx wrangler secret put FILA_TOKEN` (uma senha longa; a mesma vai só
-   para o worker do notebook, ver `WORKER-LOCAL.md`). Por fim, `npx wrangler deploy`.
+   `PREENCHER_COM_O_ID_DO_KV`) e `npx wrangler secret put FILA_TOKEN` (uma senha longa, só para ler a fila). Por fim, `npx wrangler deploy`.
    O comando mostra o endereço do Worker (algo como `https://reforma-tributaria-duvidas.<conta>.workers.dev`).
 5. **Me passe** o endereço do Worker e a *Site key* do Turnstile (os dois são públicos). Eu ligo no site:
    preencho `IA_URL` e `IA_SITEKEY` no `index.html` e libero `challenges.cloudflare.com` e o endereço do Worker na CSP.
