@@ -6,6 +6,12 @@ A IA responde primeiro com o guia; se o guia não tratar do assunto, busca **só
 (`gov.br`, `senado.leg.br`, `camara.leg.br`, `stf.jus.br`). Toda resposta passa por `validar()`:
 seção inexistente, perfil inexistente ou link fora desses domínios é descartado.
 
+## Fila das perguntas sem resposta
+
+Toda pergunta que chega à IA (a busca do site não achou) fica guardada no KV `FILA` por até 60 dias.
+A mesma pergunta repetida em até 7 dias recebe a resposta guardada, sem nova chamada à API.
+O worker do notebook lê a fila uma vez por dia e manda rascunhos pela Ponte Bub (contrato em `WORKER-LOCAL.md`).
+
 ## Proteções
 
 - Turnstile (anti-robô invisível) em toda pergunta.
@@ -25,7 +31,10 @@ seção inexistente, perfil inexistente ou link fora desses domínios é descart
    domínios `solutionsnowit.com` e `junior1806.github.io`, modo **Invisible**. Guarde a *Site key* (pública) e a *Secret key*.
 4. **Worker** — no computador, nesta pasta: `npm install`, `npx wrangler login`, depois
    `npx wrangler secret put ANTHROPIC_API_KEY` (cole a chave da Anthropic) e
-   `npx wrangler secret put TURNSTILE_SECRET` (cole a Secret key do Turnstile). Por fim, `npx wrangler deploy`.
+   `npx wrangler secret put TURNSTILE_SECRET` (cole a Secret key do Turnstile).
+   Para a fila: `npx wrangler kv namespace create FILA` (cole o id no `wrangler.toml`, no lugar de
+   `PREENCHER_COM_O_ID_DO_KV`) e `npx wrangler secret put FILA_TOKEN` (uma senha longa; a mesma vai só
+   para o worker do notebook, ver `WORKER-LOCAL.md`). Por fim, `npx wrangler deploy`.
    O comando mostra o endereço do Worker (algo como `https://reforma-tributaria-duvidas.<conta>.workers.dev`).
 5. **Me passe** o endereço do Worker e a *Site key* do Turnstile (os dois são públicos). Eu ligo no site:
    preencho `IA_URL` e `IA_SITEKEY` no `index.html` e libero `challenges.cloudflare.com` e o endereço do Worker na CSP.

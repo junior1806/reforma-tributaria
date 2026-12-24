@@ -2382,7 +2382,7 @@ footer a{color:#8fe6ba;font-weight:700}
     q=String(q||"").trim(); if(!q) return;
     add('dd-user',esc(q)); answer(q,via);
   }
-  if(iaLigada()){var nota=panel.querySelector('.dd-note'); if(nota) nota.textContent='As respostas vêm deste guia, que é informação geral. Não escreva CPF, nome ou dados pessoais. O site registra só se a resposta ajudou e qual seção foi indicada, sem o texto da pergunta. Quando o guia não tiver a resposta, o texto da pergunta é enviado a um serviço de IA (Anthropic) para procurar em fontes oficiais.';}
+  if(iaLigada()){var nota=panel.querySelector('.dd-note'); if(nota) nota.textContent='As respostas vêm deste guia, que é informação geral. Não escreva CPF, nome ou dados pessoais. O site registra só se a resposta ajudou e qual seção foi indicada, sem o texto da pergunta. Quando o guia não tiver a resposta, o texto da pergunta é enviado a um serviço de IA (Anthropic) para procurar em fontes oficiais e fica guardado por até 60 dias, para que a resposta seja incluída no guia.';}
   var started=false;
   function start(){
     if(started) return; started=true;
