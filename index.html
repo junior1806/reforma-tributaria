@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cloud.umami.is; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cloud.umami.is https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://reforma-tributaria-duvidas.comercial-be4.workers.dev https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <script>(function(){try{var t=localStorage.getItem("reforma-tributaria-tema");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute("content",t);}}catch(e){}})();</script>
@@ -2250,7 +2250,7 @@ footer a{color:#8fe6ba;font-weight:700}
   }
 
   // IA de reserva (Cloudflare Worker em worker/). Desligada enquanto IA_URL estiver vazio.
-  var IA_URL="", IA_SITEKEY="", IA_ESPERA_MS=30000;
+  var IA_URL="https://reforma-tributaria-duvidas.comercial-be4.workers.dev", IA_SITEKEY="0x4AAAAAAHEfvdgQvzFFCuEP", IA_ESPERA_MS=30000;
   var tsId=null, tsPend=null, tsCarregando=false;
   function iaLigada(){return !!(IA_URL&&IA_SITEKEY&&window.fetch);}
   function carregarTurnstile(){
