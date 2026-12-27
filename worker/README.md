@@ -23,22 +23,22 @@ com `FILA_TOKEN` e marca cada item com `POST /pendentes/<id>/status`.
 - O log do Worker registra só o tipo de resposta e o consumo de tokens, nunca a pergunta.
 - Teto de gasto: definido no Console da Anthropic (Limits). Se estourar, a API recusa e o site mostra a mensagem de sempre.
 
-## Passo a passo para ligar (Vanderlei)
+## Passo a passo para ligar (Vanderlei, feito pelo painel em 27/12/2026)
 
-1. **Anthropic** — em https://platform.claude.com, crie a conta, compre créditos (a partir de US$ 5) e,
-   em *Settings → Limits*, defina o limite mensal de gasto (sugestão: US$ 10). Em *API keys*, crie uma chave.
+1. **Anthropic** — em https://platform.claude.com, workspace próprio "site-reforma" com limite mensal de gasto
+   (sugestão: US$ 10), créditos sem recarga automática e uma chave de API criada nesse workspace.
    Não cole a chave em chat nenhum.
-2. **Cloudflare** — crie a conta gratuita em https://dash.cloudflare.com.
-3. **Turnstile** — no painel da Cloudflare, *Turnstile → Add widget*: nome "Tire sua dúvida",
-   domínios `solutionsnowit.com` e `junior1806.github.io`, modo **Invisible**. Guarde a *Site key* (pública) e a *Secret key*.
-4. **Worker** — no computador, nesta pasta: `npm install`, `npx wrangler login`, depois
-   `npx wrangler secret put ANTHROPIC_API_KEY` (cole a chave da Anthropic) e
-   `npx wrangler secret put TURNSTILE_SECRET` (cole a Secret key do Turnstile).
-   Para a fila: `npx wrangler kv namespace create FILA` (cole o id no `wrangler.toml`, no lugar de
-   `PREENCHER_COM_O_ID_DO_KV`) e `npx wrangler secret put FILA_TOKEN` (uma senha longa, só para ler a fila). Por fim, `npx wrangler deploy`.
-   O comando mostra o endereço do Worker (algo como `https://reforma-tributaria-duvidas.<conta>.workers.dev`).
-5. **Me passe** o endereço do Worker e a *Site key* do Turnstile (os dois são públicos). Eu ligo no site:
-   preencho `IA_URL` e `IA_SITEKEY` no `index.html` e libero `challenges.cloudflare.com` e o endereço do Worker na CSP.
+2. **Turnstile** — no painel da Cloudflare, *Turnstile → Add widget*: nome "Tire sua dúvida",
+   hostnames `solutionsnowit.com`, `www.solutionsnowit.com` e `junior1806.github.io`, modo **Non-interactive**
+   (o Invisible exige citar o adendo de privacidade do Turnstile na política do site). Pre-clearance desligado.
+3. **KV** — *Storage & Databases → KV → Create*, nome `FILA`; o id já está no `wrangler.toml`.
+4. **Worker** — *Workers & Pages → Import a repository*: `junior1806/reforma-tributaria`, nome
+   `reforma-tributaria-duvidas`, build command vazio, deploy command `npx wrangler deploy`, root directory `/worker`.
+   Em *Settings → Builds*, production branch = a branch que tem a pasta `worker/`.
+5. **Segredos** — no Worker, *Settings → Variables and Secrets*, tipo Secret: `ANTHROPIC_API_KEY`,
+   `TURNSTILE_SECRET` e `FILA_TOKEN` (senha longa). Depois `PONTE_URL` e `PONTE_TOKEN`, quando a ponte tiver o remetente "site".
+6. **Ligar no site** — com o endereço `*.workers.dev` e a *Site key*, preencher `IA_URL` e `IA_SITEKEY` no `index.html`
+   e liberar `challenges.cloudflare.com` e o endereço do Worker na CSP.
 
 ## Testes
 
