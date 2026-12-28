@@ -3,6 +3,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { extrairGuia, textoParaIA } from "./guia.js";
 import { REGRAS, FERRAMENTA_RESPONDER, DOMINIOS_OFICIAIS } from "./regras.js";
+import { tratarPainel } from "./painel.js";
 
 const MAX_PERGUNTA = 300;
 const TEMPO_LIMITE_MS = 25000;
@@ -101,7 +102,10 @@ async function registrar(env, chave, pergunta, saida, anterior) {
 }
 
 function autorizado(request, env) {
-  const t = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  return senhaCerta(env, (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, ""));
+}
+
+function senhaCerta(env, t) {
   const s = String(env.FILA_TOKEN || "");
   if (!s || t.length !== s.length) return false;
   let d = 0; for (let i = 0; i < s.length; i++) d |= s.charCodeAt(i) ^ t.charCodeAt(i);
@@ -201,6 +205,7 @@ export async function tratar(request, env, deps = {}) {
       "access-control-allow-headers": "content-type", "access-control-max-age": "86400", vary: "Origin" } : {} });
   }
   if (url.pathname.startsWith("/pendentes")) return tratarFila(request, env, url);
+  if (url.pathname === "/painel" || url.pathname.startsWith("/painel/")) return tratarPainel(request, env, url, (t) => senhaCerta(env, t));
   if (url.pathname !== "/pergunta" || request.method !== "POST") return json({ erro: "não encontrado" }, 404, permitida);
   if (!permitida) return json({ erro: "origem não permitida" }, 403, "");
 
