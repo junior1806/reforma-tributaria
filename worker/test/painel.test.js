@@ -46,3 +46,13 @@ test("botão muda o status só vindo do próprio painel", async () => {
   assert.equal(JSON.parse(kv.m.get("p:" + ID).v).status, "publicada");
   assert.equal(kv.m.get("p:" + ID).metadata.status, "publicada");
 });
+
+test("token da rodada lê a fila mas não abre o painel", async () => {
+  const kv = kvFalso(); comItem(kv); const e = { ...env(kv), RODADA_TOKEN: "rodada-token-456789" };
+  const l = await tratar(new Request("https://w.dev/pendentes", { headers: { authorization: "Bearer rodada-token-456789" } }), e);
+  assert.equal(l.status, 200); assert.equal((await l.json()).total, 1);
+  const p = await tratar(new Request("https://w.dev/painel", { headers: { authorization: basic("rodada-token-456789") } }), e);
+  assert.equal(p.status, 401);
+  const sem = await tratar(new Request("https://w.dev/pendentes", { headers: { authorization: "Bearer " } }), { ...env(kv) });
+  assert.equal(sem.status, 401);
+});

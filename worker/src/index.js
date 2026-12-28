@@ -101,12 +101,15 @@ async function registrar(env, chave, pergunta, saida, anterior) {
   return item;
 }
 
+// A fila (/pendentes) aceita a senha do painel ou o token só da rodada do Claude (RODADA_TOKEN), que não abre o painel.
 function autorizado(request, env) {
-  return senhaCerta(env, (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, ""));
+  const t = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  return senhaCerta(env, t) || igual(String(env.RODADA_TOKEN || ""), t);
 }
 
-function senhaCerta(env, t) {
-  const s = String(env.FILA_TOKEN || "");
+function senhaCerta(env, t) { return igual(String(env.FILA_TOKEN || ""), t); }
+
+function igual(s, t) {
   if (!s || t.length !== s.length) return false;
   let d = 0; for (let i = 0; i < s.length; i++) d |= s.charCodeAt(i) ^ t.charCodeAt(i);
   return d === 0;

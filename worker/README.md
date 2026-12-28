@@ -36,7 +36,7 @@ com `FILA_TOKEN` e marca cada item com `POST /pendentes/<id>/status`.
    `reforma-tributaria-duvidas`, build command vazio, deploy command `npx wrangler deploy`, root directory `/worker`.
    Em *Settings → Builds*, production branch = a branch que tem a pasta `worker/`.
 5. **Segredos** — no Worker, *Settings → Variables and Secrets*, tipo Secret: `ANTHROPIC_API_KEY`,
-   `TURNSTILE_SECRET` e `FILA_TOKEN` (senha longa). Depois `PONTE_URL` e `PONTE_TOKEN`, quando a ponte tiver o remetente "site".
+   `TURNSTILE_SECRET`, `FILA_TOKEN` (senha do painel `/painel`) e `RODADA_TOKEN` (só lê e marca a fila, para a rodada do Claude; não abre o painel). Depois `PONTE_URL` e `PONTE_TOKEN`, quando a ponte tiver o remetente "site".
 6. **Ligar no site** — com o endereço `*.workers.dev` e a *Site key*, preencher `IA_URL` e `IA_SITEKEY` no `index.html`
    e liberar `challenges.cloudflare.com` e o endereço do Worker na CSP.
 
