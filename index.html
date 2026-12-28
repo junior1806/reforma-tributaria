@@ -52,6 +52,7 @@ body{transition:background-color .25s ease,color .25s ease}
 .nav-mobile{display:none;border-top:1px solid var(--line);padding:10px 16px 14px;background:var(--bg)}
 .nav-mobile.open{display:block}
 .nav-mobile a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;color:var(--ink);font-weight:600;padding:13px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px;min-height:48px}
+@media(max-width:1320px){.nav-desktop a{padding:9px 4px;font-size:.78rem}}
 @media(max-width:1240px){.nav-desktop{display:none}.menu-btn{display:inline-flex;margin-left:0}.theme-btn{margin-left:auto}}
 .wrap{max-width:1120px;margin:0 auto;padding:0 18px 80px}
 .read{max-width:820px}
@@ -397,7 +398,7 @@ footer a{color:#8fe6ba;font-weight:700}
   <div class="topbar-inner">
     <a class="brand" href="#topo"><i aria-hidden="true">§</i> Reforma Tributária</a>
     <nav class="nav-desktop" aria-label="Navegação principal" id="navDesktop">
-      <a href="#meu-caso">Meu caso</a><a href="#resumo">Resumo</a><a href="#cronograma">Cronograma</a><a href="#para-voce">Para você</a><a href="#seletivo">Seletivo</a><a href="#validacao">Checagem</a><a href="#empresas">Empresas</a><a href="#risco-operacional">Risco operacional</a><a href="#cide-digital">CIDE-Digital</a><a href="#fontes">Fontes</a>
+      <a href="#meu-caso">Meu caso</a><a href="#resumo">Resumo</a><a href="#cronograma">Cronograma</a><a href="#para-voce">Para você</a><a href="#seletivo">Seletivo</a><a href="#validacao">Checagem</a><a href="#empresas">Empresas</a><a href="#risco-operacional">Risco operacional</a><a href="#cide-digital">CIDE-Digital</a><a href="#omitidas">Além do básico</a><a href="#fontes">Fontes</a>
     </nav>
     <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Mudar para o tema escuro"><span class="theme-icon icon-moon" aria-hidden="true">☾</span><span class="theme-icon icon-sun" aria-hidden="true">☀</span><span class="theme-label"><span class="t-word">Tema </span><span class="label-dark">Escuro</span><span class="label-light">Claro</span></span></button>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navMobile">Menu ☰</button>
@@ -1143,15 +1144,14 @@ footer a{color:#8fe6ba;font-weight:700}
   // Active nav via IntersectionObserver
   var links={}; document.querySelectorAll('#navDesktop a').forEach(function(a){ links[a.getAttribute('href').slice(1)]=a; });
   if('IntersectionObserver' in window){
+    // Observa todas as seções: na que não tem item no menu, nenhum item fica marcado
+    var secs=[].slice.call(document.querySelectorAll('main section[id]')), naFaixa={};
     var obs=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){
-          Object.keys(links).forEach(function(k){ links[k].classList.remove('active'); });
-          var l=links[e.target.id]; if(l) l.classList.add('active');
-        }
-      });
+      entries.forEach(function(e){ naFaixa[e.target.id]=e.isIntersecting; });
+      var atual=''; secs.forEach(function(el){ if(naFaixa[el.id]) atual=el.id; });
+      Object.keys(links).forEach(function(k){ links[k].classList.toggle('active',k===atual); });
     },{rootMargin:'-30% 0px -60% 0px'});
-    ['meu-caso','resumo','cronograma','para-voce','seletivo','validacao','empresas','risco-operacional','cide-digital','fontes'].forEach(function(id){ var el=document.getElementById(id); if(el) obs.observe(el); });
+    secs.forEach(function(el){ obs.observe(el); });
   }
 
   // Profile shortcuts flash
